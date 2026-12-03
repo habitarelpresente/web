@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Espacios · Coaching en duelo, familia y crianza · Habitar el presente</title>
+<meta name="description" content="Tres espacios de acompañamiento online: duelo y cambios vitales, crianza y familia (sesiones, círculos y talleres) y coaching individual 1:1.">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0;background:#FAF7EE}
+a{color:#0F433F}a:hover{color:#082E2C}
+html{scroll-behavior:smooth}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+@keyframes drift{0%,100%{transform:translate(0,0)}50%{transform:translate(4%,-3%)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.breathe{animation:breathe 9s ease-in-out infinite}
+.breathe-slow{animation:breathe 13s ease-in-out infinite}
+.drift{animation:drift 16s ease-in-out infinite}
+.orbit{animation:spin 40s linear infinite}
+.rise{animation:rise 1.1s ease-out both}
+.rise2{animation:rise 1.1s .25s ease-out both}
+.rise3{animation:rise 1.1s .5s ease-out both}
+.grow{transition:width 1.4s cubic-bezier(.5,0,.2,1),height 1.4s cubic-bezier(.5,0,.2,1)}
+.move{transition:left 1.4s cubic-bezier(.5,0,.2,1),bottom 1.4s cubic-bezier(.5,0,.2,1)}
+.card{transition:transform .5s ease}
+.card:hover{transform:translateY(-6px)}
+@keyframes floatUp{0%{opacity:0;transform:translateY(0)}15%{opacity:.9}80%{opacity:.6}100%{opacity:0;transform:translateY(-420px) translateX(30px)}}
+@keyframes wave{from{transform:scale(.88)}to{transform:scale(1.08)}}
+.float{animation-name:floatUp;animation-timing-function:ease-in-out;animation-iteration-count:infinite}
+.wave{animation:wave 10s ease-in-out both}
+@keyframes marquee{to{transform:translateX(-50%)}}
+@keyframes marqueeRev{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@keyframes mark{from{background-size:0% 26%}to{background-size:100% 26%}}
+@keyframes spinRev{to{transform:rotate(-360deg)}}
+@keyframes fadeSwap{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes reveal{from{opacity:0;transform:translateY(70px)}to{opacity:1;transform:none}}
+@keyframes revealL{from{opacity:0;transform:translateX(-80px)}to{opacity:1;transform:none}}
+@keyframes revealR{from{opacity:0;transform:translateX(80px)}to{opacity:1;transform:none}}
+@keyframes parUp{from{transform:translateY(120px)}to{transform:translateY(-120px)}}
+@keyframes parDown{from{transform:translateY(-100px) rotate(0deg)}to{transform:translateY(100px) rotate(90deg)}}
+@keyframes zoomIn{from{transform:scale(.6);opacity:.2}to{transform:scale(1);opacity:1}}
+.marquee{animation:marquee 38s linear infinite}
+.marquee-rev{animation:marqueeRev 44s linear infinite}
+.mark{background-image:linear-gradient(#DBB985,#DBB985);background-repeat:no-repeat;background-position:0 88%;background-size:0% 26%;animation:mark 1.1s 1s cubic-bezier(.6,0,.2,1) forwards}
+.spin{animation:spin 26s linear infinite}
+.spin-rev{animation:spinRev 60s linear infinite}
+.swap{animation:fadeSwap .8s ease-out both}
+.btn{transition:transform .25s ease,box-shadow .25s ease}
+.btn:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(8,46,44,.18)}
+@supports (animation-timeline: view()){
+.reveal{animation:reveal linear both;animation-timeline:view();animation-range:entry 0% cover 28%}
+.reveal-l{animation:revealL linear both;animation-timeline:view();animation-range:entry 0% cover 30%}
+.reveal-r{animation:revealR linear both;animation-timeline:view();animation-range:entry 0% cover 30%}
+.par-up{animation:parUp linear both;animation-timeline:view()}
+.par-down{animation:parDown linear both;animation-timeline:view()}
+.zoom{animation:zoomIn linear both;animation-timeline:view();animation-range:entry 0% cover 40%}
+}
+@media (prefers-reduced-motion: reduce){.breathe,.breathe-slow,.drift,.orbit,.rise,.rise2,.rise3,.marquee,.marquee-rev,.float,.wave,.spin,.spin-rev,.swap,.reveal,.reveal-l,.reveal-r,.par-up,.par-down,.zoom{animation:none}.mark{animation:none;background-size:100% 26%}.grow,.move,.card,.btn{transition:none}}
+
+[hidden]{display:none!important}
+.phase-btn{min-height:48px;padding:0 22px;border-radius:999px;cursor:pointer;font:600 14px Poppins,Arial,sans-serif;border:1.5px solid #0F433F;background:transparent;color:#0F433F}
+.phase-btn[aria-pressed="true"]{background:#0F433F;color:#FAF7EE}
+.tq{grid-area:1/1;margin:0;min-height:200px;font-family:Georgia,serif;font-size:clamp(26px,3.4vw,40px);line-height:1.3;transition:opacity .9s ease,transform .9s ease;opacity:0;transform:translateY(18px)}
+.tq.on{opacity:1;transform:none}
+.dot{display:block;width:10px;height:10px;border-radius:999px;background:#C8CBBD;transition:width .4s}
+.dot.on{width:28px;background:#0F433F}
+.pill-opt{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 18px;border-radius:999px;cursor:pointer;border:1.5px solid #C8CBBD;background:#FFFFFF}
+.pill-opt:has(input:checked){border-color:#0F433F;background:#E9EDDF}
+.faq-q{width:100%;min-height:72px;padding:20px 0;display:flex;gap:24px;justify-content:space-between;align-items:center;background:transparent;border:0;text-align:left;cursor:pointer;color:#0F433F;font:500 18px/1.45 Poppins,Arial,sans-serif}
+.faq-icon{flex:none;width:36px;height:36px;border-radius:50%;border:1.5px solid #0F433F;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:400;transition:transform .3s}
+.faq-q[aria-expanded="true"] .faq-icon{transform:rotate(45deg)}
+@media (max-width: 600px){#espacios .spaces-title{font-size:clamp(40px, 13vw, 64px) !important}}
+
+.btn{box-sizing:border-box;max-width:100%;white-space:normal;text-align:center;justify-content:center}
+.faq-q{display:grid;grid-template-columns:minmax(0,1fr) 38px;box-sizing:border-box}
+.faq-q>span:first-child{min-width:0;overflow-wrap:break-word}
+@media(max-width:600px){
+#espacios article.card{padding:28px 24px!important}
+#contacto h2{font-size:clamp(40px,11vw,58px)!important}
+.faq-q{gap:12px;font-size:16px}
+input,textarea{box-sizing:border-box;max-width:100%}
+}
+@media(max-width:600px){#instagram iframe.instagram-media{min-width:0!important;width:100%!important;max-width:100%!important}}
+</style>
+<link rel="canonical" href="https://habitarelpresente.com/espacios/"><meta property="og:title" content="Espacios · Coaching en duelo, familia y crianza · Habitar el presente"><meta property="og:description" content="Tres espacios de acompañamiento online: duelo y cambios vitales, crianza y familia (sesiones, círculos y talleres) y coaching individual 1:1."><meta property="og:url" content="https://habitarelpresente.com/espacios/"><meta property="og:type" content="website"><meta property="og:image" content="https://habitarelpresente.com/assets/cabecera.png"><meta property="og:locale" content="es_ES"></head>
+<body>
+<div style="font-family: 'Poppins', Arial, sans-serif; color: #0F433F; background: #FAF7EE; overflow: hidden; font-size: 16px; line-height: 1.7">
+
+<!-- Cabecera -->
+
+
+<!-- Hero -->
+
+
+<!-- Espacios -->
+
+
+<!-- Testimonios -->
+
+
+
+
+<!-- Escena en movimiento -->
+
+
+<!-- El cuento -->
+
+
+<!-- Sobre mí -->
+
+
+
+
+<!-- Entrevista inicial -->
+
+
+<!-- Instagram -->
+
+
+
+<!-- Preguntas -->
+
+
+<!-- Pie -->
+
+
+<header id="inicio" style="max-width: 1240px; margin: 0 auto; padding: 24px; display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; justify-content: space-between">
+<a href="../" style="display: block; line-height: 0">
+<img src="../assets/logo.png" alt="Habitar el presente" style="height: 50px; width: auto">
+</a>
+<nav aria-label="Principal" style="display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: center; font-size: 15px; font-weight: 500">
+<a href="../espacios/" style="text-decoration: none; padding: 10px 0" aria-current="page">Espacios</a>
+<a href="../#recursos" style="text-decoration: none; padding: 10px 0">Recursos</a>
+<a href="../blog/" style="text-decoration: none; padding: 10px 0">Blog</a>
+<a href="../sobre-mi/" style="text-decoration: none; padding: 10px 0">Sobre mí</a>
+<a href="../preguntas/" style="text-decoration: none; padding: 10px 0">Preguntas</a>
+<a href="#contacto" style="color: #FAF7EE; background: #0F433F; text-decoration: none; padding: 10px 22px; border-radius: 999px">Contacto</a>
+</nav>
+</header><section id="espacios" style="position: relative; padding: 40px 24px 130px">
+<div aria-hidden="true" class="par-down" style="position: absolute; right: -160px; top: 40px; width: 520px; height: 520px; border-radius: 50%; border: 1.5px dashed #C8CBBD"></div>
+<div aria-hidden="true" class="par-up" style="position: absolute; left: -60px; top: 46%; width: 140px; height: 140px; border-radius: 50%; background: #E9EDDF"></div>
+<div style="position: relative; max-width: 1240px; margin: 0 auto">
+<div class="reveal" style="display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: flex-end">
+<div>
+<p style="margin: 0 0 16px; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 600">Encuentra tu espacio</p>
+<h2 class="spaces-title" style="margin: 0; font-family: Georgia, serif; font-weight: 400; font-size: clamp(48px, 7vw, 96px); line-height: 0.98; letter-spacing: -0.01em">Cómo te<br><em>acompañamos</em></h2>
+</div>
+</div>
+<div class="reveal" style="margin-top: 72px; display: flex; flex-direction: column; gap: 24px">
+
+<article class="card" style="background: #0F433F; color: #FAF7EE; border-radius: 32px; padding: 40px; display: flex; flex-wrap: wrap; gap: 28px 64px; align-items: flex-start" id="duelo">
+<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<div aria-hidden="true" class="breathe" style="position: relative; width: 88px; height: 88px">
+<div style="position: absolute; inset: 0; border-radius: 50%; background: #A9AF79"></div>
+<div style="position: absolute; left: 5%; bottom: 5%; width: 80%; height: 80%; border-radius: 50%; background: #082E2C"></div>
+</div>
+<p style="margin: 0; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 600; color: #DBB985">Acompañamiento consciente en duelo</p>
+<h3 style="margin: 0; font-family: Georgia, serif; font-weight: 400; font-size: clamp(34px, 3.6vw, 46px); line-height: 1.08">Habitar • <em>Cuando el mundo sigue</em></h3>
+</div>
+<div style="flex: 2 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<p style="margin: 0; color: #E9EDDF">La gente sigue con su rutina. Están hablando de qué hacer el fin de semana y tú todavía estás intentando hacerte a la idea de que algo importante en tu vida ha cambiado.</p>
+<p style="margin: 0; color: #E9EDDF">A veces ocurre después de una muerte, pero también puede ocurrir al separarte, al cerrar un proyecto, durante un proceso de búsqueda de embarazo, al recibir el diagnóstico de una enfermedad… Hay pérdidas que los demás reconocen enseguida y otras que tienes que explicar desde el principio, incluso a gente que te conoce bien.</p>
+<div id="space1" hidden="" style="color: #E9EDDF; display: flex; flex-direction: column; gap: 16px">
+<p style="margin: 0"><strong style="color: #DBB985">Acompañamiento consciente en duelo.</strong> En las sesiones online puedes hablar de lo que pasó y de cómo es tu vida desde entonces. A veces quieres contar la historia entera porque hasta ahora solo has podido contar un trozo. Otras, te das cuenta de que lo que más te cuesta explicar es lo que esperabas que ocurriera y ya no va a pasar.</p>
+<p style="margin: 0">En los acompañamientos conscientes sostengo desde mi propia experiencia en duelo. Sé lo difícil que puede ser encontrar con quién hablar de lo que pasó y de todo lo que esperabas vivir. En sesión, el punto de partida es cómo lo estás viviendo tú.</p>
+<p style="margin: 0"><strong style="color: #DBB985">Coaching individual.</strong> Quizá en medio de todo esto hay algo concreto que quieres abordar. Por ejemplo, quieres pedir apoyo a tu familia y cada vez que intentas hacerlo acabas diciendo que puedes con todo. O llevas tiempo intentando decidir qué hacer ahora que una etapa se ha cerrado.</p>
+<p style="margin: 0">Tras una pérdida gestacional, perinatal o neonatal, quizá quieras hablar con tu pareja de cómo estáis viviendo la pérdida. O puede que necesites pensar si quieres volver a buscar un embarazo, explorar la fecundación in vitro o la adopción, o dejar de intentarlo.</p>
+<p style="margin: 0">Tú eliges qué quieres trabajar. A través de la escucha y las preguntas, te acompaño a explorar lo que te importa en esa situación y a decidir qué paso tiene sentido para ti.</p>
+<p style="margin: 0"><strong style="color: #DBB985">Atención psicológica.</strong> El proceso parte de una valoración profesional de cómo estás viviendo la pérdida, de tu historia y de las circunstancias que te rodean. A partir de ahí, el psicólogo acuerda contigo cómo trabajar lo que te está afectando, con un enfoque orientado a tu salud mental.</p>
+<p style="margin: 0">El acompañamiento consciente en duelo, el coaching y la atención psicológica cumplen funciones distintas y se complementan cuando responden a lo que necesitas.</p>
+<p style="margin: 0"><strong style="color: #DBB985">Talleres de duelo.</strong> En los talleres compartimos herramientas que puedes llevarte a casa para los días en que la ausencia pesa más. Según el encuentro, también podemos hacer un pequeño ritual para recordar a alguien o dar un lugar a lo que has perdido.</p>
+</div>
+<div style="margin-top: 8px; display: flex; flex-wrap: wrap; gap: 12px">
+<button type="button" data-toggle="space1" aria-controls="space1" aria-expanded="false" style="min-height: 50px; padding: 0 22px; border-radius: 999px; border: 1.5px solid #FAF7EE; background: transparent; color: #FAF7EE; font: 600 14px 'Poppins', Arial, sans-serif; cursor: pointer">Conocer este espacio</button>
+<a class="btn" href="#contacto" style="display: inline-flex; align-items: center; min-height: 50px; padding: 0 22px; border-radius: 999px; background: #FAF7EE; color: #0F433F; text-decoration: none; font-weight: 600; font-size: 14px">Consultar sesiones y talleres de duelo ↗</a>
+</div>
+</div>
+</article>
+
+<article class="card" style="background: #A9AF79; color: #082E2C; border-radius: 32px; padding: 40px; display: flex; flex-wrap: wrap; gap: 28px 64px; align-items: flex-start" id="familias">
+<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<div aria-hidden="true" class="breathe-slow" style="position: relative; width: 88px; height: 88px">
+<div style="position: absolute; inset: 0; border-radius: 50%; background: #FAF7EE"></div>
+<div style="position: absolute; left: 7%; bottom: 8%; width: 60%; height: 60%; border-radius: 50%; background: #082E2C"></div>
+</div>
+<p style="margin: 0; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 600">Crianza y familia</p>
+<h3 style="margin: 0; font-family: Georgia, serif; font-weight: 400; font-size: clamp(34px, 3.6vw, 46px); line-height: 1.08">Habitar • <em>Entre familias</em></h3>
+</div>
+<div style="flex: 2 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<p style="margin: 0">La crianza también se vive en las conversaciones que quedan a medias, en los acuerdos que cuesta sostener y en ese rato al final del día en el que te preguntas cómo lo estás haciendo.</p>
+<p style="margin: 0">Entre familias es un espacio para acompañarte en los retos de criar. Puedes venir sola o solo, en pareja, en familia o en grupo.</p>
+<div id="space2" hidden="" style="display: flex; flex-direction: column; gap: 16px">
+<p style="margin: 0"><strong>Sesiones para madres y padres.</strong> Para las dificultades del día a día: el cansancio, sostener un límite, la culpa después de perder la paciencia, preparar una conversación difícil o acompañar la adolescencia. Partimos de lo que está pasando en tu casa y buscamos pasos que puedas probar.</p>
+<p style="margin: 0"><strong>Sesiones en familia.</strong> Para sentaros juntos y definir qué tipo de crianza queréis. Ponemos en común objetivos, valores y acuerdos, y decidimos cómo llevarlos a la práctica en el día a día. Sirven también cuando hay cambios en la familia: una separación, una familia que se une o una nueva etapa.</p>
+<p style="margin: 0"><strong>Círculos y talleres.</strong> Para compartir con otras madres y padres y escuchar otras formas de vivirlo. También miramos cómo te ves al criar: esa frase en la que reconoces la voz de tus padres, o eso que juraste que nunca harías.</p>
+<p style="margin: 0">Puedes empezar por el formato que te encaje y combinarlos según lo que necesite tu familia.</p>
+</div>
+<div style="margin-top: 8px; display: flex; flex-wrap: wrap; gap: 12px">
+<button type="button" data-toggle="space2" aria-controls="space2" aria-expanded="false" style="min-height: 50px; padding: 0 22px; border-radius: 999px; border: 1.5px solid #082E2C; background: transparent; color: #082E2C; font: 600 14px 'Poppins', Arial, sans-serif; cursor: pointer">Conocer este espacio</button>
+<a class="btn" href="#contacto" style="display: inline-flex; align-items: center; min-height: 50px; padding: 0 22px; border-radius: 999px; background: #082E2C; color: #FAF7EE; text-decoration: none; font-weight: 600; font-size: 14px">Consultar sesiones, círculos y talleres de familia ↗</a>
+</div>
+</div>
+</article>
+
+<article id="en-ti" class="card" style="background: #FFFFFF; border: 1.5px solid #0F433F; border-radius: 32px; padding: 40px; display: flex; flex-wrap: wrap; gap: 28px 64px; align-items: flex-start">
+<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<div aria-hidden="true" class="breathe" style="position: relative; width: 88px; height: 88px">
+<div style="position: absolute; inset: 0; border-radius: 50%; background: #DBB985"></div>
+<div style="position: absolute; left: 9%; bottom: 11%; width: 48%; height: 48%; border-radius: 50%; background: #082E2C"></div>
+</div>
+<p style="margin: 0; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 600">Coaching individual</p>
+<h3 style="margin: 0; font-family: Georgia, serif; font-weight: 400; font-size: clamp(34px, 3.6vw, 46px); line-height: 1.08">Habitar • <em>En ti</em></h3>
+</div>
+<div style="flex: 2 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<p style="margin: 0">Quizá llevas tiempo intentando cambiar algo y siempre acabas en el mismo punto. O sabes lo que quieres, pero todavía te cuesta dar el paso. En las sesiones 1:1 tú eliges qué quieres trabajar y qué te gustaría conseguir.</p>
+<div id="space3" hidden="" style="display: flex; flex-direction: column; gap: 16px">
+<p style="margin: 0">Partimos de una situación de tu vida y la ponemos en relación con lo que quieres conseguir. Revisamos qué estás dando por hecho, qué te frena y qué opciones tienes. A veces, al decir en voz alta lo que llevas tiempo pensando, empiezas a distinguir qué quieres tú y qué estás haciendo por lo que se espera de ti.</p>
+<p style="margin: 0">A medida que entiendes mejor lo que necesitas y lo que te importa, vas ganando confianza en tu criterio y te sientes con más seguridad para dar el paso que tú elijas. Vives la situación con más calma, incluso mientras sigues decidiendo qué hacer.</p>
+</div>
+<div style="margin-top: 8px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
+<button type="button" data-toggle="space3" aria-controls="space3" aria-expanded="false" style="min-height: 50px; padding: 0 22px; border-radius: 999px; border: 1.5px solid #0F433F; background: transparent; color: #0F433F; font: 600 14px 'Poppins', Arial, sans-serif; cursor: pointer">Conocer este espacio</button>
+<a class="btn" href="#contacto" style="display: inline-flex; align-items: center; min-height: 50px; padding: 0 22px; border-radius: 999px; background: #0F433F; color: #FAF7EE; text-decoration: none; font-weight: 600; font-size: 14px">Consultar sesiones ↗</a>
+</div>
+</div>
+</article>
+
+</div>
+<div class="reveal" style="margin-top: 56px; display: flex; justify-content: center">
+<a class="btn" href="#contacto" style="display: inline-flex; align-items: center; gap: 14px; min-height: 64px; padding: 0 40px; border-radius: 999px; background: #0F433F; color: #FAF7EE; text-decoration: none; font-weight: 600; font-size: 18px">Solicitar una entrevista inicial ↓</a>
+</div>
+</div>
+</section><section id="contacto" style="background: #FAF7EE; padding: 24px">
+<div style="position: relative; max-width: 1392px; margin: 0 auto; background: #E9EDDF; color: #0F433F; border-radius: 48px; padding: 130px 24px; overflow: hidden">
+<div class="breathe-slow" aria-hidden="true" style="position: absolute; right: -180px; top: -160px; width: 520px; height: 520px; border-radius: 50%; border: 1.5px solid #C8CBBD"></div>
+<div class="drift" aria-hidden="true" style="position: absolute; left: -120px; bottom: -160px; width: 400px; height: 400px">
+<div style="position: absolute; inset: 0; border-radius: 50%; background: #A9AF79; opacity: 0.55"></div>
+<div style="position: absolute; left: 8%; bottom: 10%; width: 52%; height: 52%; border-radius: 50%; background: #082E2C; opacity: 0.85"></div>
+</div>
+<div class="breathe" aria-hidden="true" style="position: absolute; right: 12%; bottom: 16%; width: 64px; height: 64px; border-radius: 50%; background: #DBB985"></div>
+<div class="zoom" style="position: relative; max-width: 900px; margin: 0 auto; text-align: center">
+<p style="margin: 0 0 20px; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 600">Entrevista inicial</p>
+<h2 style="margin: 0; font-family: Georgia, serif; font-weight: 400; font-size: clamp(52px, 8.5vw, 120px); line-height: 0.98; letter-spacing: -0.01em">¿Es este <em style="background-image: linear-gradient(#DBB985, #DBB985); background-repeat: no-repeat; background-position: 0 88%; background-size: 100% 24%; padding: 0 6px">tu momento?</em></h2>
+<div style="margin: 32px auto 0; max-width: 600px; font-size: 18px; color: #2F5C58">
+<p style="margin: 0">Si necesitas un espacio para hablar de una pérdida o quieres trabajar algo concreto en coaching, puedes solicitar una entrevista inicial con nuestro equipo.</p>
+<p style="margin: 16px 0 0">Hablaremos de lo que necesitas y de qué te gustaría conseguir. A partir de ahí, valoraremos si podemos acompañarte y qué propuesta tendría sentido para ti.</p>
+</div>
+<div style="margin-top:48px;display:flex;justify-content:center">
+<a class="btn interview-cta" href="https://wa.me/34677038110" style="display:inline-flex;align-items:center;justify-content:center;min-height:76px;padding:18px 32px;width:min(100%,440px);border:2px solid #DBB985;border-radius:999px;background:#0F433F;color:#FAF7EE;text-decoration:none;font-size:18px;font-weight:600;line-height:1.4;box-shadow:0 10px 24px rgba(8,46,44,.2)">Solicitar mi entrevista inicial</a>
+</div>
+</div>
+</div>
+</section><footer style="max-width:1240px;margin:0 auto;padding:40px 24px;font-size:15px">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:16px">
+<img src="../assets/cabecera.png" alt="Habitar el presente · Nia Roncero, fundadora del proyecto" style="height:auto;width:clamp(120px,30vw,260px);max-width:45%;display:block">
+<span style="text-align:right">Habitar el presente · Nia Roncero</span>
+</div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:28px;text-align:center">
+<a href="../privacidad.html">Privacidad y protección de datos</a>
+<a href="#inicio" style="font-weight:600">Volver arriba ↑</a>
+</div>
+</footer></div>
+<script src="../assets/web.js"></script>
+
+
+</body></html>
