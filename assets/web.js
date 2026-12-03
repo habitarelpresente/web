@@ -134,3 +134,56 @@
     }
   });
 })();
+
+/* Menú plegable en el móvil y botón flotante de WhatsApp (todas las páginas) */
+(function () {
+  var nav = document.querySelector('header nav');
+  var header = nav && nav.closest('header');
+  var css = document.createElement('style');
+  css.textContent =
+    '.menu-btn{display:none;width:48px;height:48px;border-radius:50%;border:0;background:#0F433F;cursor:pointer;align-items:center;justify-content:center;flex-direction:column;gap:5px;position:relative;z-index:61}' +
+    '.menu-btn span{display:block;width:20px;height:2px;border-radius:2px;background:#FAF7EE;transition:transform .25s ease,opacity .25s ease}' +
+    '.menu-btn[aria-expanded="true"]{background:#FAF7EE}.menu-btn[aria-expanded="true"] span{background:#0F433F}' +
+    '.menu-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}.menu-btn[aria-expanded="true"] span:nth-child(2){opacity:0}.menu-btn[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}' +
+    '.wa-float{position:fixed;right:18px;bottom:18px;z-index:40;display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:0 18px;border-radius:999px;background:#A9AF79;color:#082E2C !important;text-decoration:none;font:600 15px Poppins,Arial,sans-serif;box-shadow:0 10px 24px rgba(8,46,44,.22)}' +
+    '@media (min-width:761px){.wa-float{display:none}}' +
+    '@media (max-width:760px){.menu-btn{display:flex}' +
+    'header nav{display:none !important}' +
+    'header nav.open{display:flex !important;position:fixed;inset:0;z-index:60;background:#0F433F;flex-direction:column;align-items:flex-start !important;justify-content:flex-start;gap:4px !important;padding:100px 28px 32px;font-family:Georgia,serif !important;font-size:30px !important;overflow:auto}' +
+    'header nav.open a{color:#FAF7EE !important;background:none !important;padding:6px 0 !important;border-radius:0 !important}}';
+  document.head.appendChild(css);
+
+  if (nav && header) {
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'menu-btn';
+    btn.setAttribute('aria-label', 'Abrir menú');
+    btn.setAttribute('aria-expanded', 'false');
+    btn.innerHTML = '<span></span><span></span><span></span>';
+    header.appendChild(btn);
+    var close = function () {
+      nav.classList.remove('open');
+      btn.setAttribute('aria-expanded', 'false');
+      btn.setAttribute('aria-label', 'Abrir menú');
+      document.body.style.overflow = '';
+    };
+    btn.addEventListener('click', function () {
+      var open = !nav.classList.contains('open');
+      nav.classList.toggle('open', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+      document.body.style.overflow = open ? 'hidden' : '';
+    });
+    nav.addEventListener('click', function (e) { if (e.target.tagName === 'A') close(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+  }
+
+  var wa = document.createElement('a');
+  wa.className = 'wa-float';
+  wa.href = 'https://wa.me/34677038110';
+  wa.target = '_blank';
+  wa.rel = 'noopener';
+  wa.setAttribute('aria-label', 'Escríbenos por WhatsApp');
+  wa.innerHTML = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.7-5.2A8.5 8.5 0 1 1 21 12z"></path></svg>Escríbenos';
+  document.body.appendChild(wa);
+})();
