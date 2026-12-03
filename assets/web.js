@@ -1,4 +1,5 @@
-/* Habitar el presente · interacciones de la web */
+/* Habitar el presente · interacciones de la web
+   Cada parte solo se activa si esa página la tiene. */
 (function () {
 
   function $(sel, ctx) { return (ctx || document).querySelector(sel); }
@@ -7,6 +8,7 @@
   // Desplegables: espacios y cuento
   $$('[data-toggle]').forEach(function (btn) {
     var target = document.getElementById(btn.getAttribute('data-toggle'));
+    if (!target) return;
     var closedLabel = btn.textContent;
     var openLabel = btn.getAttribute('data-label-open') || 'Cerrar';
     btn.addEventListener('click', function () {
@@ -17,6 +19,13 @@
     });
   });
 
+  // Si se llega a un espacio desde la portada (#duelo, #familias, #en-ti), se abre solo
+  if (location.hash) {
+    var card = document.getElementById(location.hash.slice(1));
+    var tg = card && card.querySelector('[data-toggle]');
+    if (tg && tg.getAttribute('aria-expanded') !== 'true') tg.click();
+  }
+
   // Cuento: círculos que crecen
   var phases = [
     { size: 58, inset: 3.849242, caption: 'Al principio, el duelo lo ocupa casi todo. Parece que no queda sitio para nada más.' },
@@ -24,29 +33,33 @@
     { size: 100, inset: 10.000000, caption: 'Y la vida sigue creciendo. El duelo sigue ahí, pero a su lado ya caben también las risas, los planes y nuevos domingos.' }
   ];
   var phaseBtns = $$('.phase-btn'), life = $('#life'), grief = $('#grief'), caption = $('#caption');
-  var phase = 0, phaseUser = false;
-  function setPhase(i) {
-    phase = i;
-    var p = phases[i];
-    life.style.width = p.size + '%'; life.style.height = p.size + '%';
-    grief.style.left = p.inset + '%';
-    grief.style.bottom = p.inset + '%';
-    caption.textContent = p.caption;
-    phaseBtns.forEach(function (b, j) { b.setAttribute('aria-pressed', j === i ? 'true' : 'false'); });
+  if (life && grief && caption) {
+    var phase = 0, phaseUser = false;
+    var setPhase = function (i) {
+      phase = i;
+      var p = phases[i];
+      life.style.width = p.size + '%'; life.style.height = p.size + '%';
+      grief.style.left = p.inset + '%';
+      grief.style.bottom = p.inset + '%';
+      caption.textContent = p.caption;
+      phaseBtns.forEach(function (b, j) { b.setAttribute('aria-pressed', j === i ? 'true' : 'false'); });
+    };
+    phaseBtns.forEach(function (b, j) { b.addEventListener('click', function () { phaseUser = true; setPhase(j); }); });
+    setInterval(function () { if (!phaseUser) setPhase((phase + 1) % phases.length); }, 4200);
   }
-  phaseBtns.forEach(function (b, j) { b.addEventListener('click', function () { phaseUser = true; setPhase(j); }); });
-  setInterval(function () { if (!phaseUser) setPhase((phase + 1) % phases.length); }, 4200);
 
   // Testimonios
   var tq = $$('.tq'), dots = $$('.dot'), t = 0, tUser = false;
-  function setT(i) {
-    t = (i + tq.length) % tq.length;
-    tq.forEach(function (p, j) { p.classList.toggle('on', j === t); p.setAttribute('aria-hidden', j === t ? 'false' : 'true'); });
-    dots.forEach(function (d, j) { d.classList.toggle('on', j === t); });
+  if (tq.length && $('#tPrev') && $('#tNext')) {
+    var setT = function (i) {
+      t = (i + tq.length) % tq.length;
+      tq.forEach(function (p, j) { p.classList.toggle('on', j === t); p.setAttribute('aria-hidden', j === t ? 'false' : 'true'); });
+      dots.forEach(function (d, j) { d.classList.toggle('on', j === t); });
+    };
+    $('#tPrev').addEventListener('click', function () { tUser = true; setT(t - 1); });
+    $('#tNext').addEventListener('click', function () { tUser = true; setT(t + 1); });
+    setInterval(function () { if (!tUser) setT(t + 1); }, 7000);
   }
-  $('#tPrev').addEventListener('click', function () { tUser = true; setT(t - 1); });
-  $('#tNext').addEventListener('click', function () { tUser = true; setT(t + 1); });
-  setInterval(function () { if (!tUser) setT(t + 1); }, 7000);
 
   // Preguntas frecuentes
   var faqs = $$('.faq-q');
@@ -60,6 +73,7 @@
 
   // Formulario de testimonios
   var formToggle = $('#formToggle'), formBox = $('#formBox'), form = $('#tForm'), sent = $('#formSent');
+  if (!formToggle || !formBox || !form) return;
   var nameBox = $('#nameBox'), nameInput = $('#t-firma'), nameLabel = $('#nameLabel');
   formToggle.addEventListener('click', function () {
     var open = formBox.hasAttribute('hidden');
