@@ -1,0 +1,49 @@
+/* Estilos del blog de Habitar el presente */
+body{margin:0;background:#FAF7EE;color:#0F433F;font-family:'Poppins',Arial,sans-serif;font-size:17px;line-height:1.7}
+a{color:#0F433F}a:hover{color:#082E2C}
+img{max-width:100%;height:auto}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+.narrow{max-width:760px;margin:0 auto;padding:0 24px}
+.site-header{max-width:1240px;margin:0 auto;padding:24px;display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}
+.site-header img{height:50px;width:auto;display:block}
+.site-header nav{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;font-size:15px;font-weight:500}
+.site-header nav a{text-decoration:none;padding:10px 0}
+.site-header nav a.pill{color:#FAF7EE;background:#0F433F;padding:10px 22px;border-radius:999px}
+.eyebrow{margin:0 0 16px;font-size:13px;letter-spacing:.18em;text-transform:uppercase;font-weight:600}
+h1,h2,h3{font-family:Georgia,serif;font-weight:400;line-height:1.12;color:#082E2C}
+h1{font-size:clamp(40px,6vw,76px);margin:0 0 24px}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 22px;border-radius:999px;background:#0F433F;color:#FAF7EE;text-decoration:none;font-weight:600;font-size:14px;transition:transform .25s ease,box-shadow .25s ease}
+.btn:hover{color:#FAF7EE;transform:translateY(-3px);box-shadow:0 10px 24px rgba(8,46,44,.18)}
+.btn.light{background:#FAF7EE;color:#082E2C}.btn.light:hover{color:#082E2C}
+.btn.line{background:transparent;color:#082E2C;border:1.5px solid #082E2C}
+/* Lista de articulos */
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin:32px 0}
+.filters button{min-height:42px;padding:0 18px;border-radius:999px;border:1.5px solid #0F433F;background:transparent;color:#0F433F;font:500 14px 'Poppins',Arial,sans-serif;cursor:pointer}
+.filters button[aria-pressed="true"]{background:#0F433F;color:#FAF7EE}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px}
+.post-card{background:#E9EDDF;border-radius:32px;padding:32px;display:flex;flex-direction:column;gap:14px;text-decoration:none;color:#0F433F;transition:transform .5s ease}
+.post-card:hover{transform:translateY(-6px);color:#0F433F}
+.post-card h3{margin:0;font-size:28px}
+.post-card p{margin:0;font-size:16px}
+.meta{font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;opacity:.8}
+.empty{background:#E9EDDF;border-radius:32px;padding:48px 32px;text-align:center}
+/* Articulo */
+.article-head{padding:40px 0 24px}
+.article-body h2{font-size:clamp(28px,3vw,36px);margin:48px 0 16px}
+.article-body p{margin:0 0 18px}
+.box{border-radius:28px;padding:28px 32px;margin:36px 0}
+.box h3{margin:0 0 12px;font-size:24px}
+.box p:last-child,.box ul:last-child{margin-bottom:0}
+.box.llevarte{background:#E9EDDF}
+.box.habitalo{background:#F0EADC}
+.box.sesion{background:#0F433F;color:#FAF7EE}.box.sesion h3{color:#FAF7EE}
+.box.pregunta{border:1.5px dashed #A9AF79;text-align:center;font-family:Georgia,serif;font-size:22px}
+.cta{background:#A9AF79;color:#082E2C;border-radius:32px;padding:36px 32px;margin:48px 0;display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.cta p{margin:0}
+.firma{display:flex;gap:20px;align-items:center;border-top:1.5px solid #C8CBBD;padding-top:32px;margin-top:48px}
+.firma img{width:84px;height:84px;border-radius:50%;object-fit:cover;flex:none}
+.firma p{margin:0;font-size:15px}
+.aviso{font-size:14px;opacity:.8;margin:24px 0 0}
+.next{font-style:italic;margin:32px 0}
+.site-footer{max-width:1240px;margin:80px auto 0;padding:40px 24px;font-size:15px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;border-top:1.5px solid #E9EDDF}
+.site-footer img{height:40px;width:auto}
