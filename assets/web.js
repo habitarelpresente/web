@@ -113,7 +113,7 @@
           'Tipo de firma': firmaTipo,
           Firma: firmaTipo === 'anon' ? 'Anónimo' : nameInput.value,
           Autorizacion: 'Autoriza publicar el testimonio con la firma elegida, después de revisarlo',
-          'Informacion de privacidad': 'https://habitarelpresente.com/privacidad.html · versión 19/11/2026',
+          'Informacion de privacidad': 'https://habitarelpresente.com/privacidad.html · versión 03/12/2026',
           'Fecha de envio': new Date().toISOString()
         })
       });
