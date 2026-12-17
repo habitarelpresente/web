@@ -17,9 +17,14 @@ function hacerPDF(d,logo){
   tx('PoppinsSB',12,PET);doc.text(lim(d.nombre),M,y);y+=9;
   for(const [q,r] of d.sub||[]){tx('Poppins',10,GRIS);doc.text(lim(q),M,y);y+=5.5;parrafo(r,'PoppinsSB',11.5,TIN,5.8);y+=3}
   if(d.rueda)rueda(d.rueda);
+  if(d.ikigai)ikigai(d.ikigai);
   if(d.cajas)cajas(d.cajas,d.col||2);
+  if(d.pares)for(let i=0;i<d.pares.length;i+=2){
+    const w=84,f=d.pares.slice(i,i+2).map(([q,r])=>[parte(q,'PoppinsSB',10,w),parte(r,'Poppins',10.5,w)]),h=Math.max(...f.map(([q,r])=>q.length*4.8+r.length*5+5.5));
+    cabe(h);f.forEach(([q,r],j)=>{const x=M+j*90;let z=y+3;tx('PoppinsSB',10,PET);for(const l of q){doc.text(l,x,z);z+=4.8}z+=.6;tx('Poppins',10.5,TIN);for(const l of r){doc.text(l,x,z);z+=5}});y+=h;
+  }
   for(const [q,r] of d.notas||[]){
-    cabe(18);y+=3;parrafo(q,'PoppinsSB',11,PET,5.6);y+=.6;parrafo(r,'Poppins',11,TIN,5.6);y+=3;
+    cabe(16);y+=3;parrafo(q,'PoppinsSB',11,PET,5.6);y+=.6;parrafo(r,'Poppins',11,TIN,5.6);y+=3;
   }
   function rueda({a,v,d:g}){
     const n=a.length,P=2*Math.PI/n,X=105,Y=y+40,R=35,C=[PET,OLI,'#5E8580','#7C8450'];
@@ -37,6 +42,15 @@ function hacerPDF(d,logo){
       doc.text(lim(x),M,y);doc.text(String(h),M+80,y,{align:'center'});doc.text(String(m),M+115,y,{align:'center'});
       doc.text(m===h?'Ya está ahí':(m>h?'+':'-')+Math.abs(m-h),M+A,y,{align:"right"});y+=2.1});
     y+=6;
+  }
+  function ikigai(c){
+    const X=105,Y=y+34,R=21,o=14.5;
+    [[0,-o],[-o,0],[o,0],[0,o]].forEach(([a,b],i)=>{doc.setGState(new doc.GState({opacity:.42}));doc.setFillColor(c[i]);doc.circle(X+a,Y+b,R,'F');doc.setGState(new doc.GState({opacity:1}));doc.setDrawColor(c[i]);doc.setLineWidth(.3);doc.circle(X+a,Y+b,R,'S')});
+    tx('Poppins',8,TIN);const f=(ls,x,z)=>ls.forEach((l,i)=>doc.text(l,X+x,Y+z+i*3.4,{align:'center'}));
+    f(['Lo que','amo'],0,-27);f(['Lo que se','me da bien'],-26,-.6);f(['Lo que el','mundo','necesita'],26,-2.4);f(['Por lo que me','pueden pagar'],0,26);
+    tx('Poppins',6.6,TIN);f(['Pasión'],-12.6,-11.2);f(['Misión'],12.6,-11.2);f(['Profesión'],-12.6,13);f(['Vocación'],12.6,13);
+    doc.setFillColor('#FAF7EE');doc.circle(X,Y,6.2,'F');tx('Gelasio',10.5,TIN);doc.text('Ikigai',X,Y+1.2,{align:'center'});
+    y=Y+39.5;
   }
   function cajas(cs,col){
     const g=6,w=(A-g*(col-1))/col;
