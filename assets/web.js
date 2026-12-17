@@ -150,7 +150,7 @@
     '@media (max-width:760px){.menu-btn{display:flex}' +
     'header nav{display:none !important}' +
     'header nav.open{display:flex !important;position:fixed;inset:0;z-index:60;background:#0F433F;flex-direction:column;align-items:flex-start !important;justify-content:flex-start;gap:4px !important;padding:100px 28px 32px;font-family:Georgia,serif !important;font-size:30px !important;overflow:auto}' +
-    'header nav.open a{color:#FAF7EE !important;background:none !important;padding:6px 0 !important;border-radius:0 !important}}';
+    'header nav.open a{color:#FAF7EE !important;background:none !important;padding:6px 0 !important;border:0 !important;border-radius:0 !important}}';
   document.head.appendChild(css);
 
   if (nav && header) {
