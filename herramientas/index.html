@@ -46,7 +46,7 @@ button,input,textarea,.wa{font:inherit;color:inherit}
 <section class="band portada">
   <div><h1>Tu espacio de herramientas</h1>
   <p class="t">Cada herramienta tiene su momento. Cuando llegue el tuyo, Nia te dará un código para abrirla.</p></div>
-  <div class="circ"><form id="forma"><label for="codigo">Escribe tu código</label><input id="codigo" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24"><button>Abrir</button><p id="dice" role="status"></p></form></div>
+  <div class="circ"><form id="forma"><label for="codigo">Escribe tu código</label><input id="codigo" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="60"><button>Abrir</button><p id="dice" role="status"></p></form></div>
 </section>
 <style>
 .mias{background:var(--beige)}.mias .band{padding-block:32px 40px}
@@ -58,7 +58,20 @@ button,input,textarea,.wa{font:inherit;color:inherit}
 .mias li span{color:var(--mute);font-size:15px}
 #vacio{margin-top:8px;max-width:60ch}
 </style>
-<section class="mias"><div class="band"><h2>Tus herramientas</h2><p id="vacio">Aquí irán apareciendo las que abras. Se quedan guardadas en este dispositivo.</p><ul id="lista"></ul></div></section>
+<style>
+.nia{background:var(--beige)}.nia .band{padding-block:32px 40px}
+.nia h2{font-size:30px}.nia h3{font:400 22px/1.2 Georgia,serif;margin:28px 0 0}
+.nia ul{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:12px}
+.nia li{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;gap:4px}
+.nia li b{font-size:17px}.nia li p{color:var(--mute);font-size:15px}
+.nia li strong{font-size:24px;line-height:1.3;color:var(--pet);margin-top:6px}
+.nia .bt{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.nia button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--pet);background:none;color:var(--pet);cursor:pointer}
+.nia .ab{background:var(--pet);color:var(--bg)}
+#niadice{min-height:26px;margin-top:14px;font-weight:600}
+</style>
+<section class="nia" id="nia" hidden><div class="band"><h2>Todas mis herramientas</h2><p>Solo se ve con tu código maestro.</p><div id="cats"></div><p id="niadice" role="status"></p><button type="button" id="salir">Cerrar mi panel en este dispositivo</button></div></section>
+<section class="mias" id="mias"><div class="band"><h2>Tus herramientas</h2><p id="vacio">Aquí irán apareciendo las que abras. Se quedan guardadas en este dispositivo.</p><ul id="lista"></ul></div></section>
 </div>
 <div id="vista"></div>
 <template id="t-rueda">
@@ -261,8 +274,10 @@ input,textarea{width:100%;min-height:44px;border:1px solid var(--line);border-ra
 <script>
 {
 /* Una entrada por herramienta: h es la huella SHA-256 del código */
-const HERR=[{id:'rueda',n:'Rueda de la vida',d:'Cómo estás hoy y dónde te gustaría estar',h:"0e6887930b7624c735d8fecd40958e032103d41dec218e68b929aa5d885f2feb"},
-{id:'dafo',n:'DAFO',d:'Lo que tienes a favor, lo que te frena y tu primer paso',h:"a50f06f78a84a926b9ee993d6e26248db3316f68d873b37a2c6833b42ee83acc"}];
+const HERR=[{id:'rueda',c:'Punto de partida',n:'Rueda de la vida',d:'Cómo estás hoy y dónde te gustaría estar',h:"0e6887930b7624c735d8fecd40958e032103d41dec218e68b929aa5d885f2feb"},
+{id:'dafo',c:'Análisis y decisiones',n:'DAFO',d:'Lo que tienes a favor, lo que te frena y tu primer paso',h:"a50f06f78a84a926b9ee993d6e26248db3316f68d873b37a2c6833b42ee83acc"}];
+/* Códigos cifrados con el código maestro de Nia */
+const CAJA={s:'HMt4n6pmvhSznW2QtjVHYg==',i:'4iawt9qj3xrRD5et',d:'z6yDwEb+UunDvQDd5pFywBJMh/n7/Bd392D+cCTXclsAAK2Q9qOV9NLpJwCl1g3N7YGny+Bn'};
 const INI={
 rueda(previo){
 const BASE=['Trabajo','Dinero','Tiempo','Pareja','Familia','Amistades','Salud','Yo'];
@@ -411,6 +426,27 @@ function lista(){
   for(const t of HERR)if(ab.includes(t.id)){const li=document.createElement('li');li.innerHTML='<button type="button"><i></i><div><b></b><span></span></div></button>';
     li.querySelector('b').textContent=t.n;li.querySelector('span').textContent=t.d;li.firstChild.addEventListener('click',()=>abre(t.id));$('lista').append(li)}
 }
+const KN='espacio-nia',DIR='https://habitarelpresente.com/herramientas/';
+const de=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0));
+async function descifra(c){
+  const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(c),'PBKDF2',false,['deriveKey']);
+  const a=await crypto.subtle.deriveKey({name:'PBKDF2',salt:de(CAJA.s),iterations:600000,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['decrypt']);
+  return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:de(CAJA.i)},a,de(CAJA.d))));
+}
+function panel(cod){
+  $('nia').hidden=!cod;$('mias').hidden=!!cod;$('cats').replaceChildren();if(!cod)return;
+  for(const c of new Set(HERR.map(t=>t.c))){
+    const h=document.createElement('h3'),u=document.createElement('ul');h.textContent=c;$('cats').append(h,u);
+    for(const t of HERR.filter(t=>t.c===c)){
+      const l=document.createElement('li');l.innerHTML='<b></b><p></p><strong></strong><div class="bt"><button type="button" class="ab">Abrir</button><button type="button">Copiar mensaje para cliente</button></div>';
+      l.children[0].textContent=t.n;l.children[1].textContent=t.d;l.children[2].textContent=cod[t.id]||'';
+      const [a,m]=l.querySelectorAll('button');a.addEventListener('click',()=>abre(t.id));
+      m.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('Te abro una herramienta para trabajar: '+t.n+'.\nEntra aquí: '+DIR+'\nTu código: '+cod[t.id]);$('niadice').textContent='Mensaje de «'+t.n+'» copiado. Ya puedes pegarlo en WhatsApp.'}catch{$('niadice').textContent='No se ha podido copiar.'}});
+      u.append(l);
+    }
+  }
+}
+$('salir').addEventListener('click',()=>{try{localStorage.removeItem(KN)}catch{}panel(null);scrollTo(0,0)});
 function abre(id,previo){
   vista=id;$('inicio').hidden=true;$('volver').hidden=false;
   $('vista').replaceChildren($('t-'+id).content.cloneNode(true));estado=INI[id](previo);scrollTo(0,0);
@@ -423,12 +459,14 @@ $('forma').addEventListener('submit',async e=>{
   if(!c){$('dice').textContent='Escribe el código que te ha dado Nia.';return}
   let h='';try{h=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(c)))].map(b=>b.toString(16).padStart(2,'0')).join('')}catch{$('dice').textContent='Este navegador no puede comprobar el código. Prueba con otro.';return}
   const t=HERR.find(t=>t.h===h);
+  if(!t&&c.length>14){$('dice').textContent='Comprobando…';try{const k=await descifra(c);try{localStorage.setItem(KN,c)}catch{}$('codigo').value='';$('dice').textContent='';panel(k);$('nia').scrollIntoView();return}catch{}}
   if(!t){$('dice').textContent='Ese código no abre ninguna herramienta. Revísalo o pregúntale a Nia.';return}
   if(!ab.includes(t.id))ab.push(t.id);guarda();$('codigo').value='';lista();abre(t.id);
 });
 const arranca=d=>{
   if(d&&Array.isArray(d.ab))ab=d.ab;else try{const g=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(g))ab=g}catch{}
   ab=ab.filter(i=>HERR.some(t=>t.id===i));lista();
+  try{const m=localStorage.getItem(KN);if(m)descifra(m).then(panel,()=>{})}catch{}
   if(d&&ab.includes(d.vista))abre(d.vista,d.datos);
 };
 arranca();
