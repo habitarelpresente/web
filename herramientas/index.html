@@ -27,6 +27,7 @@ button,input,textarea,.wa{font:inherit;color:inherit}
 </head>
 <body>
 <style>
+.una{background:var(--beige);border-radius:12px;padding:10px 14px;margin:0 0 10px;font-size:15px;line-height:1.45}
 .marca{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;padding-top:18px}
 .marca img{display:block;height:56px;width:auto;max-width:100%}
 .volver{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer}
@@ -232,7 +233,8 @@ input,textarea{width:100%;min-height:44px;border:1px solid var(--line);border-ra
   <div class="cuad" id="cuad"></div>
   <div class="panel" id="panel">
     <h2 id="pt"></h2><p id="pd"></p><ul class="q" id="pq"></ul>
-    <form class="mete" id="mete"><input id="nuevo" maxlength="100" aria-label="Escribe una idea" autocomplete="off"><button>Añadir</button></form>
+    <p class="una" id="una"><b>Una sola idea por línea.</b> Escríbela, pulsa «Añadir» y escribe la siguiente.</p>
+    <form class="mete" id="mete"><input id="nuevo" aria-describedby="una" placeholder="Una idea" maxlength="100" aria-label="Escribe una idea" autocomplete="off"><button>Añadir</button></form>
     <ul id="items"></ul>
     <button type="button" class="sig" id="sig"></button>
     <p id="av1" role="status"></p>
@@ -334,7 +336,8 @@ input,textarea{width:100%;min-height:44px;border:1px solid var(--line);border-ra
   <div class="tres" id="cuad"></div>
   <div class="panel" id="panel">
     <h2 id="pt"></h2><p id="pd"></p><ul class="q" id="pq"></ul>
-    <form class="mete" id="mete"><input id="nuevo" maxlength="120" aria-label="Escribe una idea" autocomplete="off"><button>Añadir</button></form>
+    <p class="una" id="una"><b>Una sola idea por línea.</b> Escríbela, pulsa «Añadir» y escribe la siguiente.</p>
+    <form class="mete" id="mete"><input id="nuevo" aria-describedby="una" placeholder="Una idea" maxlength="120" aria-label="Escribe una idea" autocomplete="off"><button>Añadir</button></form>
     <ul id="items"></ul>
     <button type="button" class="sig" id="sig"></button>
     <p id="av1" role="status"></p>
@@ -534,7 +537,8 @@ input,textarea{width:100%;min-height:44px;border:1px solid var(--line);border-ra
   <div class="iki"><svg viewBox="4 4 312 312" aria-label="Los cuatro círculos del ikigai" id="iki"></svg></div>
   <div class="panel" id="panel">
     <h2 id="pt"></h2><p id="pd"></p><ul class="q" id="pq"></ul>
-    <form class="mete" id="mete"><input id="nuevo" maxlength="80" aria-label="Escribe una idea" autocomplete="off"><button>Añadir</button></form>
+    <p class="una" id="una"><b>Una sola respuesta por línea.</b> Escríbela, pulsa «Añadir» y escribe la siguiente.</p>
+    <form class="mete" id="mete"><input id="nuevo" aria-describedby="una" placeholder="Una respuesta" maxlength="80" aria-label="Escribe una idea" autocomplete="off"><button>Añadir</button></form>
     <ul id="items"></ul>
     <button type="button" class="sig" id="sig"></button>
     <p id="av1" role="status"></p>
@@ -655,7 +659,8 @@ input,textarea{width:100%;min-height:44px;border:1px solid var(--line);border-ra
   <div class="panel" id="panel">
     <div class="pasos"><button type="button" id="j1">1 · Me empuja</button><button type="button" id="j2">2 · Me frena</button></div>
     <h2 id="pt"></h2><p id="pd"></p><ul class="q" id="pq"></ul>
-    <form class="mete" id="mete"><input id="nuevo" maxlength="70" aria-label="Escribe una fuerza" autocomplete="off"><button>Añadir</button></form>
+    <p class="una" id="una"><b>Una sola fuerza por línea.</b> Escríbela, pulsa «Añadir» y escribe la siguiente.</p>
+    <form class="mete" id="mete"><input id="nuevo" aria-describedby="una" placeholder="Una fuerza" maxlength="70" aria-label="Escribe una fuerza" autocomplete="off"><button>Añadir</button></form>
     <ul id="items"></ul>
     <button type="button" class="sig" id="sig"></button>
     <p id="av1" role="status"></p>
