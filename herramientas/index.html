@@ -157,6 +157,7 @@ input,textarea{width:100%;min-height:44px;border:1px solid var(--line);border-ra
 .dist li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:8px 0}
 .dist b{font-weight:600}.dist div{grid-column:1/-1;height:10px;border-radius:5px;background:rgba(250,247,238,.16);position:relative}
 .dist div i{position:absolute;inset-block:0;border-radius:5px;background:var(--gold)}
+.fecha{margin-top:22px}.fecha+.acc{margin-top:12px}
 .priv{font-size:14px;margin-top:8px;max-width:62ch}
 </style>
 <section class="fin"><div class="band">
@@ -168,8 +169,10 @@ input,textarea{width:100%;min-height:44px;border:1px solid var(--line);border-ra
   <textarea id="idea" required rows="3" maxlength="500"></textarea>
   <label for="quien">Tu nombre</label>
   <input id="quien" required maxlength="40" autocomplete="given-name">
+  <p class="fecha" id="fecha"></p>
   <div class="acc">
     <a class="wa" id="wa" href="https://wa.me/34677038110" target="_blank" rel="noopener">Enviar a Nia por WhatsApp</a>
+    <button id="mio" type="button">Enviármelo a mí</button>
     <button id="copiar" type="button">Copiar mi rueda</button>
     <button id="borrar" type="button">Empezar de nuevo</button>
   </div>
@@ -244,6 +247,7 @@ input,textarea{width:100%;min-height:44px;border:1px solid var(--line);border-ra
 .dist li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:8px 0}
 .dist b{font-weight:600}.dist div{grid-column:1/-1;height:10px;border-radius:5px;background:rgba(250,247,238,.16);position:relative}
 .dist div i{position:absolute;inset-block:0;border-radius:5px;background:var(--gold)}
+.fecha{margin-top:22px}.fecha+.acc{margin-top:12px}
 .priv{font-size:14px;margin-top:8px;max-width:62ch}
 </style>
 <style>
@@ -265,9 +269,113 @@ input,textarea{width:100%;min-height:44px;border:1px solid var(--line);border-ra
   <textarea id="paso" rows="3" maxlength="300" required></textarea>
   <label for="quien">Tu nombre</label>
   <input id="quien" maxlength="40" autocomplete="given-name" required>
+  <p class="fecha" id="fecha"></p>
   <div class="acc">
     <a class="wa" id="wa" href="https://wa.me/34677038110" target="_blank" rel="noopener">Enviar a Nia por WhatsApp</a>
+    <button id="mio" type="button">Enviármelo a mí</button>
     <button id="copiar" type="button">Copiar mi DAFO</button>
+    <button id="borrar" type="button">Empezar de nuevo</button>
+  </div>
+  <p id="aviso" role="status"></p>
+  <p class="priv">Lo que escribes se guarda solo en este dispositivo. Nia no lo ve hasta que tú se lo envías.</p>
+</div></section>
+</template>
+<template id="t-disney">
+<style>
+.intro{padding-top:18px}.intro h1{font-size:clamp(32px,5vw,46px);line-height:1.08}
+.intro ul{margin:12px 0 0;padding-left:20px;max-width:60ch}.intro li{margin:4px 0}
+.intro label{display:block;font-weight:600;margin:18px 0 6px}
+input,textarea{width:100%;min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:10px 12px;font-size:16px}
+.intro input{max-width:620px;display:block}
+.dafo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px 48px;align-items:start;padding-block:24px 36px}
+.panel h2{font-size:28px;line-height:1.15}
+.panel .q{margin:10px 0 14px;padding-left:20px;color:var(--mute)}
+.mete{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.mete button{min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--pet);background:none;color:var(--pet);font-weight:600;cursor:pointer}
+#items{list-style:none;margin:8px 0 0;padding:0}
+#items li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:4px 0;overflow-wrap:anywhere}
+#items button{min-height:44px;padding:0 8px;border:0;background:none;color:var(--mute);text-decoration:underline;font-size:14px;cursor:pointer}
+.sig{width:100%;min-height:48px;margin-top:16px;border:0;border-radius:999px;background:var(--pet);color:var(--bg);font-weight:600;cursor:pointer}
+#av1{color:var(--err);min-height:24px;margin-top:8px}
+@media(max-width:760px){.dafo{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>
+.tres{position:relative;width:min(100%,390px);aspect-ratio:1/.94;margin-inline:auto}
+.tres button{position:absolute;width:53%;aspect-ratio:1;border:0;border-radius:50%;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.25;font-size:16px;padding:0 8px}
+.tres b{font:400 36px/1 Georgia,serif;margin-bottom:4px}.tres small{font-size:13px}
+.tres .S{left:23.5%;top:0;background:var(--gold);color:var(--ink)}
+.tres .R{left:0;bottom:0;background:var(--pet);color:var(--bg)}
+.tres .C{right:0;bottom:0;background:var(--oli);color:var(--ink)}
+.tres [aria-pressed=true]{z-index:1;box-shadow:0 0 0 5px var(--bg),0 0 0 8px var(--ink)}
+.tres [aria-pressed=true] span{text-decoration:underline;text-underline-offset:4px}
+.res .S{background:var(--gold)}.res .R{background:var(--pet)}.res .C{background:var(--oli)}
+</style>
+<section class="band intro">
+  <h1>Estrategia Disney</h1>
+  <ul>
+    <li>Vas a mirar lo mismo desde tres lugares distintos</li>
+    <li>Primero sueñas, después planificas y al final revisas</li>
+    <li>Quédate en un solo lugar cada vez, sin mezclar</li>
+  </ul>
+  <label for="tema">¿Qué quieres conseguir o crear?</label>
+  <input id="tema" maxlength="100" required>
+</section>
+<section class="band dafo">
+  <div class="tres" id="cuad"></div>
+  <div class="panel" id="panel">
+    <h2 id="pt"></h2><p id="pd"></p><ul class="q" id="pq"></ul>
+    <form class="mete" id="mete"><input id="nuevo" maxlength="120" aria-label="Escribe una idea" autocomplete="off"><button>Añadir</button></form>
+    <ul id="items"></ul>
+    <button type="button" class="sig" id="sig"></button>
+    <p id="av1" role="status"></p>
+  </div>
+</section>
+<style>
+.fin{background:var(--pet);color:var(--bg)}
+.fin .band{padding-block:32px 36px}
+.fin h2{font-size:28px;line-height:1.15}
+.fin label{display:block;margin-top:20px;font-weight:600}
+.fin label+*{margin-top:8px}
+.fin input,.fin textarea{color:var(--ink);max-width:620px;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chips button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--oli);background:none;color:var(--bg);cursor:pointer}
+.chips .on{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.acc{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.acc a,.acc button{min-height:48px;padding:0 22px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer;border:1px solid var(--bg);background:none;color:var(--bg)}
+.acc .wa{background:var(--bg);color:var(--ink);font-weight:600}
+#aviso{margin-top:12px;min-height:24px;color:var(--gold)}
+.dist{list-style:none;margin:14px 0 28px;padding:0;max-width:620px}
+.dist li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:8px 0}
+.dist b{font-weight:600}.dist div{grid-column:1/-1;height:10px;border-radius:5px;background:rgba(250,247,238,.16);position:relative}
+.dist div i{position:absolute;inset-block:0;border-radius:5px;background:var(--gold)}
+.fecha{margin-top:22px}.fecha+.acc{margin-top:12px}
+.priv{font-size:14px;margin-top:8px;max-width:62ch}
+</style>
+<style>
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin:16px 0 32px}
+.res div{border-radius:18px;padding:14px 16px;background:var(--bg);color:var(--ink);overflow-wrap:anywhere}
+.res h3{font:400 20px/1.2 Georgia,serif;margin:0;display:flex;align-items:center;gap:8px}
+.res i{width:14px;height:14px;border-radius:50%;flex:none}
+.res ul{margin:8px 0 0;padding-left:20px}
+.fin .chips button{text-align:left;padding-block:8px;border-radius:22px;overflow-wrap:anywhere}
+.fin .sub{font-weight:600;margin-top:22px}
+</style>
+<section class="fin" id="fin"><div class="band">
+  <h2>Así queda tu idea</h2>
+  <div class="res" id="res"></div>
+  <h2>Y ahora, mejórala</h2>
+  <label for="ajuste">Después de escuchar al Crítico/a, ¿qué cambias o añades en tu plan?</label>
+  <textarea id="ajuste" rows="3" maxlength="300" required></textarea>
+  <p class="sub">¿En qué lugar te ha costado más estar?</p><div class="chips" id="cuesta"></div>
+  <label for="paso">¿Qué primer paso puedes dar esta semana?</label>
+  <textarea id="paso" rows="3" maxlength="300" required></textarea>
+  <label for="quien">Tu nombre</label>
+  <input id="quien" maxlength="40" autocomplete="given-name" required>
+  <p class="fecha" id="fecha"></p>
+  <div class="acc">
+    <a class="wa" id="wa" href="https://wa.me/34677038110" target="_blank" rel="noopener">Enviar a Nia por WhatsApp</a>
+    <button id="mio" type="button">Enviármelo a mí</button>
+    <button id="copiar" type="button">Copiar mi estrategia</button>
     <button id="borrar" type="button">Empezar de nuevo</button>
   </div>
   <p id="aviso" role="status"></p>
@@ -280,9 +388,22 @@ input,textarea{width:100%;min-height:44px;border:1px solid var(--line);border-ra
 {
 /* Una entrada por herramienta: h es la huella SHA-256 del código */
 const HERR=[{id:'rueda',c:'Punto de partida',n:'Rueda de la vida',d:'Cómo estás hoy y dónde te gustaría estar',h:"4b35207c4fabc38d0c0d3f1e6c0d49ca892eba2ce3840ee8661634ca2d50abba"},
-{id:'dafo',c:'Análisis y decisiones',n:'DAFO',d:'Lo que tienes a favor, lo que te frena y tu primer paso',h:"d89a0af36b55e403de2b82486a5ab28db4f851800e582d961815b2ed141342b9"}];
+{id:'dafo',c:'Análisis y decisiones',n:'DAFO',d:'Lo que tienes a favor, lo que te frena y tu primer paso',h:"d89a0af36b55e403de2b82486a5ab28db4f851800e582d961815b2ed141342b9"},
+{id:'disney',c:'Objetivos y acción',n:'Estrategia Disney',d:'Sueña, planifica y revisa una idea desde tres lugares',h:"1633bb72e1c9a8567625b1ae1669648c24e3e3077080f5b1ef8225a4bc6affe7"}];
 /* Códigos cifrados con el código maestro de Nia */
-const CAJA={s:'/cN0IKao6cYaZXU6Utt1Nw==',i:'VlVlpCFXCk2LdBKI',d:'cXUihf3UpCtmxxgFTKeJGvqT666pRErrCs9aRJ4k7PSv7+4P7HvQ3vjyJZ2JB0RXxt8rP377l1PAwxsYWQ=='};
+const CAJA={s:'R3xA9JGqr0QvDsEHhpxCxQ==',i:'aK68E/iZ4ceT9c7H',d:'JHqyTnGewE7HMXFg5iYB49C4k5fPw0vxyHjhrCv/facrwGZlYfBRF0xPNjh+VmTwVPaay1cWhyFs+3bEgFuD7xhl9CV2bjN5GFVmoozBZBeWt021HQ=='};
+const fecha=()=>new Date().toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'});
+/* Común a todas las herramientas: fecha, envío a Nia y envío a uno mismo */
+function informe(titulo,texto,falta){
+  $('fecha').textContent='Fecha: '+fecha();
+  $('wa').addEventListener('click',()=>{$('wa').href='https://wa.me/34677038110?text='+encodeURIComponent(texto())});
+  const correo=()=>{location.href='mailto:?subject='+encodeURIComponent(titulo+' · '+fecha())+'&body='+encodeURIComponent(texto().replace(/\n/g,'\r\n'))};
+  $('mio').addEventListener('click',async()=>{
+    if(falta())return;
+    if(!navigator.share)return correo();
+    try{await navigator.share({title:titulo+' · '+fecha(),text:texto()})}catch(e){if(e.name!=='AbortError')correo()}
+  });
+}
 const INI={
 rueda(previo){
 const BASE=['Trabajo','Dinero','Tiempo','Pareja','Familia','Amistades','Salud','Yo'];
@@ -311,7 +432,7 @@ BASE.forEach((_,i)=>{
   n.addEventListener('input',()=>{s.a[i]=n.value.trim()||BASE[i];pinta()});
   $('nombres').append(n);noms.push(n);
 });
-const texto=()=>'Mi rueda de la vida'+(s.quien.trim()?' · '+s.quien.trim():'')+'\n'+s.a.map((a,i)=>'- '+a+': hoy '+s.v[i]+', me gustaría '+s.d[i]).join('\n')+(s.e>=0?'\n\nQuiero empezar por: '+s.a[s.e]:'')+(s.idea.trim()?'\nPara subir un punto: '+s.idea.trim():'');
+const texto=()=>'Mi rueda de la vida'+(s.quien.trim()?' · '+s.quien.trim():'')+'\nFecha: '+fecha()+'\n\n'+s.a.map((a,i)=>'- '+a+': hoy '+s.v[i]+', me gustaría '+s.d[i]).join('\n')+(s.e>=0?'\n\nQuiero empezar por: '+s.a[s.e]:'')+(s.idea.trim()?'\nPara subir un punto: '+s.idea.trim():'');
 const cu=(v,c)=>{const r=R*v/10;return v?'M'+X+' '+Y+' L'+pt(r,c-P/2)+' A'+r+' '+r+' 0 0 1 '+pt(r,c+P/2)+' Z':'M0 0'};
 const dif=n=>n===0?'ya estás ahí':(n>0?'+':'−')+Math.abs(n)+(Math.abs(n)===1?' punto':' puntos');
 function pinta(){
@@ -362,6 +483,7 @@ const start=d=>{
   campos();pinta();
 };
 start(previo);
+informe('Mi rueda de la vida',texto,falta);
 return ()=>s;
 },
 dafo(){
@@ -378,7 +500,7 @@ try{const g=JSON.parse(localStorage.getItem(K));if(g&&g.q&&OR.every(k=>Array.isA
 const li=(x,tag='li')=>{const e=document.createElement(tag);e.textContent=x;return e};
 OR.forEach(k=>{const b=document.createElement('button');b.type='button';b.className=k;b.dataset.k=k;b.innerHTML='<b>'+k+'</b><span>'+Q[k][0]+'</span><em>'+IE(k)[0]+'</em><small>'+IE(k)[1]+'</small>';
   b.addEventListener('click',()=>ir(k));$('cuad').append(b)});
-const texto=()=>'Mi DAFO · '+s.quien.trim()+'\nSobre: '+s.tema.trim()+OR.map(k=>'\n\n'+Q[k][0]+' ('+IE(k).join(', ').toLowerCase()+')\n'+s.q[k].map(x=>'- '+x).join('\n')).join('')+'\n\nMe apoyo en: '+s.f+'\nQuiero trabajar: '+s.t+'\nPrimer paso esta semana: '+s.paso.trim();
+const texto=()=>'Mi DAFO · '+s.quien.trim()+'\nFecha: '+fecha()+'\nSobre: '+s.tema.trim()+OR.map(k=>'\n\n'+Q[k][0]+' ('+IE(k).join(', ').toLowerCase()+')\n'+s.q[k].map(x=>'- '+x).join('\n')).join('')+'\n\nMe apoyo en: '+s.f+'\nQuiero trabajar: '+s.t+'\nPrimer paso esta semana: '+s.paso.trim();
 function chips(id,lista,campo){
   $(id).replaceChildren(...lista.map(x=>{const b=li(x,'button');b.type='button';const on=s[campo]===x;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.addEventListener('click',()=>{s[campo]=on?'':x;pinta()});return b}));
   if(!lista.length)$(id).append(li('Aparecerá aquí cuando lo escribas arriba.','p'));
@@ -421,6 +543,58 @@ $('wa').addEventListener('click',e=>{if(falta())e.preventDefault()});
 $('copiar').addEventListener('click',async()=>{if(falta())return;try{await navigator.clipboard.writeText(texto());$('aviso').textContent='Copiado. Ya puedes pegarlo donde quieras.'}catch{$('aviso').textContent='No se ha podido copiar. Haz una captura de pantalla.'}});
 $('borrar').addEventListener('click',()=>{if(Date.now()-seguro>5000){seguro=Date.now();$('aviso').textContent='Se borrará todo lo escrito. Pulsa otra vez para confirmar.';return}seguro=0;s=nuevo();for(const c of ['tema','paso','quien','nuevo'])$(c).value='';pinta();scrollTo(0,0)});
 pinta();
+informe('Mi DAFO',texto,falta);
+return ()=>s;
+},
+disney(){
+const K='disney-1',OR=['S','R','C'],MAX=6,CAMPOS=['tema','ajuste','paso','quien'];
+const Q={
+S:['Soñador/a','¿Qué quiero?','Aquí todo es posible. Todavía no pienses en cómo hacerlo.',['Si supieras que va a salir bien, ¿qué harías?','¿Cómo lo ves cuando ya está hecho?','¿Qué es lo que más te ilusiona?']],
+R:['Realista','¿Cómo lo hago?','Da el sueño por posible y piensa cómo se hace.',['¿Qué pasos hay que dar y en qué orden?','¿Qué necesitas y quién te puede ayudar?','¿Para cuándo lo quieres?']],
+C:['Crítico/a','¿Qué mejoro?','Revisa el plan para hacerlo más fuerte. Se cuestiona el plan, nunca a ti.',['¿Qué podría fallar?','¿Qué falta o no se ha tenido en cuenta?','¿Qué haría que funcionara mejor?']]};
+const nuevo=()=>({tema:'',q:{S:[],R:[],C:[]},p:'S',ajuste:'',cuesta:'',paso:'',quien:''});
+let s=nuevo(),seguro=0;
+try{const g=JSON.parse(localStorage.getItem(K));if(g&&g.q&&OR.every(k=>Array.isArray(g.q[k])))s={...nuevo(),...g}}catch{}
+const li=(x,tag='li')=>{const e=document.createElement(tag);e.textContent=x;return e};
+OR.forEach((k,i)=>{const b=document.createElement('button');b.type='button';b.className=k;b.dataset.k=k;b.innerHTML='<b>'+(i+1)+'</b><span>'+Q[k][0]+'</span><small>'+Q[k][1]+'</small>';b.addEventListener('click',()=>ir(k));$('cuad').append(b)});
+const texto=()=>'Mi Estrategia Disney · '+s.quien.trim()+'\nFecha: '+fecha()+'\nQuiero: '+s.tema.trim()+OR.map(k=>'\n\n'+Q[k][0]+' ('+Q[k][1]+')\n'+s.q[k].map(x=>'- '+x).join('\n')).join('')+'\n\nCambio o añado: '+s.ajuste.trim()+'\nMe ha costado más: '+s.cuesta+'\nPrimer paso esta semana: '+s.paso.trim();
+const guarda=()=>{try{localStorage.setItem(K,JSON.stringify(s))}catch{}};
+function pinta(){
+  const k=s.p,[n,,d,qs]=Q[k];
+  $('cuad').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
+  $('pt').textContent=n;$('pd').textContent=d;$('pq').replaceChildren(...qs.map(x=>li(x)));
+  $('items').replaceChildren(...s.q[k].map((x,i)=>{const l=document.createElement('li');l.append(li(x,'span'));const b=li('Quitar','button');b.type='button';b.setAttribute('aria-label','Quitar: '+x);b.addEventListener('click',()=>{s.q[k].splice(i,1);pinta()});l.append(b);return l}));
+  const sg=OR[OR.indexOf(k)+1];$('sig').textContent=sg?'Siguiente: '+Q[sg][0]:'Ver cómo queda';
+  $('res').replaceChildren(...OR.map(k=>{const e=document.createElement('div');e.innerHTML='<h3><i class="'+k+'"></i>'+Q[k][0]+'</h3><ul></ul>';e.lastChild.replaceChildren(...(s.q[k].length?s.q[k]:['Sin ideas todavía']).map(x=>li(x)));return e}));
+  $('cuesta').replaceChildren(...OR.map(k=>{const x=Q[k][0],on=s.cuesta===x,b=li(x,'button');b.type='button';b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.addEventListener('click',()=>{s.cuesta=on?'':x;pinta()});return b}));
+  $('aviso').textContent=$('av1').textContent='';guarda();
+}
+function mete(){
+  const x=$('nuevo').value.trim();if(!x)return true;
+  if(s.q[s.p].length>=MAX){$('av1').textContent='Con '+MAX+' ideas es suficiente. Quita una si quieres añadir esta.';return false}
+  if(!s.q[s.p].includes(x))s.q[s.p].push(x);$('nuevo').value='';pinta();return true;
+}
+function ir(k){if(!mete())return;s.p=k;pinta();$('panel').scrollIntoView({block:'start'})}
+$('mete').addEventListener('submit',e=>{e.preventDefault();mete();$('nuevo').focus()});
+$('sig').addEventListener('click',()=>{
+  if(!mete())return;if(!s.q[s.p].length){$('av1').textContent='Escribe al menos una idea.';$('nuevo').focus();return}
+  const sg=OR[OR.indexOf(s.p)+1];if(sg)return ir(sg);$('fin').scrollIntoView();
+});
+for(const c of CAMPOS){$(c).value=s[c];$(c).addEventListener('input',e=>{s[c]=e.target.value;$('aviso').textContent='';guarda()})}
+const falta=()=>{
+  const no=(m,e)=>{$('aviso').textContent=m;if(e)$(e).focus();return true},v=OR.filter(k=>!s.q[k].length);
+  if(!s.tema.trim())return no('Falta escribir arriba del todo qué quieres conseguir.');
+  if(v.length)return no('Te falta al menos una idea en: '+v.map(k=>Q[k][0]).join(', ')+'.');
+  if(!s.ajuste.trim())return no('Escribe qué cambias o añades en tu plan.','ajuste');
+  if(!s.cuesta)return no('Elige en qué lugar te ha costado más estar.');
+  if(!s.paso.trim())return no('Escribe tu primer paso.','paso');
+  if(!s.quien.trim())return no('Escribe tu nombre.','quien');
+  return false};
+$('wa').addEventListener('click',e=>{if(falta())e.preventDefault()});
+$('copiar').addEventListener('click',async()=>{if(falta())return;try{await navigator.clipboard.writeText(texto());$('aviso').textContent='Copiado. Ya puedes pegarlo donde quieras.'}catch{$('aviso').textContent='No se ha podido copiar. Haz una captura de pantalla.'}});
+$('borrar').addEventListener('click',()=>{if(Date.now()-seguro>5000){seguro=Date.now();$('aviso').textContent='Se borrará todo lo escrito. Pulsa otra vez para confirmar.';return}seguro=0;s=nuevo();for(const c of [...CAMPOS,'nuevo'])$(c).value='';pinta();scrollTo(0,0)});
+pinta();
+informe('Mi Estrategia Disney',texto,falta);
 return ()=>s;
 }
 };
