@@ -181,7 +181,7 @@ input,textarea{width:100%;min-height:44px;border:1px solid var(--line);border-ra
   <input id="quien" required maxlength="40" autocomplete="given-name">
   <p class="fecha" id="fecha"></p>
   <div class="acc">
-    <a class="wa" id="wa" href="https://wa.me/34677038110" target="_blank" rel="noopener">Enviar a Nia por WhatsApp</a>
+    <button class="wa" id="wa" type="button">Enviar a Nia por WhatsApp</button>
     <button id="mio" type="button">Enviármelo a mí</button>
     <button id="borrar" type="button">Empezar de nuevo</button>
   </div>
@@ -282,7 +282,7 @@ input,textarea{width:100%;min-height:44px;border:1px solid var(--line);border-ra
   <input id="quien" maxlength="40" autocomplete="given-name" required>
   <p class="fecha" id="fecha"></p>
   <div class="acc">
-    <a class="wa" id="wa" href="https://wa.me/34677038110" target="_blank" rel="noopener">Enviar a Nia por WhatsApp</a>
+    <button class="wa" id="wa" type="button">Enviar a Nia por WhatsApp</button>
     <button id="mio" type="button">Enviármelo a mí</button>
     <button id="borrar" type="button">Empezar de nuevo</button>
   </div>
@@ -385,7 +385,7 @@ input,textarea{width:100%;min-height:44px;border:1px solid var(--line);border-ra
   <input id="quien" maxlength="40" autocomplete="given-name" required>
   <p class="fecha" id="fecha"></p>
   <div class="acc">
-    <a class="wa" id="wa" href="https://wa.me/34677038110" target="_blank" rel="noopener">Enviar a Nia por WhatsApp</a>
+    <button class="wa" id="wa" type="button">Enviar a Nia por WhatsApp</button>
     <button id="mio" type="button">Enviármelo a mí</button>
     <button id="borrar" type="button">Empezar de nuevo</button>
   </div>
@@ -487,7 +487,7 @@ input,textarea{width:100%;min-height:44px;border:1px solid var(--line);border-ra
   <input id="quien" maxlength="40" autocomplete="given-name" required>
   <p class="fecha" id="fecha"></p>
   <div class="acc">
-    <a class="wa" id="wa" href="https://wa.me/34677038110" target="_blank" rel="noopener">Enviar a Nia por WhatsApp</a>
+    <button class="wa" id="wa" type="button">Enviar a Nia por WhatsApp</button>
     <button id="mio" type="button">Enviármelo a mí</button>
     <button id="borrar" type="button">Empezar de nuevo</button>
   </div>
@@ -507,16 +507,25 @@ const HERR=[{id:'rueda',c:'Punto de partida',n:'Rueda de la vida',d:'Cómo está
 /* Códigos e instrucciones para Nia, cifrados con su código maestro: {cod:{id:código},guia:{id:[[título,[líneas]]]}} */
 const CAJA={s:'sY5E3iuqnNSNcAc/jAKYkw==',i:'TT0KR39TATQYeGgC',d:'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'};
 const fecha=()=>new Date().toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'});
-/* Común a todas las herramientas: fecha, envío a Nia y envío a uno mismo */
-function informe(titulo,texto,falta){
-  $('fecha').textContent='Fecha: '+fecha();
-  $('wa').addEventListener('click',()=>{$('wa').href='https://wa.me/34677038110?text='+encodeURIComponent(texto())});
-  const correo=()=>{location.href='mailto:?subject='+encodeURIComponent(titulo+' · '+fecha())+'&body='+encodeURIComponent(texto().replace(/\n/g,'\r\n'))};
-  $('mio').addEventListener('click',async()=>{
-    if(falta())return;
-    if(!navigator.share)return correo();
-    try{await navigator.share({title:titulo+' · '+fecha(),text:texto()})}catch(e){if(e.name!=='AbortError')correo()}
-  });
+/* Común a todas las herramientas: informe en PDF con fecha, para Nia o para uno mismo */
+let libs=null;
+const carga=x=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=x;e.onload=ok;e.onerror=no;document.head.append(e)});
+const prepara=()=>libs??=Promise.all([carga('jspdf.umd.min.js').then(()=>carga('informe.js?v=1')),new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src='cabecera.png'})]).then(x=>x[1]).catch(e=>{libs=null;throw e});
+function informe(titulo,datos,falta){
+  $('fecha').textContent='Fecha: '+fecha();prepara().catch(()=>{});
+  const di=(m,url)=>{$('aviso').textContent=m;if(url){const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';a.textContent='Abrir el WhatsApp de Nia';a.style.cssText='color:inherit;display:block;margin-top:8px;font-weight:600';$('aviso').append(a)}};
+  const envia=async aNia=>{
+    if(falta())return;di('Preparando tu PDF…');
+    let f;try{const logo=await prepara(),d=datos();f=new File([hacerPDF({...d,titulo,fecha:fecha()},logo)],(titulo+' - '+d.nombre).replace(/[^\p{L}\p{N} _-]/gu,'')+' - '+new Date().toLocaleDateString('es-ES',{day:'2-digit',month:'2-digit',year:'numeric'}).replace(/\//g,'-')+'.pdf',{type:'application/pdf'})}
+    catch{di('No se ha podido preparar el PDF. Comprueba tu conexión y vuelve a intentarlo.');return}
+    if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]})){
+      di(aNia?'Elige WhatsApp y después el chat de Nia.':'Elige dónde quieres guardarlo o enviártelo.');
+      try{await navigator.share({files:[f]});di('Listo.');return}catch(e){if(e.name==='AbortError'){di('No se ha enviado. Puedes volver a intentarlo.');return}}
+    }
+    const u=URL.createObjectURL(f),a=document.createElement('a');a.href=u;a.download=f.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);
+    if(aNia)di('Tu PDF se ha descargado. Abre el chat de Nia y adjúntalo.','https://wa.me/34677038110?text='+encodeURIComponent('Hola, Nia. Te envío un PDF: '+titulo+'.'));else di('Tu PDF se ha descargado.');
+  };
+  $('wa').addEventListener('click',()=>envia(true));$('mio').addEventListener('click',()=>envia(false));
 }
 const INI={
 rueda(previo){
@@ -557,7 +566,7 @@ s.a.forEach((_,i)=>{
 $('aviso3').textContent='';$('mas').hidden=s.a.length>=MAX;
 }
 $('mas').addEventListener('click',()=>{s.a.push('Área '+(s.a.length+1));s.v.push(0);s.d.push(0);monta();pinta();const n=$('area'+(s.a.length-1));n.focus();n.select()});
-const texto=()=>'Mi rueda de la vida'+(s.quien.trim()?' · '+s.quien.trim():'')+'\nFecha: '+fecha()+'\n\n'+s.a.map((a,i)=>'- '+a+': hoy '+s.v[i]+', me gustaría '+s.d[i]).join('\n')+(s.e>=0?'\n\nQuiero empezar por: '+s.a[s.e]:'')+(s.idea.trim()?'\nPara subir un punto: '+s.idea.trim():'');
+const datos=()=>({nombre:s.quien.trim(),rueda:{a:s.a,v:s.v,d:s.d},notas:[['Quiero empezar por',s.a[s.e]],['¿Qué tendría que pasar para subir un solo punto ahí?',s.idea.trim()]]});
 const cu=(v,c)=>{const r=R*v/10;return v?'M'+X+' '+Y+' L'+pt(r,c-P/2)+' A'+r+' '+r+' 0 0 1 '+pt(r,c+P/2)+' Z':'M0 0'};
 const dif=n=>n===0?'ya estás ahí':(n>0?'+':'−')+Math.abs(n)+(Math.abs(n)===1?' punto':' puntos');
 function pinta(){
@@ -581,7 +590,7 @@ function pinta(){
     chips[i].textContent=a;chips[i].classList.toggle('on',s.e===i);chips[i].setAttribute('aria-pressed',s.e===i);
   });
   $('aviso').textContent=$('aviso2').textContent='';
-  $('wa').href='https://wa.me/34677038110?text='+encodeURIComponent(texto());
+  
   try{localStorage.setItem(KEY,JSON.stringify(s))}catch{}
 }
 function campos(){monta();$('idea').value=s.idea;$('quien').value=s.quien}
@@ -597,7 +606,6 @@ $('sig').addEventListener('click',()=>{const f=pend(s.paso===2?'d':'v');if(f.len
   if(s.paso===1)return ir(2);if(pend('v').length){ir(1);return}$('zona').scrollIntoView()});
 $('idea').addEventListener('input',e=>{s.idea=e.target.value;pinta()});
 $('quien').addEventListener('input',e=>{s.quien=e.target.value;pinta()});
-$('wa').addEventListener('click',e=>{if(falta())e.preventDefault()});
 let seguro=0;
 $('borrar').addEventListener('click',()=>{if(Date.now()-seguro>5000){seguro=Date.now();$('aviso').textContent='Se borrarán tus notas. Pulsa otra vez para confirmar.';return}seguro=0;s=nuevo();campos();pinta();scrollTo(0,0)});
 const start=d=>{
@@ -607,7 +615,7 @@ const start=d=>{
   campos();pinta();
 };
 start(previo);
-informe('Mi rueda de la vida',texto,falta);
+informe('Mi rueda de la vida',datos,falta);
 return ()=>s;
 },
 dafo(){
@@ -624,7 +632,8 @@ try{const g=JSON.parse(localStorage.getItem(K));if(g&&g.q&&OR.every(k=>Array.isA
 const li=(x,tag='li')=>{const e=document.createElement(tag);e.textContent=x;return e};
 OR.forEach(k=>{const b=document.createElement('button');b.type='button';b.className=k;b.dataset.k=k;b.innerHTML='<b>'+k+'</b><span>'+Q[k][0]+'</span><em>'+IE(k)[0]+'</em><small>'+IE(k)[1]+'</small>';
   b.addEventListener('click',()=>ir(k));$('cuad').append(b)});
-const texto=()=>'Mi DAFO · '+s.quien.trim()+'\nFecha: '+fecha()+'\nSobre: '+s.tema.trim()+OR.map(k=>'\n\n'+Q[k][0]+' ('+IE(k).join(', ').toLowerCase()+')\n'+s.q[k].map(x=>'- '+x).join('\n')).join('')+'\n\nMe apoyo en: '+s.f.trim()+'\nQuiero trabajar: '+s.t.trim()+'\nPrimer paso esta semana: '+s.paso.trim();
+const CP={F:'#0F433F',D:'#DBB985',O:'#A9AF79',A:'#436A65'};
+const datos=()=>({nombre:s.quien.trim(),sub:[['Sobre',s.tema.trim()]],cajas:OR.map(k=>({t:Q[k][0],d:IE(k).join(' · '),l:s.q[k],c:CP[k]})),notas:[['¿Qué fortaleza te puede ayudar más ahora, y cómo?',s.f.trim()],['¿Qué debilidad o amenaza quieres trabajar primero, y por qué?',s.t.trim()],['¿Qué primer paso puedes dar esta semana?',s.paso.trim()]]});
 function pinta(){
   const k=s.p,[n,d,qs]=Q[k];
   $('cuad').querySelectorAll('button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.k===k);b.querySelector('span').textContent=Q[b.dataset.k][0]});
@@ -636,7 +645,7 @@ function pinta(){
   $('aviso').textContent=$('av1').textContent='';
   guarda();
 }
-function guarda(){$('wa').href='https://wa.me/34677038110?text='+encodeURIComponent(texto());try{localStorage.setItem(K,JSON.stringify(s))}catch{}}
+function guarda(){try{localStorage.setItem(K,JSON.stringify(s))}catch{}}
 function mete(){
   const x=$('nuevo').value.trim();if(!x)return true;
   if(s.q[s.p].length>=MAX){$('av1').textContent='Con '+MAX+' ideas es suficiente. Quita una si quieres añadir esta.';return false}
@@ -658,10 +667,9 @@ const falta=()=>{
   if(!s.paso.trim())return no('Escribe tu primer paso.','paso');
   if(!s.quien.trim())return no('Escribe tu nombre.','quien');
   return false};
-$('wa').addEventListener('click',e=>{if(falta())e.preventDefault()});
 $('borrar').addEventListener('click',()=>{if(Date.now()-seguro>5000){seguro=Date.now();$('aviso').textContent='Se borrará todo lo escrito. Pulsa otra vez para confirmar.';return}seguro=0;s=nuevo();for(const c of ['tema','f','t','paso','quien','nuevo'])$(c).value='';pinta();scrollTo(0,0)});
 pinta();
-informe('Mi DAFO',texto,falta);
+informe('Mi DAFO',datos,falta);
 return ()=>s;
 },
 disney(){
@@ -675,7 +683,8 @@ let s=nuevo(),seguro=0;
 try{const g=JSON.parse(localStorage.getItem(K));if(g&&g.q&&OR.every(k=>Array.isArray(g.q[k])))s={...nuevo(),...g}}catch{}
 const li=(x,tag='li')=>{const e=document.createElement(tag);e.textContent=x;return e};
 OR.forEach((k,i)=>{const b=document.createElement('button');b.type='button';b.className=k;b.dataset.k=k;b.innerHTML='<b>'+(i+1)+'</b><span>'+Q[k][0]+'</span><small>'+Q[k][1]+'</small>';b.addEventListener('click',()=>ir(k));$('cuad').append(b)});
-const texto=()=>'Mi Estrategia Disney · '+s.quien.trim()+'\nFecha: '+fecha()+'\nQuiero: '+s.tema.trim()+OR.map(k=>'\n\n'+Q[k][0]+' ('+Q[k][1]+')\n'+s.q[k].map(x=>'- '+x).join('\n')).join('')+'\n\nCambio o añado: '+s.ajuste.trim()+'\nMe ha costado más: '+s.cuesta+'\nCreo que ha sido así porque: '+s.porque.trim()+'\nPrimer paso esta semana: '+s.paso.trim();
+const CP={S:'#DBB985',R:'#0F433F',C:'#A9AF79'};
+const datos=()=>({nombre:s.quien.trim(),sub:[['Quiero conseguir o crear',s.tema.trim()]],col:1,cajas:OR.map(k=>({t:Q[k][0],d:Q[k][1],l:s.q[k],c:CP[k]})),notas:[['Después de escuchar al Crítico/a, ¿qué cambias o añades en tu plan?',s.ajuste.trim()],['¿En qué lugar te ha costado más estar?',s.cuesta],['¿Por qué crees que ha sido así?',s.porque.trim()],['¿Qué primer paso puedes dar esta semana?',s.paso.trim()]]});
 const guarda=()=>{try{localStorage.setItem(K,JSON.stringify(s))}catch{}};
 function pinta(){
   const k=s.p,[n,,d,qs]=Q[k];
@@ -709,10 +718,9 @@ const falta=()=>{
   if(!s.paso.trim())return no('Escribe tu primer paso.','paso');
   if(!s.quien.trim())return no('Escribe tu nombre.','quien');
   return false};
-$('wa').addEventListener('click',e=>{if(falta())e.preventDefault()});
 $('borrar').addEventListener('click',()=>{if(Date.now()-seguro>5000){seguro=Date.now();$('aviso').textContent='Se borrará todo lo escrito. Pulsa otra vez para confirmar.';return}seguro=0;s=nuevo();for(const c of [...CAMPOS,'nuevo'])$(c).value='';pinta();scrollTo(0,0)});
 pinta();
-informe('Mi Estrategia Disney',texto,falta);
+informe('Mi Estrategia Disney',datos,falta);
 return ()=>s;
 },
 johari(){
@@ -729,7 +737,8 @@ const zonas=()=>[
 ['Ciega','Los demás lo ven y yo no',s.ot.filter(x=>!s.yo.includes(x))],
 ['Oculta','Yo lo sé y los demás no lo ven',s.ot.length?s.yo.filter(x=>!s.ot.includes(x)):[]],
 ['Desconocida','Ni yo ni los demás lo vemos todavía',s.descubre.trim()?[s.descubre.trim()]:[]]];
-const texto=()=>'Mi ventana de Johari · '+s.quien.trim()+'\nFecha: '+fecha()+'\n'+zonas().map(([n,d,w],i)=>'\n'+n+' ('+d.toLowerCase()+'):\n'+(w.join(', ')||'Ninguna palabra')+'\n').join('')+'\nMe ha sorprendido: '+s.sorpresa.trim()+'\nQuiero mostrar más: '+s.paso.trim();
+const CP=['#A9AF79','#DBB985','#5E8580','#0F433F'];
+const datos=()=>({nombre:s.quien.trim(),cajas:zonas().map(([t,d,l],i)=>({t,d,l,c:CP[i]})),notas:[['¿Qué te ha sorprendido de cómo te ven?',s.sorpresa.trim()],['¿Qué te gustaría mostrar más, y con quién puedes empezar esta semana?',s.paso.trim()]]});
 const guarda=()=>{try{localStorage.setItem(K,JSON.stringify(s))}catch{}};
 function ventana(){
   $('vent').replaceChildren(...zonas().map(([n,d,w])=>{const e=document.createElement('div');e.append(li(n,'h3'),li(d,'small'),li(w.join(', '),'p'));return e}));
@@ -778,10 +787,9 @@ const falta=()=>{
   if(!s.paso.trim())return no('Escribe qué te gustaría mostrar más.','paso');
   if(!s.quien.trim())return no('Escribe tu nombre.','quien');
   return false};
-$('wa').addEventListener('click',e=>{if(falta())e.preventDefault()});
 $('borrar').addEventListener('click',()=>{if(Date.now()-seguro>5000){seguro=Date.now();$('aviso').textContent='Se borrará todo lo escrito. Pulsa otra vez para confirmar.';return}seguro=0;s=nuevo();for(const c of [...CAMPOS,'nuevo'])$(c).value='';pinta();scrollTo(0,0)});
 pinta();
-informe('Mi ventana de Johari',texto,falta);
+informe('Mi ventana de Johari',datos,falta);
 return ()=>s;
 }
 };
