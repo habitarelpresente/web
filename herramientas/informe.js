@@ -87,6 +87,9 @@ function hacerPDF(d,logo){
     }
     y+=2;
   }
+  const cierre='Las conclusiones de esta práctica las trabajaremos juntos/as en la próxima sesión.';
+  if(y+20<=283){y+=4;doc.setFillColor('#E9EDDF');doc.roundedRect(M,y,A,14,4,4,'F');tx('Gelasio',12,PET);doc.text(cierre,105,y+8.4,{align:'center'})}
+  else{const z=Math.min(y,273);doc.setFillColor('#E9EDDF');doc.roundedRect(M,z+(y<=273?0:2),A,y<=273?9.5:8,3,3,'F');tx('Gelasio',11,PET);doc.text(cierre,105,z+(y<=273?6.1:7.2),{align:'center'})}
   const t=doc.getNumberOfPages();
   for(let i=1;i<=t;i++){doc.setPage(i);tx('Poppins',8.5,GRIS);doc.text('Nia Roncero · Habitar el presente · habitarelpresente.com',M,288);if(t>1)doc.text(i+' de '+t,M+A,288,{align:'right'})}
   doc.setProperties({title:d.titulo+' · '+d.nombre,author:'Habitar el presente',subject:d.fecha});
