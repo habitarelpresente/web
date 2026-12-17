@@ -262,8 +262,10 @@ input,textarea{width:100%;min-height:44px;border:1px solid var(--line);border-ra
   <h2>Así queda tu DAFO</h2>
   <div class="res" id="res"></div>
   <h2>Y ahora, ¿qué haces con esto?</h2>
-  <p class="sub">¿Qué fortaleza te puede ayudar más ahora?</p><div class="chips" id="cf"></div>
-  <p class="sub">¿Qué debilidad o amenaza quieres trabajar primero?</p><div class="chips" id="ct"></div>
+  <label for="f">¿Qué fortaleza te puede ayudar más ahora, y cómo?</label>
+  <textarea id="f" rows="3" maxlength="300" required></textarea>
+  <label for="t">¿Qué debilidad o amenaza quieres trabajar primero, y por qué?</label>
+  <textarea id="t" rows="3" maxlength="300" required></textarea>
   <label for="paso">¿Qué primer paso puedes dar esta semana?</label>
   <textarea id="paso" rows="3" maxlength="300" required></textarea>
   <label for="quien">Tu nombre</label>
@@ -597,20 +599,15 @@ try{const g=JSON.parse(localStorage.getItem(K));if(g&&g.q&&OR.every(k=>Array.isA
 const li=(x,tag='li')=>{const e=document.createElement(tag);e.textContent=x;return e};
 OR.forEach(k=>{const b=document.createElement('button');b.type='button';b.className=k;b.dataset.k=k;b.innerHTML='<b>'+k+'</b><span>'+Q[k][0]+'</span><em>'+IE(k)[0]+'</em><small>'+IE(k)[1]+'</small>';
   b.addEventListener('click',()=>ir(k));$('cuad').append(b)});
-const texto=()=>'Mi DAFO · '+s.quien.trim()+'\nFecha: '+fecha()+'\nSobre: '+s.tema.trim()+OR.map(k=>'\n\n'+Q[k][0]+' ('+IE(k).join(', ').toLowerCase()+')\n'+s.q[k].map(x=>'- '+x).join('\n')).join('')+'\n\nMe apoyo en: '+s.f+'\nQuiero trabajar: '+s.t+'\nPrimer paso esta semana: '+s.paso.trim();
-function chips(id,lista,campo){
-  $(id).replaceChildren(...lista.map(x=>{const b=li(x,'button');b.type='button';const on=s[campo]===x;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.addEventListener('click',()=>{s[campo]=on?'':x;pinta()});return b}));
-  if(!lista.length)$(id).append(li('Aparecerá aquí cuando lo escribas arriba.','p'));
-}
+const texto=()=>'Mi DAFO · '+s.quien.trim()+'\nFecha: '+fecha()+'\nSobre: '+s.tema.trim()+OR.map(k=>'\n\n'+Q[k][0]+' ('+IE(k).join(', ').toLowerCase()+')\n'+s.q[k].map(x=>'- '+x).join('\n')).join('')+'\n\nMe apoyo en: '+s.f.trim()+'\nQuiero trabajar: '+s.t.trim()+'\nPrimer paso esta semana: '+s.paso.trim();
 function pinta(){
   const k=s.p,[n,d,qs]=Q[k];
   $('cuad').querySelectorAll('button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.k===k);b.querySelector('span').textContent=Q[b.dataset.k][0]});
   $('pt').textContent=n;$('pd').textContent=d;$('pq').replaceChildren(...qs.map(x=>li(x)));
   $('items').replaceChildren(...s.q[k].map((x,i)=>{const l=document.createElement('li');l.append(li(x,'span'));const b=li('Quitar','button');b.type='button';b.setAttribute('aria-label','Quitar: '+x);
-    b.addEventListener('click',()=>{s.q[k].splice(i,1);if(s.f===x)s.f='';if(s.t===x)s.t='';pinta()});l.append(b);return l}));
+    b.addEventListener('click',()=>{s.q[k].splice(i,1);pinta()});l.append(b);return l}));
   const sg=OR[OR.indexOf(k)+1];$('sig').textContent=sg?'Siguiente: '+Q[sg][0]:'Ver mi DAFO';
   $('res').replaceChildren(...OR.map(k=>{const e=document.createElement('div');e.innerHTML='<h3><i class="'+k+'"></i>'+Q[k][0]+'</h3><small>'+IE(k).join(' · ')+'</small><ul></ul>';e.lastChild.replaceChildren(...(s.q[k].length?s.q[k]:['Sin ideas todavía']).map(x=>li(x)));return e}));
-  chips('cf',s.q.F,'f');chips('ct',[...s.q.D,...s.q.A],'t');
   $('aviso').textContent=$('av1').textContent='';
   guarda();
 }
@@ -626,18 +623,18 @@ $('sig').addEventListener('click',()=>{
   if(!mete())return;if(!s.q[s.p].length){$('av1').textContent='Escribe al menos una idea.';$('nuevo').focus();return}
   const sg=OR[OR.indexOf(s.p)+1];if(sg)return ir(sg);$('fin').scrollIntoView();
 });
-for(const c of ['tema','paso','quien']){$(c).value=s[c];$(c).addEventListener('input',e=>{s[c]=e.target.value;$('aviso').textContent='';guarda()})}
+for(const c of ['tema','f','t','paso','quien']){$(c).value=s[c];$(c).addEventListener('input',e=>{s[c]=e.target.value;$('aviso').textContent='';guarda()})}
 const falta=()=>{
   const no=(m,e)=>{$('aviso').textContent=m;if(e)$(e).focus({preventScroll:e==='tema'});return true},v=OR.filter(k=>!s.q[k].length);
   if(!s.tema.trim())return no('Falta escribir arriba del todo sobre qué haces el DAFO.');
   if(v.length)return no('Te falta al menos una idea en: '+v.map(k=>Q[k][0]).join(', ')+'.');
-  if(!s.f)return no('Elige la fortaleza que más te puede ayudar ahora.');
-  if(!s.t)return no('Elige qué quieres trabajar primero.');
+  if(!s.f.trim())return no('Escribe qué fortaleza te puede ayudar más ahora.','f');
+  if(!s.t.trim())return no('Escribe qué quieres trabajar primero.','t');
   if(!s.paso.trim())return no('Escribe tu primer paso.','paso');
   if(!s.quien.trim())return no('Escribe tu nombre.','quien');
   return false};
 $('wa').addEventListener('click',e=>{if(falta())e.preventDefault()});
-$('borrar').addEventListener('click',()=>{if(Date.now()-seguro>5000){seguro=Date.now();$('aviso').textContent='Se borrará todo lo escrito. Pulsa otra vez para confirmar.';return}seguro=0;s=nuevo();for(const c of ['tema','paso','quien','nuevo'])$(c).value='';pinta();scrollTo(0,0)});
+$('borrar').addEventListener('click',()=>{if(Date.now()-seguro>5000){seguro=Date.now();$('aviso').textContent='Se borrará todo lo escrito. Pulsa otra vez para confirmar.';return}seguro=0;s=nuevo();for(const c of ['tema','f','t','paso','quien','nuevo'])$(c).value='';pinta();scrollTo(0,0)});
 pinta();
 informe('Mi DAFO',texto,falta);
 return ()=>s;
