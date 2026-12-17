@@ -187,7 +187,7 @@ input,textarea{width:100%;min-height:44px;border:1px solid var(--line);border-ra
 .dafo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px 48px;align-items:start;padding-block:24px 36px}
 .cuad{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:min(100%,380px);aspect-ratio:1;margin-inline:auto}
 .cuad button{border:0;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-end;padding:0 14px 16px;line-height:1.25;font-size:15px;color:var(--bg)}
-.cuad em{font-style:normal;font-weight:600;font-size:14px;margin-top:5px}.cuad small{font-size:13px}.res small{font-size:14px;color:var(--mute)}
+.cuad em,.cuad small{font-style:normal;font-size:12px;line-height:1.35}.cuad em{margin-top:4px}.res small{font-size:14px;color:var(--mute)}
 .cuad b{font:400 38px/1 Georgia,serif}
 .cuad button:nth-child(1){border-radius:100% 0 0 0}.cuad button:nth-child(2){border-radius:0 100% 0 0;align-items:flex-start}
 .cuad button:nth-child(3){border-radius:0 0 0 100%;justify-content:flex-start;padding-block:16px 0}.cuad button:nth-child(4){border-radius:0 0 100% 0;justify-content:flex-start;align-items:flex-start;padding-block:16px 0}
@@ -204,7 +204,7 @@ input,textarea{width:100%;min-height:44px;border:1px solid var(--line);border-ra
 #items button{min-height:44px;padding:0 8px;border:0;background:none;color:var(--mute);text-decoration:underline;font-size:14px;cursor:pointer}
 .sig{width:100%;min-height:48px;margin-top:16px;border:0;border-radius:999px;background:var(--pet);color:var(--bg);font-weight:600;cursor:pointer}
 #av1{color:var(--err);min-height:24px;margin-top:8px}
-@media(max-width:760px){.dafo{grid-template-columns:minmax(0,1fr)}.cuad{width:min(96%,340px)}.cuad button{font-size:14px;padding-inline:12px}.cuad .O small,.cuad .A small{width:84px;line-height:1.2}.cuad .O small{text-align:right}.cuad .A small{text-align:left}.cuad b{font-size:32px}.cuad .O span{font-size:13px}}
+@media(max-width:760px){.dafo{grid-template-columns:minmax(0,1fr)}.cuad{width:min(96%,340px)}.cuad button{font-size:14px;padding-inline:10px}.cuad em,.cuad small{font-size:11px}.cuad em{margin-top:2px}.cuad button:nth-child(n+3){padding-top:8px}}
 </style>
 <section class="band intro">
   <h1>Tu DAFO</h1>
@@ -385,7 +385,7 @@ function chips(id,lista,campo){
 }
 function pinta(){
   const k=s.p,[n,d,qs]=Q[k];
-  $('cuad').querySelectorAll('button').forEach(b=>{const c=s.q[b.dataset.k].length;b.setAttribute('aria-pressed',b.dataset.k===k);b.querySelector('span').textContent=Q[b.dataset.k][0]+(c?' ('+c+')':'')});
+  $('cuad').querySelectorAll('button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.k===k);b.querySelector('span').textContent=Q[b.dataset.k][0]});
   $('pt').textContent=n;$('pd').textContent=d;$('pq').replaceChildren(...qs.map(x=>li(x)));
   $('items').replaceChildren(...s.q[k].map((x,i)=>{const l=document.createElement('li');l.append(li(x,'span'));const b=li('Quitar','button');b.type='button';b.setAttribute('aria-label','Quitar: '+x);
     b.addEventListener('click',()=>{s.q[k].splice(i,1);if(s.f===x)s.f='';if(s.t===x)s.t='';pinta()});l.append(b);return l}));
