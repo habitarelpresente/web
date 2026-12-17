@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tu espacio de herramientas · Habitar el presente</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#FAF7EE">
+<meta name="apple-mobile-web-app-title" content="Habitar">
+<link rel="manifest" href="app.webmanifest">
+<link rel="apple-touch-icon" href="icono-180.png">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FAF7EE;--ink:#082E2C;--pet:#0F433F;--oli:#A9AF79;--gold:#DBB985;--beige:#F0EADC;--line:#C8CBBD;--mute:#4f625f;--card:#fffdf7;--err:#963F32;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Poppins,Arial,sans-serif;overflow-x:clip}
+h1,h2{font-family:Georgia,serif;font-weight:400;margin:0;text-wrap:balance}
+p{margin:0}
+.band{max-width:1080px;margin:0 auto;padding-inline:max(4vw,16px)}
+button,input,textarea,.wa{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.marca{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;padding-top:18px}
+.marca img{display:block;height:56px;width:auto;max-width:100%}
+.volver{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+.portada{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:center;padding-block:24px 40px}
+.portada h1{font-size:clamp(34px,5vw,50px);line-height:1.06}
+.portada p.t{margin-top:12px;max-width:44ch}
+.circ{position:relative;width:min(100%,430px);aspect-ratio:1;margin-inline:auto;border-radius:50%;background:var(--oli)}
+.circ form{position:absolute;left:7%;bottom:2%;width:86%;aspect-ratio:1;border-radius:50%;background:var(--pet);color:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:0 15%}
+.circ label{font:400 23px/1.2 Georgia,serif}
+.circ input{width:100%;min-height:48px;border-radius:999px;border:2px solid var(--bg);background:var(--bg);color:var(--ink);text-align:center;font-size:18px;font-weight:600;text-transform:uppercase}
+.circ button{min-height:46px;padding:0 26px;border:0;border-radius:999px;background:var(--gold);color:var(--ink);font-weight:600;cursor:pointer}
+#dice{font-size:14px;line-height:1.35;min-height:38px;color:var(--gold)}
+@media(max-width:760px){.portada{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band marca"><img src="cabecera.png" alt="Habitar el presente · Nia Roncero"><button type="button" class="volver" id="volver" hidden>Volver a mis herramientas</button></header>
+<div id="inicio">
+<section class="band portada">
+  <div><h1>Tu espacio de herramientas</h1>
+  <p class="t">Cada herramienta tiene su momento. Cuando llegue el tuyo, Nia te dará un código para abrirla.</p></div>
+  <div class="circ"><form id="forma"><label for="codigo">Escribe tu código</label><input id="codigo" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24"><button>Abrir</button><p id="dice" role="status"></p></form></div>
+</section>
+<style>
+.mias{background:var(--beige)}.mias .band{padding-block:32px 40px}
+.mias h2{font-size:28px}
+.mias ul{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px}
+.mias li button{width:100%;text-align:left;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:center;padding:16px;border:1px solid var(--line);border-radius:18px;background:var(--card);cursor:pointer}
+.mias li i{width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 46% 58%,var(--pet) 0 56%,var(--oli) 57%)}
+.mias li b{display:block;font:400 21px/1.2 Georgia,serif}
+.mias li span{color:var(--mute);font-size:15px}
+#vacio{margin-top:8px;max-width:60ch}
+</style>
+<section class="mias"><div class="band"><h2>Tus herramientas</h2><p id="vacio">Aquí irán apareciendo las que abras. Se quedan guardadas en este dispositivo.</p><ul id="lista"></ul></div></section>
+</div>
+<div id="vista"></div>
+<template id="t-rueda">
+<style>
+.intro{padding-top:18px}
+.intro h1{font-size:clamp(32px,5vw,46px);line-height:1.08}
+.intro ul{margin:12px 0 0;padding-left:20px;max-width:60ch}
+.intro li{margin:4px 0}
+</style>
+<section class="band intro">
+  <h1>Tu rueda de la vida</h1>
+  <ul>
+    <li>Primero, puntúa del 1 al 10 cómo está hoy cada área</li>
+    <li>Después, pon la nota que te gustaría tener ahora mismo</li>
+    <li>No hay notas buenas ni malas: es una foto de este momento</li>
+  </ul>
+</section>
+<style>
+.main{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:12px 40px;align-items:start;padding-block:12px 32px}
+.rueda{position:sticky;top:0;background:var(--bg);z-index:1;padding-block:6px}
+.rueda svg{display:block;width:100%;height:auto}
+.rueda text{font:15px Poppins,Arial,sans-serif;fill:var(--ink)}
+
+.escala{display:flex;justify-content:space-between;color:var(--mute);font-size:14px}
+.fila{padding:12px 0 8px;border-bottom:1px solid var(--line)}
+.fila .n{display:flex;justify-content:space-between;font-weight:600}
+.notas{display:grid;grid-template-columns:repeat(10,minmax(0,1fr))}
+.notas button{height:44px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.notas span{width:min(30px,94%);aspect-ratio:1;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;font-size:14px;line-height:1}
+.notas .on span{background:var(--pet);border-color:var(--pet);color:var(--bg)}
+.p2 .notas .hoy span{border:2px solid var(--pet)}
+.p2 .notas .on span{background:var(--gold);border-color:#B5792B;color:var(--ink)}
+.fila .o{font-weight:400;color:var(--mute)}
+.pasos{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:420px;margin:4px auto 0}
+.pasos button{min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.pasos i{width:14px;height:14px;border-radius:50%;background:var(--pet)}
+.pasos #p2 i{background:none;border:3px solid #C98A2E}
+.pasos [aria-pressed=true]{border:2px solid var(--pet);font-weight:600}
+.guia{font-family:Georgia,serif;font-size:21px;line-height:1.25;margin-bottom:8px}
+.sig{width:100%;min-height:48px;margin-top:16px;border:0;border-radius:999px;background:var(--pet);color:var(--bg);font-weight:600;cursor:pointer}
+details{margin-bottom:14px;padding-bottom:6px;border-bottom:1px solid var(--line)}details[open]{padding-bottom:16px}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--pet);text-decoration:underline;text-underline-offset:3px}
+.nombres{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+input,textarea{width:100%;min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:10px 12px;font-size:16px}
+@media(max-width:760px){.main{grid-template-columns:minmax(0,1fr)}}
+@media(max-height:560px){.rueda{position:static}}
+</style>
+<main class="band main" id="main">
+  <div class="rueda"><svg viewBox="0 0 420 262" role="img" aria-label="Dibujo de tu rueda de la vida"><g id="sectores"></g><g id="guias"></g><g id="deseo"></g><g id="rotulos"></g></svg>
+    <div class="pasos"><button type="button" id="p1"><i></i>Hoy</button><button type="button" id="p2"><i></i>Me gustaría</button></div></div>
+  <div>
+    <div id="det"><p>Antes de empezar puedes cambiar el nombre de las áreas que no te encajen por otras que sean más significativas para ti.</p>
+    <details><summary>Cambiar nombres</summary>
+      <div class="nombres" id="nombres"></div>
+    </details></div>
+    <p class="guia" id="guia">¿Cómo está hoy?</p>
+    <div class="escala"><span>1 · me duele o me preocupa</span><span>10 · situación ideal</span></div>
+    <div id="filas"></div>
+    <button type="button" class="sig" id="sig">Nota que me gustaría tener ahora mismo</button>
+    <p id="aviso2" role="status" style="color:var(--err);min-height:24px;margin-top:8px"></p>
+  </div>
+</main>
+
+<style>
+.fin{background:var(--pet);color:var(--bg)}
+.fin .band{padding-block:32px 36px}
+.fin h2{font-size:28px;line-height:1.15}
+.fin label{display:block;margin-top:20px;font-weight:600}
+.fin label+*{margin-top:8px}
+.fin input,.fin textarea{color:var(--ink);max-width:620px;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chips button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--oli);background:none;color:var(--bg);cursor:pointer}
+.chips .on{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.acc{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.acc a,.acc button{min-height:48px;padding:0 22px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer;border:1px solid var(--bg);background:none;color:var(--bg)}
+.acc .wa{background:var(--bg);color:var(--ink);font-weight:600}
+#aviso{margin-top:12px;min-height:24px;color:var(--gold)}
+.dist{list-style:none;margin:14px 0 28px;padding:0;max-width:620px}
+.dist li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:8px 0}
+.dist b{font-weight:600}.dist div{grid-column:1/-1;height:10px;border-radius:5px;background:rgba(250,247,238,.16);position:relative}
+.dist div i{position:absolute;inset-block:0;border-radius:5px;background:var(--gold)}
+.priv{font-size:14px;margin-top:8px;max-width:62ch}
+</style>
+<section class="fin"><div class="band">
+  <div id="zona" hidden><h2>Tu distancia</h2><p>De dónde estás hoy a dónde te gustaría estar.</p><ul class="dist" id="dist"></ul></div>
+  <h2>¿Por dónde te apetece empezar?</h2>
+  <p>No tiene que ser la nota más baja. Elige el área que más te llame.</p>
+  <div class="chips" id="chips"></div>
+  <label for="idea">¿Qué tendría que pasar para subir un solo punto ahí?</label>
+  <textarea id="idea" required rows="3" maxlength="500"></textarea>
+  <label for="quien">Tu nombre</label>
+  <input id="quien" required maxlength="40" autocomplete="given-name">
+  <div class="acc">
+    <a class="wa" id="wa" href="https://wa.me/34677038110" target="_blank" rel="noopener">Enviar a Nia por WhatsApp</a>
+    <button id="copiar" type="button">Copiar mi rueda</button>
+    <button id="borrar" type="button">Empezar de nuevo</button>
+  </div>
+  <p id="aviso" role="status"></p>
+  <p class="priv">Tus notas se guardan solo en este dispositivo. Nia no las ve hasta que tú se las envías.</p>
+</div></section>
+</template>
+<style>footer a{color:inherit}footer .band{padding-block:20px 28px;font-size:14px;color:var(--mute)}</style>
+<footer><div class="band">Nia Roncero · Habitar el presente · <a href="https://habitarelpresente.com/">habitarelpresente.com</a> · @nia.roncero · <a href="../privacidad.html">Privacidad</a></div></footer>
+<script>
+{
+/* Una entrada por herramienta: h es la huella SHA-256 del código */
+const HERR=[{id:'rueda',n:'Rueda de la vida',d:'Cómo estás hoy y dónde te gustaría estar',h:"0e6887930b7624c735d8fecd40958e032103d41dec218e68b929aa5d885f2feb"}];
+const INI={
+rueda(previo){
+const BASE=['Trabajo','Dinero','Tiempo','Pareja','Familia','Amistades','Salud','Yo'];
+const COL=['#0F433F','#A9AF79','#5E8580','#7C8450'];
+const $=i=>document.getElementById(i),N=BASE.length,KEY='rueda-vida-1';
+const X=210,Y=131,R=104,P=2*Math.PI/N,NS='http://www.w3.org/2000/svg';
+const nuevo=()=>({a:[...BASE],v:BASE.map(()=>0),d:BASE.map(()=>0),paso:1,e:-1,idea:'',quien:''});
+let s=nuevo();
+const el=(t,at,p)=>{const e=document.createElementNS(NS,t);for(const k in at)e.setAttribute(k,at[k]);p.append(e);return e};
+const ang=i=>-Math.PI/2+P/2+i*P;
+const pt=(r,a)=>(X+r*Math.cos(a)).toFixed(1)+' '+(Y+r*Math.sin(a)).toFixed(1);
+const sec=[],des=[],rot=[],filas=[],chips=[],noms=[];
+for(let k=2;k<=10;k+=2)el('circle',{cx:X,cy:Y,r:R*k/10,fill:'none',stroke:'#C8CBBD','stroke-width':k===10?1.5:1},$('guias'));
+BASE.forEach((_,i)=>{
+  const c=ang(i);
+  sec.push(el('path',{fill:COL[i%4]},$('sectores')));
+  des.push(el('path',{fill:'#DBB985','fill-opacity':.18,stroke:'#C98A2E','stroke-width':3,'stroke-linejoin':'round'},$('deseo')));
+  el('path',{d:'M'+X+' '+Y+' L'+pt(R,c-P/2),stroke:'#C8CBBD'},$('guias'));
+  rot.push(el('text',{x:X+(R+9)*Math.cos(c),y:Y+(R+12)*Math.sin(c),'text-anchor':Math.cos(c)>0?'start':'end','dominant-baseline':'central'},$('rotulos')));
+  const f=document.createElement('div');f.className='fila';
+  f.innerHTML='<div class="n"><span></span><span></span></div><div class="notas" role="group">'+Array.from({length:10},(_,k)=>'<button type="button" data-k="'+(k+1)+'"><span>'+(k+1)+'</span></button>').join('')+'</div>';
+  f.addEventListener('click',e=>{const b=e.target.closest('button');if(b){(s.paso===2?s.d:s.v)[i]=+b.dataset.k;pinta()}});
+  $('filas').append(f);filas.push(f);
+  const b=document.createElement('button');b.type='button';b.addEventListener('click',()=>{s.e=s.e===i?-1:i;pinta()});$('chips').append(b);chips.push(b);
+  const n=document.createElement('input');n.id='area'+i;n.maxLength=12;n.setAttribute('aria-label','Nombre del área '+(i+1));
+  n.addEventListener('input',()=>{s.a[i]=n.value.trim()||BASE[i];pinta()});
+  $('nombres').append(n);noms.push(n);
+});
+const texto=()=>'Mi rueda de la vida'+(s.quien.trim()?' · '+s.quien.trim():'')+'\n'+s.a.map((a,i)=>'- '+a+': hoy '+s.v[i]+', me gustaría '+s.d[i]).join('\n')+(s.e>=0?'\n\nQuiero empezar por: '+s.a[s.e]:'')+(s.idea.trim()?'\nPara subir un punto: '+s.idea.trim():'');
+const cu=(v,c)=>{const r=R*v/10;return v?'M'+X+' '+Y+' L'+pt(r,c-P/2)+' A'+r+' '+r+' 0 0 1 '+pt(r,c+P/2)+' Z':'M0 0'};
+const dif=n=>n===0?'ya estás ahí':(n>0?'+':'−')+Math.abs(n)+(Math.abs(n)===1?' punto':' puntos');
+function pinta(){
+  const dos=s.paso===2;$('det').hidden=dos;
+  $('filas').classList.toggle('p2',dos);$('p1').setAttribute('aria-pressed',!dos);$('p2').setAttribute('aria-pressed',dos);
+  $('guia').textContent=dos?'Nota que me gustaría tener ahora mismo':'¿Cómo está hoy?';
+  $('sig').textContent=dos?'Ver mi distancia':'Nota que me gustaría tener ahora mismo';
+  const todo=s.v.every(Boolean)&&s.d.every(Boolean);$('zona').hidden=!todo;$('dist').replaceChildren();
+  if(todo)s.a.map((a,i)=>[a,s.v[i],s.d[i]]).sort((p,q)=>(q[2]-q[1])-(p[2]-p[1])).forEach(([a,h,d])=>{
+    const li=document.createElement('li');li.innerHTML='<b></b><span></span><div><i></i></div>';
+    li.children[0].textContent=a;li.children[1].textContent=h+' → '+d+' · '+dif(d-h);
+    const b=li.querySelector('i');b.style.left=Math.min(h,d)*10+'%';b.style.width=Math.max(Math.abs(d-h)*10,1.5)+'%';if(d===h)b.style.left=(h*10-1.5)+'%';
+    $('dist').append(li)});
+  s.a.forEach((a,i)=>{
+    const h=s.v[i],d=s.d[i],v=dos?d:h,c=ang(i);
+    sec[i].setAttribute('d',cu(h,c));des[i].setAttribute('d',cu(d,c));
+    rot[i].textContent=a;
+    const [n,o]=filas[i].querySelectorAll('.n span');n.textContent=a;o.className='o';o.textContent=dos?'Hoy '+(h||'–')+' → '+(d||'–'):h||'';
+    filas[i].querySelector('.notas').setAttribute('aria-label',a);
+    filas[i].querySelectorAll('button').forEach(b=>{const on=+b.dataset.k===v;b.classList.toggle('on',on);b.classList.toggle('hoy',+b.dataset.k===h);b.setAttribute('aria-pressed',on)});
+    chips[i].textContent=a;chips[i].classList.toggle('on',s.e===i);chips[i].setAttribute('aria-pressed',s.e===i);
+  });
+  $('aviso').textContent=$('aviso2').textContent='';
+  $('wa').href='https://wa.me/34677038110?text='+encodeURIComponent(texto());
+  try{localStorage.setItem(KEY,JSON.stringify(s))}catch{}
+}
+function campos(){noms.forEach((n,i)=>n.value=s.a[i]);$('idea').value=s.idea;$('quien').value=s.quien}
+const pend=k=>s.a.filter((_,i)=>!s[k][i]);
+const falta=()=>{const h=pend('v'),d=pend('d'),m=[h.length?'Hoy: '+h.join(', '):'',d.length?'Me gustaría: '+d.join(', '):''].filter(Boolean).join('. ');if(m){$('aviso').textContent='Te falta puntuar. '+m+'.';return true}
+  if(s.e<0){$('aviso').textContent='Elige por dónde te apetece empezar.';chips[0].focus();return true}
+  if(!s.idea.trim()){$('aviso').textContent='Escribe qué tendría que pasar para subir un punto.';$('idea').focus();return true}
+  if(!s.quien.trim()){$('aviso').textContent='Escribe tu nombre.';$('quien').focus();return true}
+  return false};
+const ir=p=>{s.paso=p;pinta();$('main').scrollIntoView()};
+$('p1').addEventListener('click',()=>ir(1));$('p2').addEventListener('click',()=>ir(2));
+$('sig').addEventListener('click',()=>{const f=pend(s.paso===2?'d':'v');if(f.length){$('aviso2').textContent='Te falta puntuar: '+f.join(', ')+'.';return}
+  if(s.paso===1)return ir(2);if(pend('v').length){ir(1);return}$('zona').scrollIntoView()});
+$('idea').addEventListener('input',e=>{s.idea=e.target.value;pinta()});
+$('quien').addEventListener('input',e=>{s.quien=e.target.value;pinta()});
+$('wa').addEventListener('click',e=>{if(falta())e.preventDefault()});
+$('copiar').addEventListener('click',async()=>{if(falta())return;try{await navigator.clipboard.writeText(texto());$('aviso').textContent='Copiada. Ya puedes pegarla donde quieras.'}catch{$('aviso').textContent='No se ha podido copiar. Haz una captura de pantalla de tu rueda.'}});
+let seguro=0;
+$('borrar').addEventListener('click',()=>{if(Date.now()-seguro>5000){seguro=Date.now();$('aviso').textContent='Se borrarán tus notas. Pulsa otra vez para confirmar.';return}seguro=0;s=nuevo();campos();pinta();scrollTo(0,0)});
+const start=d=>{
+  let g=d&&d.v?d:null;
+  if(!g)try{g=JSON.parse(localStorage.getItem(KEY))}catch{}
+  if(g&&Array.isArray(g.v)&&g.v.length===N&&Array.isArray(g.a)&&g.a.length===N){s={...nuevo(),...g};if(!Array.isArray(s.d)||s.d.length!==N)s.d=nuevo().d}
+  campos();pinta();
+};
+start(previo);
+return ()=>s;
+}
+};
+const $=i=>document.getElementById(i),KEY='espacio-1';
+let ab=[],vista='',estado=null;
+const guarda=()=>{try{localStorage.setItem(KEY,JSON.stringify(ab))}catch{}};
+function lista(){
+  $('vacio').hidden=ab.length>0;$('lista').replaceChildren();
+  for(const t of HERR)if(ab.includes(t.id)){const li=document.createElement('li');li.innerHTML='<button type="button"><i></i><div><b></b><span></span></div></button>';
+    li.querySelector('b').textContent=t.n;li.querySelector('span').textContent=t.d;li.firstChild.addEventListener('click',()=>abre(t.id));$('lista').append(li)}
+}
+function abre(id,previo){
+  vista=id;$('inicio').hidden=true;$('volver').hidden=false;
+  $('vista').replaceChildren($('t-'+id).content.cloneNode(true));estado=INI[id](previo);scrollTo(0,0);
+}
+$('volver').addEventListener('click',()=>{vista='';estado=null;$('vista').replaceChildren();$('inicio').hidden=false;$('volver').hidden=true;$('dice').textContent='';lista();scrollTo(0,0)});
+$('codigo').addEventListener('input',()=>$('dice').textContent='');
+$('forma').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const c=$('codigo').value.normalize('NFD').toUpperCase().replace(/[^A-Z0-9]/g,'');
+  if(!c){$('dice').textContent='Escribe el código que te ha dado Nia.';return}
+  let h='';try{h=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(c)))].map(b=>b.toString(16).padStart(2,'0')).join('')}catch{$('dice').textContent='Este navegador no puede comprobar el código. Prueba con otro.';return}
+  const t=HERR.find(t=>t.h===h);
+  if(!t){$('dice').textContent='Ese código no abre ninguna herramienta. Revísalo o pregúntale a Nia.';return}
+  if(!ab.includes(t.id))ab.push(t.id);guarda();$('codigo').value='';lista();abre(t.id);
+});
+const arranca=d=>{
+  if(d&&Array.isArray(d.ab))ab=d.ab;else try{const g=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(g))ab=g}catch{}
+  ab=ab.filter(i=>HERR.some(t=>t.id===i));lista();
+  if(d&&ab.includes(d.vista))abre(d.vista,d.datos);
+};
+arranca();
+}
+</script>
+</body>
+</html>
