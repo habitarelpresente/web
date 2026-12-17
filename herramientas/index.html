@@ -173,7 +173,6 @@ input,textarea{width:100%;min-height:44px;border:1px solid var(--line);border-ra
   <div class="acc">
     <a class="wa" id="wa" href="https://wa.me/34677038110" target="_blank" rel="noopener">Enviar a Nia por WhatsApp</a>
     <button id="mio" type="button">Enviármelo a mí</button>
-    <button id="copiar" type="button">Copiar mi rueda</button>
     <button id="borrar" type="button">Empezar de nuevo</button>
   </div>
   <p id="aviso" role="status"></p>
@@ -273,7 +272,6 @@ input,textarea{width:100%;min-height:44px;border:1px solid var(--line);border-ra
   <div class="acc">
     <a class="wa" id="wa" href="https://wa.me/34677038110" target="_blank" rel="noopener">Enviar a Nia por WhatsApp</a>
     <button id="mio" type="button">Enviármelo a mí</button>
-    <button id="copiar" type="button">Copiar mi DAFO</button>
     <button id="borrar" type="button">Empezar de nuevo</button>
   </div>
   <p id="aviso" role="status"></p>
@@ -375,7 +373,6 @@ input,textarea{width:100%;min-height:44px;border:1px solid var(--line);border-ra
   <div class="acc">
     <a class="wa" id="wa" href="https://wa.me/34677038110" target="_blank" rel="noopener">Enviar a Nia por WhatsApp</a>
     <button id="mio" type="button">Enviármelo a mí</button>
-    <button id="copiar" type="button">Copiar mi estrategia</button>
     <button id="borrar" type="button">Empezar de nuevo</button>
   </div>
   <p id="aviso" role="status"></p>
@@ -476,7 +473,6 @@ input,textarea{width:100%;min-height:44px;border:1px solid var(--line);border-ra
   <div class="acc">
     <a class="wa" id="wa" href="https://wa.me/34677038110" target="_blank" rel="noopener">Enviar a Nia por WhatsApp</a>
     <button id="mio" type="button">Enviármelo a mí</button>
-    <button id="copiar" type="button">Copiar mi ventana</button>
     <button id="borrar" type="button">Empezar de nuevo</button>
   </div>
   <p id="aviso" role="status"></p>
@@ -575,7 +571,6 @@ $('sig').addEventListener('click',()=>{const f=pend(s.paso===2?'d':'v');if(f.len
 $('idea').addEventListener('input',e=>{s.idea=e.target.value;pinta()});
 $('quien').addEventListener('input',e=>{s.quien=e.target.value;pinta()});
 $('wa').addEventListener('click',e=>{if(falta())e.preventDefault()});
-$('copiar').addEventListener('click',async()=>{if(falta())return;try{await navigator.clipboard.writeText(texto());$('aviso').textContent='Copiada. Ya puedes pegarla donde quieras.'}catch{$('aviso').textContent='No se ha podido copiar. Haz una captura de pantalla de tu rueda.'}});
 let seguro=0;
 $('borrar').addEventListener('click',()=>{if(Date.now()-seguro>5000){seguro=Date.now();$('aviso').textContent='Se borrarán tus notas. Pulsa otra vez para confirmar.';return}seguro=0;s=nuevo();campos();pinta();scrollTo(0,0)});
 const start=d=>{
@@ -642,7 +637,6 @@ const falta=()=>{
   if(!s.quien.trim())return no('Escribe tu nombre.','quien');
   return false};
 $('wa').addEventListener('click',e=>{if(falta())e.preventDefault()});
-$('copiar').addEventListener('click',async()=>{if(falta())return;try{await navigator.clipboard.writeText(texto());$('aviso').textContent='Copiado. Ya puedes pegarlo donde quieras.'}catch{$('aviso').textContent='No se ha podido copiar. Haz una captura de pantalla.'}});
 $('borrar').addEventListener('click',()=>{if(Date.now()-seguro>5000){seguro=Date.now();$('aviso').textContent='Se borrará todo lo escrito. Pulsa otra vez para confirmar.';return}seguro=0;s=nuevo();for(const c of ['tema','paso','quien','nuevo'])$(c).value='';pinta();scrollTo(0,0)});
 pinta();
 informe('Mi DAFO',texto,falta);
@@ -693,7 +687,6 @@ const falta=()=>{
   if(!s.quien.trim())return no('Escribe tu nombre.','quien');
   return false};
 $('wa').addEventListener('click',e=>{if(falta())e.preventDefault()});
-$('copiar').addEventListener('click',async()=>{if(falta())return;try{await navigator.clipboard.writeText(texto());$('aviso').textContent='Copiado. Ya puedes pegarlo donde quieras.'}catch{$('aviso').textContent='No se ha podido copiar. Haz una captura de pantalla.'}});
 $('borrar').addEventListener('click',()=>{if(Date.now()-seguro>5000){seguro=Date.now();$('aviso').textContent='Se borrará todo lo escrito. Pulsa otra vez para confirmar.';return}seguro=0;s=nuevo();for(const c of [...CAMPOS,'nuevo'])$(c).value='';pinta();scrollTo(0,0)});
 pinta();
 informe('Mi Estrategia Disney',texto,falta);
@@ -762,7 +755,6 @@ const falta=()=>{
   if(!s.quien.trim())return no('Escribe tu nombre.','quien');
   return false};
 $('wa').addEventListener('click',e=>{if(falta())e.preventDefault()});
-$('copiar').addEventListener('click',async()=>{if(falta())return;try{await navigator.clipboard.writeText(texto());$('aviso').textContent='Copiado. Ya puedes pegarlo donde quieras.'}catch{$('aviso').textContent='No se ha podido copiar. Haz una captura de pantalla.'}});
 $('borrar').addEventListener('click',()=>{if(Date.now()-seguro>5000){seguro=Date.now();$('aviso').textContent='Se borrará todo lo escrito. Pulsa otra vez para confirmar.';return}seguro=0;s=nuevo();for(const c of [...CAMPOS,'nuevo'])$(c).value='';pinta();scrollTo(0,0)});
 pinta();
 informe('Mi ventana de Johari',texto,falta);
