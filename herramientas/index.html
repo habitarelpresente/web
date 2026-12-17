@@ -367,6 +367,8 @@ input,textarea{width:100%;min-height:44px;border:1px solid var(--line);border-ra
   <label for="ajuste">Después de escuchar al Crítico/a, ¿qué cambias o añades en tu plan?</label>
   <textarea id="ajuste" rows="3" maxlength="300" required></textarea>
   <p class="sub">¿En qué lugar te ha costado más estar?</p><div class="chips" id="cuesta"></div>
+  <label for="porque">¿Por qué crees que ha sido así?</label>
+  <textarea id="porque" rows="3" maxlength="300" required></textarea>
   <label for="paso">¿Qué primer paso puedes dar esta semana?</label>
   <textarea id="paso" rows="3" maxlength="300" required></textarea>
   <label for="quien">Tu nombre</label>
@@ -640,17 +642,17 @@ informe('Mi DAFO',texto,falta);
 return ()=>s;
 },
 disney(){
-const K='disney-1',OR=['S','R','C'],MAX=6,CAMPOS=['tema','ajuste','paso','quien'];
+const K='disney-1',OR=['S','R','C'],MAX=6,CAMPOS=['tema','ajuste','porque','paso','quien'];
 const Q={
 S:['Soñador/a','¿Qué quiero?','Aquí todo es posible. Todavía no pienses en cómo hacerlo.',['Si supieras que va a salir bien, ¿qué harías?','¿Cómo lo ves cuando ya está hecho?','¿Qué es lo que más te ilusiona?']],
 R:['Realista','¿Cómo lo hago?','Da el sueño por posible y piensa cómo se hace.',['¿Qué pasos hay que dar y en qué orden?','¿Qué necesitas y quién te puede ayudar?','¿Para cuándo lo quieres?']],
 C:['Crítico/a','¿Qué mejoro?','Revisa el plan para hacerlo más fuerte. Se cuestiona el plan, nunca a ti.',['¿Qué podría fallar?','¿Qué falta o no se ha tenido en cuenta?','¿Qué haría que funcionara mejor?']]};
-const nuevo=()=>({tema:'',q:{S:[],R:[],C:[]},p:'S',ajuste:'',cuesta:'',paso:'',quien:''});
+const nuevo=()=>({tema:'',q:{S:[],R:[],C:[]},p:'S',ajuste:'',cuesta:'',porque:'',paso:'',quien:''});
 let s=nuevo(),seguro=0;
 try{const g=JSON.parse(localStorage.getItem(K));if(g&&g.q&&OR.every(k=>Array.isArray(g.q[k])))s={...nuevo(),...g}}catch{}
 const li=(x,tag='li')=>{const e=document.createElement(tag);e.textContent=x;return e};
 OR.forEach((k,i)=>{const b=document.createElement('button');b.type='button';b.className=k;b.dataset.k=k;b.innerHTML='<b>'+(i+1)+'</b><span>'+Q[k][0]+'</span><small>'+Q[k][1]+'</small>';b.addEventListener('click',()=>ir(k));$('cuad').append(b)});
-const texto=()=>'Mi Estrategia Disney · '+s.quien.trim()+'\nFecha: '+fecha()+'\nQuiero: '+s.tema.trim()+OR.map(k=>'\n\n'+Q[k][0]+' ('+Q[k][1]+')\n'+s.q[k].map(x=>'- '+x).join('\n')).join('')+'\n\nCambio o añado: '+s.ajuste.trim()+'\nMe ha costado más: '+s.cuesta+'\nPrimer paso esta semana: '+s.paso.trim();
+const texto=()=>'Mi Estrategia Disney · '+s.quien.trim()+'\nFecha: '+fecha()+'\nQuiero: '+s.tema.trim()+OR.map(k=>'\n\n'+Q[k][0]+' ('+Q[k][1]+')\n'+s.q[k].map(x=>'- '+x).join('\n')).join('')+'\n\nCambio o añado: '+s.ajuste.trim()+'\nMe ha costado más: '+s.cuesta+'\nCreo que ha sido así porque: '+s.porque.trim()+'\nPrimer paso esta semana: '+s.paso.trim();
 const guarda=()=>{try{localStorage.setItem(K,JSON.stringify(s))}catch{}};
 function pinta(){
   const k=s.p,[n,,d,qs]=Q[k];
@@ -680,6 +682,7 @@ const falta=()=>{
   if(v.length)return no('Te falta al menos una idea en: '+v.map(k=>Q[k][0]).join(', ')+'.');
   if(!s.ajuste.trim())return no('Escribe qué cambias o añades en tu plan.','ajuste');
   if(!s.cuesta)return no('Elige en qué lugar te ha costado más estar.');
+  if(!s.porque.trim())return no('Escribe por qué crees que ha sido así.','porque');
   if(!s.paso.trim())return no('Escribe tu primer paso.','paso');
   if(!s.quien.trim())return no('Escribe tu nombre.','quien');
   return false};
