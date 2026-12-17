@@ -43,7 +43,7 @@ button,input,textarea,.wa{font:inherit;color:inherit}
 </style>
 <header class="band marca"><img src="cabecera.png" alt="Habitar el presente · Nia Roncero"><button type="button" class="volver" id="volver" hidden>Volver a mis herramientas</button></header>
 <div id="inicio">
-<section class="band portada">
+<section class="band portada" id="portada">
   <div><h1>Tu espacio de herramientas</h1>
   <p class="t">Cada herramienta tiene su momento. Cuando llegue el tuyo, Nia te dará un código para abrirla.</p></div>
   <div class="circ"><form id="forma"><label for="codigo">Escribe tu código</label><input id="codigo" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="60"><button>Abrir</button><p id="dice" role="status"></p></form></div>
@@ -68,9 +68,15 @@ button,input,textarea,.wa{font:inherit;color:inherit}
 .nia .bt{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .nia button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--pet);background:none;color:var(--pet);cursor:pointer}
 .nia .ab{background:var(--pet);color:var(--bg)}
+.nia label,.nia .et{display:block;font-weight:600;margin:18px 0 6px}
+#busca{width:100%;max-width:620px;min-height:48px;border:1px solid var(--pet);border-radius:999px;background:var(--card);padding:10px 20px;font-size:16px}
+.fcat{display:flex;flex-wrap:wrap;gap:8px}
+.nia .fcat button{background:var(--card);border-color:var(--line);color:var(--ink);min-width:44px}
+.nia .fcat .on{background:var(--pet);border-color:var(--pet);color:var(--bg)}
+#nada:not(:empty){margin-top:20px}
 #niadice{min-height:26px;margin-top:14px;font-weight:600}
 </style>
-<section class="nia" id="nia" hidden><div class="band"><h2>Todas mis herramientas</h2><p>Solo se ve con tu código maestro.</p><div id="cats"></div><p id="niadice" role="status"></p><button type="button" id="salir">Cerrar mi panel en este dispositivo</button></div></section>
+<section class="nia" id="nia" hidden><div class="band"><h2>Todas mis herramientas</h2><p>Solo se ve con tu código maestro.</p><label for="busca">Buscar una herramienta</label><input type="search" id="busca" placeholder="Nombre, tema o código" autocomplete="off"><p class="et" id="etcat">Ir a una categoría</p><div class="fcat" id="fcat" role="group" aria-labelledby="etcat"></div><p id="nada" role="status"></p><div id="cats"></div><p id="niadice" role="status"></p><button type="button" id="salir">Cerrar mi panel en este dispositivo</button></div></section>
 <section class="mias" id="mias"><div class="band"><h2>Tus herramientas</h2><p id="vacio">Aquí irán apareciendo las que abras. Se quedan guardadas en este dispositivo.</p><ul id="lista"></ul></div></section>
 </div>
 <div id="vista"></div>
@@ -433,19 +439,33 @@ async function descifra(c){
   const a=await crypto.subtle.deriveKey({name:'PBKDF2',salt:de(CAJA.s),iterations:600000,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['decrypt']);
   return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:de(CAJA.i)},a,de(CAJA.d))));
 }
+let cods=null,cat='';
+const llano=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 function panel(cod){
-  $('nia').hidden=!cod;$('mias').hidden=!!cod;$('cats').replaceChildren();if(!cod)return;
-  for(const c of new Set(HERR.map(t=>t.c))){
+  cods=cod;cat='';$('busca').value='';$('nia').hidden=!cod;$('mias').hidden=$('portada').hidden=!!cod;muestra();
+}
+function muestra(){
+  $('cats').replaceChildren();$('fcat').replaceChildren();$('nada').textContent=$('niadice').textContent='';if(!cods)return;
+  const todas=[...new Set(HERR.map(t=>t.c))],pal=llano($('busca').value).split(/\s+/).filter(Boolean);
+  for(const c of ['',...todas]){
+    const b=document.createElement('button');b.type='button';b.textContent=(c||'Todas')+' ('+HERR.filter(t=>!c||t.c===c).length+')';
+    b.classList.toggle('on',c===cat);b.setAttribute('aria-pressed',c===cat);b.addEventListener('click',()=>{cat=c;$('busca').value='';muestra()});$('fcat').append(b);
+  }
+  const ok=HERR.filter(t=>{const x=llano([t.n,t.d,t.c,cods[t.id]||'',(cods[t.id]||'').replace(/-/g,'')].join(' '));return (!cat||t.c===cat)&&pal.every(q=>x.includes(q))});
+  if(!ok.length)$('nada').textContent='No hay ninguna herramienta con «'+$('busca').value.trim()+'». Prueba con otra palabra.';
+  for(const c of todas){
+    const del=ok.filter(t=>t.c===c);if(!del.length)continue;
     const h=document.createElement('h3'),u=document.createElement('ul');h.textContent=c;$('cats').append(h,u);
-    for(const t of HERR.filter(t=>t.c===c)){
+    for(const t of del){
       const l=document.createElement('li');l.innerHTML='<b></b><p></p><strong></strong><div class="bt"><button type="button" class="ab">Abrir</button><button type="button">Copiar mensaje para cliente</button></div>';
-      l.children[0].textContent=t.n;l.children[1].textContent=t.d;l.children[2].textContent=cod[t.id]||'';
-      const [a,m]=l.querySelectorAll('button');a.addEventListener('click',()=>abre(t.id));
-      m.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('Te abro una herramienta para trabajar: '+t.n+'.\nEntra aquí: '+DIR+'\nTu código: '+cod[t.id]);$('niadice').textContent='Mensaje de «'+t.n+'» copiado. Ya puedes pegarlo en WhatsApp.'}catch{$('niadice').textContent='No se ha podido copiar.'}});
+      l.children[0].textContent=t.n;l.children[1].textContent=t.d;l.children[2].textContent=cods[t.id]||'';
+      const [a,m]=l.querySelectorAll('button'),co=cods[t.id];a.addEventListener('click',()=>abre(t.id));
+      m.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('Te abro una herramienta para trabajar: '+t.n+'.\nEntra aquí: '+DIR+'\nTu código: '+co);$('niadice').textContent='Mensaje de «'+t.n+'» copiado. Ya puedes pegarlo en WhatsApp.'}catch{$('niadice').textContent='No se ha podido copiar.'}});
       u.append(l);
     }
   }
 }
+$('busca').addEventListener('input',()=>{cat='';muestra()});
 $('salir').addEventListener('click',()=>{try{localStorage.removeItem(KN)}catch{}panel(null);scrollTo(0,0)});
 function abre(id,previo){
   vista=id;$('inicio').hidden=true;$('volver').hidden=false;
