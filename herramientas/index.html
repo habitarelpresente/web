@@ -382,6 +382,107 @@ input,textarea{width:100%;min-height:44px;border:1px solid var(--line);border-ra
   <p class="priv">Lo que escribes se guarda solo en este dispositivo. Nia no lo ve hasta que tú se lo envías.</p>
 </div></section>
 </template>
+<template id="t-johari">
+<style>
+.intro{padding-top:18px}.intro h1{font-size:clamp(32px,5vw,46px);line-height:1.08}
+.intro ul{margin:12px 0 0;padding-left:20px;max-width:60ch}.intro li{margin:4px 0}
+.intro label{display:block;font-weight:600;margin:18px 0 6px}
+input,textarea{width:100%;min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:10px 12px;font-size:16px}
+.intro input{max-width:620px;display:block}
+.dafo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px 48px;align-items:start;padding-block:24px 36px}
+.sig{width:100%;min-height:48px;margin-top:16px;border:0;border-radius:999px;background:var(--pet);color:var(--bg);font-weight:600;cursor:pointer}
+#av1{color:var(--err);min-height:24px;margin-top:8px}
+@media(max-width:760px){.dafo{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>
+.vent{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:var(--pet);padding:8px;border-radius:26px;max-width:460px;width:100%;margin-inline:auto}
+.vent div{min-height:150px;padding:12px;overflow-wrap:anywhere;background:var(--card)}
+.vent div:nth-child(1){border-radius:18px 4px 4px 4px;background:#E3E6CE}.vent div:nth-child(2){border-radius:4px 18px 4px 4px;background:#F1DFC3}
+.vent div:nth-child(3){border-radius:4px 4px 4px 18px;background:#D5E0DC}.vent div:nth-child(4){border-radius:4px 4px 18px 4px}
+.vent h3{font:400 20px/1.15 Georgia,serif;margin:0}.vent small{display:block;font-size:12px;line-height:1.35;color:var(--mute);margin:3px 0 8px}
+.vent p{font-size:15px;line-height:1.4}
+.pasos{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pasos button{min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+.pasos [aria-pressed=true]{border:2px solid var(--pet);font-weight:600}
+.panel h2{font-size:26px;line-height:1.15;margin-top:18px}
+.pal{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.pal button{min-height:44px;padding:0 15px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+.pal .on{background:var(--pet);border-color:var(--pet);color:var(--bg)}
+.pide{min-height:44px;margin-top:12px;padding:0 18px;border-radius:999px;border:1px solid var(--pet);background:none;color:var(--pet);font-weight:600;cursor:pointer}
+.mete{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.mete button{min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--pet);background:none;color:var(--pet);font-weight:600;cursor:pointer}
+</style>
+<section class="band intro">
+  <h1>Ventana de Johari</h1>
+  <ul>
+    <li>Compara cómo te ves con cómo te ven los demás</li>
+    <li>Primero eliges tus palabras</li>
+    <li>Después pides a una o más personas de confianza que elijan las suyas</li>
+  </ul>
+</section>
+<section class="band dafo">
+  <div class="vent" id="vent"></div>
+  <div class="panel" id="panel">
+    <div class="pasos"><button type="button" id="j1">1 · Así me veo</button><button type="button" id="j2">2 · Así me ven</button></div>
+    <h2 id="pt"></h2><p id="pd"></p>
+    <button type="button" class="pide" id="pide">Pedírselo a alguien</button>
+    <div class="pal" id="pal"></div>
+    <form class="mete" id="mete"><input id="nuevo" maxlength="20" aria-label="Añadir otra palabra" placeholder="Otra palabra" autocomplete="off"><button>Añadir</button></form>
+    <button type="button" class="sig" id="sig"></button>
+    <p id="av1" role="status"></p>
+  </div>
+</section>
+<style>
+.fin{background:var(--pet);color:var(--bg)}
+.fin .band{padding-block:32px 36px}
+.fin h2{font-size:28px;line-height:1.15}
+.fin label{display:block;margin-top:20px;font-weight:600}
+.fin label+*{margin-top:8px}
+.fin input,.fin textarea{color:var(--ink);max-width:620px;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chips button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--oli);background:none;color:var(--bg);cursor:pointer}
+.chips .on{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.acc{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.acc a,.acc button{min-height:48px;padding:0 22px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer;border:1px solid var(--bg);background:none;color:var(--bg)}
+.acc .wa{background:var(--bg);color:var(--ink);font-weight:600}
+#aviso{margin-top:12px;min-height:24px;color:var(--gold)}
+.dist{list-style:none;margin:14px 0 28px;padding:0;max-width:620px}
+.dist li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:8px 0}
+.dist b{font-weight:600}.dist div{grid-column:1/-1;height:10px;border-radius:5px;background:rgba(250,247,238,.16);position:relative}
+.dist div i{position:absolute;inset-block:0;border-radius:5px;background:var(--gold)}
+.fecha{margin-top:22px}.fecha+.acc{margin-top:12px}
+.priv{font-size:14px;margin-top:8px;max-width:62ch}
+</style>
+<style>
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin:16px 0 32px}
+.res div{border-radius:18px;padding:14px 16px;background:var(--bg);color:var(--ink);overflow-wrap:anywhere}
+.res h3{font:400 20px/1.2 Georgia,serif;margin:0;display:flex;align-items:center;gap:8px}
+.res i{width:14px;height:14px;border-radius:50%;flex:none}
+.res ul{margin:8px 0 0;padding-left:20px}
+.fin .chips button{text-align:left;padding-block:8px;border-radius:22px;overflow-wrap:anywhere}
+.fin .sub{font-weight:600;margin-top:22px}
+</style>
+<section class="fin" id="fin"><div class="band">
+  <h2>¿Qué te dice tu ventana?</h2>
+  <label for="sorpresa">¿Qué te ha sorprendido de cómo te ven?</label>
+  <textarea id="sorpresa" rows="3" maxlength="300" required></textarea>
+  <label for="descubre">¿Qué parte de ti te gustaría descubrir o probar?</label>
+  <textarea id="descubre" rows="3" maxlength="300" required></textarea>
+  <label for="paso">¿Qué te gustaría mostrar más, y con quién puedes empezar esta semana?</label>
+  <textarea id="paso" rows="3" maxlength="300" required></textarea>
+  <label for="quien">Tu nombre</label>
+  <input id="quien" maxlength="40" autocomplete="given-name" required>
+  <p class="fecha" id="fecha"></p>
+  <div class="acc">
+    <a class="wa" id="wa" href="https://wa.me/34677038110" target="_blank" rel="noopener">Enviar a Nia por WhatsApp</a>
+    <button id="mio" type="button">Enviármelo a mí</button>
+    <button id="copiar" type="button">Copiar mi ventana</button>
+    <button id="borrar" type="button">Empezar de nuevo</button>
+  </div>
+  <p id="aviso" role="status"></p>
+  <p class="priv">Lo que escribes se guarda solo en este dispositivo. Nia no lo ve hasta que tú se lo envías.</p>
+</div></section>
+</template>
 <style>footer a{color:inherit}footer .band{padding-block:20px 28px;font-size:14px;color:var(--mute)}</style>
 <footer><div class="band">Nia Roncero · Habitar el presente · <a href="https://habitarelpresente.com/">habitarelpresente.com</a> · @nia.roncero · <a href="../privacidad.html">Privacidad</a></div></footer>
 <script>
@@ -389,9 +490,10 @@ input,textarea{width:100%;min-height:44px;border:1px solid var(--line);border-ra
 /* Una entrada por herramienta: h es la huella SHA-256 del código */
 const HERR=[{id:'rueda',c:'Punto de partida',n:'Rueda de la vida',d:'Cómo estás hoy y dónde te gustaría estar',h:"4b35207c4fabc38d0c0d3f1e6c0d49ca892eba2ce3840ee8661634ca2d50abba"},
 {id:'dafo',c:'Análisis y decisiones',n:'DAFO',d:'Lo que tienes a favor, lo que te frena y tu primer paso',h:"d89a0af36b55e403de2b82486a5ab28db4f851800e582d961815b2ed141342b9"},
-{id:'disney',c:'Objetivos y acción',n:'Estrategia Disney',d:'Sueña, planifica y revisa una idea desde tres lugares',h:"1633bb72e1c9a8567625b1ae1669648c24e3e3077080f5b1ef8225a4bc6affe7"}];
+{id:'disney',c:'Objetivos y acción',n:'Estrategia Disney',d:'Sueña, planifica y revisa una idea desde tres lugares',h:"1633bb72e1c9a8567625b1ae1669648c24e3e3077080f5b1ef8225a4bc6affe7"},
+{id:'johari',c:'Autoconocimiento',n:'Ventana de Johari',d:'Cómo te ves tú y cómo te ven los demás',h:"bb312c4deeadfaf94d189625f7ab5ffa40dd8637e04142be50623a3bd7bf9aa8"}];
 /* Códigos cifrados con el código maestro de Nia */
-const CAJA={s:'R3xA9JGqr0QvDsEHhpxCxQ==',i:'aK68E/iZ4ceT9c7H',d:'JHqyTnGewE7HMXFg5iYB49C4k5fPw0vxyHjhrCv/facrwGZlYfBRF0xPNjh+VmTwVPaay1cWhyFs+3bEgFuD7xhl9CV2bjN5GFVmoozBZBeWt021HQ=='};
+const CAJA={s:'txfQzwRjTksruKZxqa6Mrw==',i:'cIzjllTF3j+yLIRZ',d:'DVz69x5c60VoXS0YtMfSdLzZVKq+kmM8GqHZyUT7qThBVmuf8/4GDEAL4NEbWOvYnQwfD8QZOkbHd8P9b2Q8gK64plGld/Pujdx11kvpY5w05CR6oIesghh+DISVx4Ibo3o7X6GVVwAcORvNnA=='};
 const fecha=()=>new Date().toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'});
 /* Común a todas las herramientas: fecha, envío a Nia y envío a uno mismo */
 function informe(titulo,texto,falta){
@@ -595,6 +697,75 @@ $('copiar').addEventListener('click',async()=>{if(falta())return;try{await navig
 $('borrar').addEventListener('click',()=>{if(Date.now()-seguro>5000){seguro=Date.now();$('aviso').textContent='Se borrará todo lo escrito. Pulsa otra vez para confirmar.';return}seguro=0;s=nuevo();for(const c of [...CAMPOS,'nuevo'])$(c).value='';pinta();scrollTo(0,0)});
 pinta();
 informe('Mi Estrategia Disney',texto,falta);
+return ()=>s;
+},
+johari(){
+const K='johari-1',CAMPOS=['sorpresa','descubre','paso','quien'],MIN=3,MAX=8;
+const BASE=['Alegría','Calma','Cabezonería','Constancia','Creatividad','Curiosidad','Empatía','Energía','Escucha','Exigencia','Fortaleza','Generosidad','Humildad','Humor','Impulsividad','Independencia','Intuición','Lealtad','Liderazgo','Optimismo','Organización','Paciencia','Prudencia','Reflexión','Responsabilidad','Sensibilidad','Sinceridad','Ternura','Timidez','Valentía'];
+const nuevo=()=>({yo:[],ot:[],mas:[],p:1,sorpresa:'',descubre:'',paso:'',quien:''});
+let s=nuevo(),seguro=0;
+try{const g=JSON.parse(localStorage.getItem(K));if(g&&['yo','ot','mas'].every(k=>Array.isArray(g[k])))s={...nuevo(),...g}}catch{}
+const li=(x,tag)=>{const e=document.createElement(tag);e.textContent=x;return e};
+const todas=()=>[...BASE,...s.mas];
+const zonas=()=>[
+['Abierta','Yo lo sé y los demás también',s.yo.filter(x=>s.ot.includes(x))],
+['Ciega','Los demás lo ven y yo no',s.ot.filter(x=>!s.yo.includes(x))],
+['Oculta','Yo lo sé y los demás no lo ven',s.ot.length?s.yo.filter(x=>!s.ot.includes(x)):[]],
+['Desconocida','Ni yo ni los demás lo vemos todavía',s.descubre.trim()?[s.descubre.trim()]:[]]];
+const texto=()=>'Mi ventana de Johari · '+s.quien.trim()+'\nFecha: '+fecha()+'\n'+zonas().map(([n,d,w],i)=>'\n'+n+' ('+d.toLowerCase()+'):\n'+(w.join(', ')||'Ninguna palabra')+'\n').join('')+'\nMe ha sorprendido: '+s.sorpresa.trim()+'\nQuiero mostrar más: '+s.paso.trim();
+const guarda=()=>{try{localStorage.setItem(K,JSON.stringify(s))}catch{}};
+function ventana(){
+  $('vent').replaceChildren(...zonas().map(([n,d,w])=>{const e=document.createElement('div');e.append(li(n,'h3'),li(d,'small'),li(w.join(', '),'p'));return e}));
+}
+function pinta(){
+  const dos=s.p===2,k=dos?'ot':'yo';
+  $('j1').setAttribute('aria-pressed',!dos);$('j2').setAttribute('aria-pressed',dos);$('pide').hidden=!dos;
+  $('pt').textContent=dos?'¿Cómo te ven los demás?':'¿Cómo te ves tú?';
+  $('pd').textContent=dos?'Pídeselo a alguien de confianza y marca aquí las palabras que te diga.':'Elige entre '+MIN+' y '+MAX+' palabras que hablen de ti.';
+  $('pal').replaceChildren(...todas().map(x=>{const on=s[k].includes(x),b=li(x,'button');b.type='button';b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.addEventListener('click',()=>marca(x));return b}));
+  $('sig').textContent=dos?'Ver qué me dice':'Siguiente: así me ven';
+  $('aviso').textContent=$('av1').textContent='';ventana();guarda();
+}
+function marca(x){
+  const k=s.p===2?'ot':'yo',a=s[k];
+  if(a.includes(x))s[k]=a.filter(y=>y!==x);
+  else if(k==='yo'&&a.length>=MAX){$('av1').textContent='Ya tienes '+MAX+' palabras. Quita una si quieres cambiarla.';return false}
+  else a.push(x);
+  pinta();return true;
+}
+const ve=n=>{s.p=n;pinta();$('panel').scrollIntoView({block:'start'})};
+$('j1').addEventListener('click',()=>ve(1));$('j2').addEventListener('click',()=>ve(2));
+$('mete').addEventListener('submit',e=>{
+  e.preventDefault();let x=$('nuevo').value.trim();if(!x)return;x=x[0].toUpperCase()+x.slice(1);
+  const ya=todas().find(y=>y.toLowerCase()===x.toLowerCase())||x,k=s.p===2?'ot':'yo';
+  if(!s[k].includes(ya)&&!marca(ya))return;
+  if(!todas().includes(ya))s.mas.push(ya);$('nuevo').value='';pinta();
+});
+$('pide').addEventListener('click',async()=>{
+  const m='¿Me ayudas con un ejercicio? Dime entre '+MIN+' y '+MAX+' palabras de esta lista que hablen de cómo soy. Si se te ocurre otra, también me sirve:\n\n'+BASE.join(', ')+'\n\n¡Gracias!';
+  const w=()=>open('https://wa.me/?text='+encodeURIComponent(m),'_blank','noopener');
+  if(!navigator.share)return w();try{await navigator.share({text:m})}catch(e){if(e.name!=='AbortError')w()}
+});
+$('sig').addEventListener('click',()=>{
+  if(s.p===1){if(s.yo.length<MIN){$('av1').textContent='Elige al menos '+MIN+' palabras.';return}return ve(2)}
+  if(!s.ot.length){$('av1').textContent='Marca al menos una palabra que te hayan dicho.';return}
+  $('fin').scrollIntoView();
+});
+for(const c of CAMPOS){$(c).value=s[c];$(c).addEventListener('input',e=>{s[c]=e.target.value;$('aviso').textContent='';if(c==='descubre')ventana();guarda()})}
+const falta=()=>{
+  const no=(m,e)=>{$('aviso').textContent=m;if(e)$(e).focus();return true};
+  if(s.yo.length<MIN)return no('Te falta elegir al menos '+MIN+' palabras en «Así me veo».');
+  if(!s.ot.length)return no('Te falta marcar las palabras que te han dicho en «Así me ven».');
+  if(!s.sorpresa.trim())return no('Escribe qué te ha sorprendido.','sorpresa');
+  if(!s.descubre.trim())return no('Escribe qué te gustaría descubrir o probar.','descubre');
+  if(!s.paso.trim())return no('Escribe qué te gustaría mostrar más.','paso');
+  if(!s.quien.trim())return no('Escribe tu nombre.','quien');
+  return false};
+$('wa').addEventListener('click',e=>{if(falta())e.preventDefault()});
+$('copiar').addEventListener('click',async()=>{if(falta())return;try{await navigator.clipboard.writeText(texto());$('aviso').textContent='Copiado. Ya puedes pegarlo donde quieras.'}catch{$('aviso').textContent='No se ha podido copiar. Haz una captura de pantalla.'}});
+$('borrar').addEventListener('click',()=>{if(Date.now()-seguro>5000){seguro=Date.now();$('aviso').textContent='Se borrará todo lo escrito. Pulsa otra vez para confirmar.';return}seguro=0;s=nuevo();for(const c of [...CAMPOS,'nuevo'])$(c).value='';pinta();scrollTo(0,0)});
+pinta();
+informe('Mi ventana de Johari',texto,falta);
 return ()=>s;
 }
 };
