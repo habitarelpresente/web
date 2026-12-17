@@ -187,6 +187,7 @@ input,textarea{width:100%;min-height:44px;border:1px solid var(--line);border-ra
 .dafo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px 48px;align-items:start;padding-block:24px 36px}
 .cuad{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:min(100%,380px);aspect-ratio:1;margin-inline:auto}
 .cuad button{border:0;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-end;padding:0 14px 16px;line-height:1.25;font-size:15px;color:var(--bg)}
+.cuad em{font-style:normal;font-weight:600;font-size:14px;margin-top:5px}.cuad small{font-size:13px}.res small{font-size:14px;color:var(--mute)}
 .cuad b{font:400 38px/1 Georgia,serif}
 .cuad button:nth-child(1){border-radius:100% 0 0 0}.cuad button:nth-child(2){border-radius:0 100% 0 0;align-items:flex-start}
 .cuad button:nth-child(3){border-radius:0 0 0 100%;justify-content:flex-start;padding-block:16px 0}.cuad button:nth-child(4){border-radius:0 0 100% 0;justify-content:flex-start;align-items:flex-start;padding-block:16px 0}
@@ -203,7 +204,7 @@ input,textarea{width:100%;min-height:44px;border:1px solid var(--line);border-ra
 #items button{min-height:44px;padding:0 8px;border:0;background:none;color:var(--mute);text-decoration:underline;font-size:14px;cursor:pointer}
 .sig{width:100%;min-height:48px;margin-top:16px;border:0;border-radius:999px;background:var(--pet);color:var(--bg);font-weight:600;cursor:pointer}
 #av1{color:var(--err);min-height:24px;margin-top:8px}
-@media(max-width:760px){.dafo{grid-template-columns:minmax(0,1fr)}.cuad{width:min(96%,340px)}.cuad button{font-size:14px;padding-inline:12px}}
+@media(max-width:760px){.dafo{grid-template-columns:minmax(0,1fr)}.cuad{width:min(96%,340px)}.cuad button{font-size:14px;padding-inline:12px}.cuad .O small,.cuad .A small{width:84px;line-height:1.2}.cuad .O small{text-align:right}.cuad .A small{text-align:left}.cuad b{font-size:32px}.cuad .O span{font-size:13px}}
 </style>
 <section class="band intro">
   <h1>Tu DAFO</h1>
@@ -366,29 +367,30 @@ return ()=>s;
 dafo(){
 const $=i=>document.getElementById(i),K='dafo-1',OR=['F','D','O','A'],MAX=6;
 const Q={
-F:['Fortalezas','Depende de ti y juega a tu favor.',['¿Qué se te da bien?','¿Qué te reconocen los demás?','¿Qué te ha ayudado en otros momentos difíciles?']],
-D:['Debilidades','Depende de ti y ahora te frena.',['¿Qué te cuesta o qué evitas?','¿Qué te falta ahora mismo?','¿Qué te gustaría hacer de otra manera?']],
-O:['Oportunidades','Viene de fuera y lo puedes aprovechar.',['¿Qué está cambiando a tu alrededor?','¿Quién podría ayudarte?','¿Qué puerta se ha abierto?']],
-A:['Amenazas','Viene de fuera y lo puede complicar.',['¿Qué te preocupa de lo que hay fuera?','¿Qué obstáculo podría aparecer?','¿Qué no está en tu mano y conviene tener en cuenta?']]};
+F:['Fortalezas','Interno. Depende de ti y juega a tu favor.',['¿Qué se te da bien?','¿Qué te reconocen los demás?','¿Qué te ha ayudado en otros momentos difíciles?']],
+D:['Debilidades','Interno. Depende de ti y ahora te frena.',['¿Qué te cuesta o qué evitas?','¿Qué te falta ahora mismo?','¿Qué te gustaría hacer de otra manera?']],
+O:['Oportunidades','Externo. No depende de ti, pero lo puedes aprovechar.',['¿Qué está cambiando a tu alrededor?','¿Quién podría ayudarte?','¿Qué puerta se ha abierto?']],
+A:['Amenazas','Externo. No depende de ti y lo puede complicar.',['¿Qué te preocupa de lo que hay fuera?','¿Qué obstáculo podría aparecer?','¿Qué no está en tu mano y conviene tener en cuenta?']]};
+const IE=k=>'FD'.includes(k)?['Interno','Depende de mí']:['Externo','No depende de mí'];
 const nuevo=()=>({tema:'',q:{F:[],D:[],O:[],A:[]},p:'F',f:'',t:'',paso:'',quien:''});
 let s=nuevo(),seguro=0;
 try{const g=JSON.parse(localStorage.getItem(K));if(g&&g.q&&OR.every(k=>Array.isArray(g.q[k])))s={...nuevo(),...g}}catch{}
 const li=(x,tag='li')=>{const e=document.createElement(tag);e.textContent=x;return e};
-OR.forEach(k=>{const b=document.createElement('button');b.type='button';b.className=k;b.dataset.k=k;b.innerHTML='<b>'+k+'</b><span>'+Q[k][0]+'</span><small></small>';
+OR.forEach(k=>{const b=document.createElement('button');b.type='button';b.className=k;b.dataset.k=k;b.innerHTML='<b>'+k+'</b><span>'+Q[k][0]+'</span><em>'+IE(k)[0]+'</em><small>'+IE(k)[1]+'</small>';
   b.addEventListener('click',()=>ir(k));$('cuad').append(b)});
-const texto=()=>'Mi DAFO · '+s.quien.trim()+'\nSobre: '+s.tema.trim()+OR.map(k=>'\n\n'+Q[k][0]+'\n'+s.q[k].map(x=>'- '+x).join('\n')).join('')+'\n\nMe apoyo en: '+s.f+'\nQuiero trabajar: '+s.t+'\nPrimer paso esta semana: '+s.paso.trim();
+const texto=()=>'Mi DAFO · '+s.quien.trim()+'\nSobre: '+s.tema.trim()+OR.map(k=>'\n\n'+Q[k][0]+' ('+IE(k).join(', ').toLowerCase()+')\n'+s.q[k].map(x=>'- '+x).join('\n')).join('')+'\n\nMe apoyo en: '+s.f+'\nQuiero trabajar: '+s.t+'\nPrimer paso esta semana: '+s.paso.trim();
 function chips(id,lista,campo){
   $(id).replaceChildren(...lista.map(x=>{const b=li(x,'button');b.type='button';const on=s[campo]===x;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.addEventListener('click',()=>{s[campo]=on?'':x;pinta()});return b}));
   if(!lista.length)$(id).append(li('Aparecerá aquí cuando lo escribas arriba.','p'));
 }
 function pinta(){
   const k=s.p,[n,d,qs]=Q[k];
-  $('cuad').querySelectorAll('button').forEach(b=>{const c=s.q[b.dataset.k].length;b.setAttribute('aria-pressed',b.dataset.k===k);b.querySelector('small').textContent=c?c+(c===1?' idea':' ideas'):'\u00a0'});
+  $('cuad').querySelectorAll('button').forEach(b=>{const c=s.q[b.dataset.k].length;b.setAttribute('aria-pressed',b.dataset.k===k);b.querySelector('span').textContent=Q[b.dataset.k][0]+(c?' ('+c+')':'')});
   $('pt').textContent=n;$('pd').textContent=d;$('pq').replaceChildren(...qs.map(x=>li(x)));
   $('items').replaceChildren(...s.q[k].map((x,i)=>{const l=document.createElement('li');l.append(li(x,'span'));const b=li('Quitar','button');b.type='button';b.setAttribute('aria-label','Quitar: '+x);
     b.addEventListener('click',()=>{s.q[k].splice(i,1);if(s.f===x)s.f='';if(s.t===x)s.t='';pinta()});l.append(b);return l}));
   const sg=OR[OR.indexOf(k)+1];$('sig').textContent=sg?'Siguiente: '+Q[sg][0]:'Ver mi DAFO';
-  $('res').replaceChildren(...OR.map(k=>{const e=document.createElement('div');e.innerHTML='<h3><i class="'+k+'"></i>'+Q[k][0]+'</h3><ul></ul>';e.lastChild.replaceChildren(...(s.q[k].length?s.q[k]:['Sin ideas todavía']).map(x=>li(x)));return e}));
+  $('res').replaceChildren(...OR.map(k=>{const e=document.createElement('div');e.innerHTML='<h3><i class="'+k+'"></i>'+Q[k][0]+'</h3><small>'+IE(k).join(' · ')+'</small><ul></ul>';e.lastChild.replaceChildren(...(s.q[k].length?s.q[k]:['Sin ideas todavía']).map(x=>li(x)));return e}));
   chips('cf',s.q.F,'f');chips('ct',[...s.q.D,...s.q.A],'t');
   $('aviso').textContent=$('av1').textContent='';
   guarda();
