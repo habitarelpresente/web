@@ -18,6 +18,7 @@ function hacerPDF(d,logo){
   for(const [q,r] of d.sub||[]){tx('Poppins',10,GRIS);doc.text(lim(q),M,y);y+=5.5;parrafo(r,'PoppinsSB',11.5,TIN,5.8);y+=3}
   if(d.rueda)rueda(d.rueda);
   if(d.ikigai)ikigai(d.ikigai);
+  if(d.fuerzas)fuerzas(d.fuerzas);
   if(d.cajas)cajas(d.cajas,d.col||2);
   if(d.pares)for(let i=0;i<d.pares.length;i+=2){
     const w=84,f=d.pares.slice(i,i+2).map(([q,r])=>[parte(q,'PoppinsSB',10,w),parte(r,'Poppins',10.5,w)]),h=Math.max(...f.map(([q,r])=>q.length*4.8+r.length*5+5.5));
@@ -41,6 +42,24 @@ function hacerPDF(d,logo){
       cabe(8);doc.setDrawColor('#C8CBBD');doc.setLineWidth(.2);doc.line(M,y,M+A,y);y+=4.9;tx('Poppins',10.5,TIN);
       doc.text(lim(x),M,y);doc.text(String(h),M+80,y,{align:'center'});doc.text(String(m),M+115,y,{align:'center'});
       doc.text(m===h?'Ya está ahí':(m>h?'+':'-')+Math.abs(m-h),M+A,y,{align:"right"});y+=2.1});
+    y+=6;
+  }
+  function fuerzas({e,c}){
+    const L=80,C=105,suma=k=>k.reduce((n,x)=>n+x.n,0);
+    tx('Gelasio',14,TIN);doc.text('Empujan',C-5,y+3,{align:'right'});doc.text('Frenan',C+5,y+3);
+    tx('Poppins',9,GRIS);doc.text('Suman '+suma(e),C-5,y+8,{align:'right'});doc.text('Suman '+suma(c),C+5,y+8);
+    const raya=(a,b)=>{doc.setDrawColor(TIN);doc.setLineWidth(.4);doc.setLineDashPattern([1.6,1.4],0);doc.line(C,a,C,b);doc.setLineDashPattern([],0)};
+    raya(y-2,y+11);y+=11;
+    for(let i=0;i<Math.max(e.length,c.length);i++){
+      const t=[e[i],c[i]].map(x=>x?parte(x.t,'Poppins',10.5,L-2):[]),n=Math.max(t[0].length,t[1].length),h=n*4.8+10.5;
+      cabe(h);raya(y,y+h);
+      [e[i],c[i]].forEach((x,j)=>{if(!x)return;const s=j?1:-1,X=C+s*5;
+        tx('Poppins',10.5,TIN);t[j].forEach((l,k)=>doc.text(l,X,y+4.5+(n-t[j].length+k)*4.8,{align:j?'left':'right'}));
+        const w=Math.max(x.n*14,9),z=y+n*4.8+4.2,x0=C+s*1.5,p=[[x0,z],[x0+s*4,z-2.6],[x0+s*4,z-1.4],[x0+s*w,z-1.4],[x0+s*w,z+1.4],[x0+s*4,z+1.4],[x0+s*4,z+2.6]];
+        doc.setFillColor(j?'#C99A55':PET);doc.lines(p.slice(1).map((q,k)=>[q[0]-p[k][0],q[1]-p[k][1]]),p[0][0],p[0][1],[1,1],'F',true);
+        tx('PoppinsSB',9,j?TIN:PET);doc.text(String(x.n),x0+s*(w+2),z+1.1,{align:j?'left':'right'})});
+      y+=h;
+    }
     y+=6;
   }
   function ikigai(c){
