@@ -762,6 +762,7 @@ input,textarea{width:100%;min-height:44px;border:1px solid var(--line);border-ra
 .esc button:nth-child(-n+4){color:#8a6a33}.esc button:nth-child(n+5){color:var(--pet)}
 .esc [aria-pressed=true]:nth-child(-n+4){background:#C99A55;border-color:#C99A55;color:var(--ink)}
 .esc [aria-pressed=true]:nth-child(n+5){background:var(--pet);border-color:var(--pet);color:var(--bg)}
+.elegido{min-height:22px;margin-top:6px;font-size:15px;font-weight:600}.elegido.no{color:#8a6a33}.elegido.si{color:var(--pet)}
 .ext{display:flex;justify-content:space-between;max-width:520px;font-size:13px;color:var(--mute);margin-top:4px}
 .pal4{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .pal4 li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
@@ -1291,6 +1292,7 @@ const T=[
 ['Me cuesta concentrarme en tareas largas y repetitivas.',1],['Prefiero la calma a la emoción.',2],['Pienso antes de hablar.',3],['Me importa más el resultado que el camino.',0],
 ['Me arriesgo aunque no lo tenga todo claro.',0],['Convenzo a los demás con facilidad.',1],['Termino lo que empiezo, aunque me lleve tiempo.',2],['Me cuesta delegar porque quiero que salga bien.',3],
 ['Me fijo en detalles que otros no ven.',3],['Me cuesta que me digan cómo tengo que hacer las cosas.',0],['Los detalles me aburren.',1],['Me importa que todos estén a gusto.',2]];
+const ETQ=['','Nada que ver conmigo','Casi nada','Poco','Más bien no','Más bien sí','Bastante','Mucho','Totalmente yo'];
 const POR=5,N=T.length,PAG=Math.ceil(N/POR);
 const E=[
 {l:'D',n:'Decidido',eje:'Tareas · ritmo rápido',fr:'Decidir y avanzar',c:'#C8463A',t:'Vas al grano y haces que las cosas pasen',
@@ -1387,9 +1389,10 @@ function paso(marca){
   for(let i=de;i<a;i++){
     const l=el('li'),f=el('div','','esc'),x=el('div','','ext');l.id='q'+i;if(marca&&!s.r[i])l.className='falta';
     f.setAttribute('role','group');f.setAttribute('aria-label',T[i][0]);
-    for(let v=1;v<=8;v++){const b=el('button',v);b.type='button';b.setAttribute('aria-pressed',s.r[i]===v);b.setAttribute('aria-label',v+' de 8');b.addEventListener('click',()=>{s.r[i]=v;paso(marca)});f.append(b)}
+    for(let v=1;v<=8;v++){const b=el('button',v);b.type='button';b.setAttribute('aria-pressed',s.r[i]===v);b.setAttribute('aria-label',v+' · '+ETQ[v]);b.addEventListener('click',()=>{s.r[i]=v;paso(marca)});f.append(b)}
     x.append(el('span','Nada que ver conmigo'),el('span','Totalmente yo'));
-    l.append(el('p',(i+1)+'. '+T[i][0]),f,x);items.push(l)}
+    const ve=el('div',s.r[i]?'Has elegido: '+s.r[i]+' · '+ETQ[s.r[i]]:'','elegido');ve.setAttribute('aria-live','polite');if(s.r[i])ve.classList.add(s.r[i]<5?'no':'si');
+    l.append(el('p',(i+1)+'. '+T[i][0]),f,x,ve);items.push(l)}
   $('lik').replaceChildren(...items);
   $('atr').hidden=p===0;$('sig').textContent=p===PAG-1?'Ver mi perfil':'Siguiente';
   if(!marca)$('av1').textContent='';guarda();
