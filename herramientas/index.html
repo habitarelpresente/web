@@ -1470,8 +1470,9 @@ const WA_REPETIR='https://wa.me/34677038110?text='+encodeURIComponent('Hola, Nia
 const de=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0));
 let CAJAS=null;
 async function descifra(c){
-  if(!CAJAS){CAJAS=[CAJA];try{const r=await api({accion:'caja'});if(r.ok&&r.caja)CAJAS.unshift(r.caja)}catch{}}
-  let e;for(const x of CAJAS){try{return await abreCaja(c,x)}catch(f){e=f}}throw e;
+  let lista=CAJAS;
+  if(!lista){lista=[CAJA];try{const r=await api({accion:'caja'});if(r.ok&&r.caja){lista=[r.caja,CAJA];CAJAS=lista}}catch{}}
+  let e;for(const x of lista){try{return await abreCaja(c,x)}catch(f){e=f}}throw e;
 }
 async function abreCaja(c,CAJA){
   const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(c),'PBKDF2',false,['deriveKey']);
