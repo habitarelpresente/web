@@ -807,7 +807,7 @@ input,textarea{width:100%;min-height:44px;border:1px solid var(--line);border-ra
   <p class="exp">Elige solo una y piensa en ella durante todo el test. El resultado puede cambiar según lo que elijas: no actuamos igual en el trabajo que como pareja o como madre.</p>
   <div class="amb" id="amb" role="group" aria-labelledby="ambt"></div>
   <input id="otro" maxlength="40" placeholder="Escribe cuál" aria-label="Otro ámbito" hidden>
-  <p class="todos"><b>Todos tenemos los cuatro estilos.</b> Siempre hay uno que predomina, pero vamos pasando de uno a otro según la situación y las personas. Los cuatro forman parte de ti.</p>
+  <p class="todos"><b>Todos tenemos las cuatro formas de actuar.</b> Siempre hay una que aparece más, pero vamos pasando de una a otra según la situación y las personas. Las cuatro forman parte de ti.</p>
 </section>
 <section class="band test" id="test">
   <div class="prog"><span id="prog"></span><span id="falta"></span></div>
@@ -845,7 +845,7 @@ input,textarea{width:100%;min-height:44px;border:1px solid var(--line);border-ra
   <textarea id="reconoce" rows="3" maxlength="300" required></textarea>
   <label for="sorpresa">¿Qué te ha sorprendido?</label>
   <textarea id="sorpresa" rows="3" maxlength="300" required></textarea>
-  <label for="equilibra">¿Qué estilo te gustaría usar más, y en qué situación?</label>
+  <label for="equilibra">¿Qué forma de actuar te gustaría usar más, y en qué situación?</label>
   <textarea id="equilibra" rows="3" maxlength="300" required></textarea>
   <label for="quien">Tu nombre</label>
   <input id="quien" maxlength="40" autocomplete="given-name" required>
@@ -877,7 +877,7 @@ const fecha=()=>new Date().toLocaleDateString('es-ES',{day:'numeric',month:'long
 /* Común a todas las herramientas: informe en PDF con fecha, para Nia o para uno mismo */
 let libs=null;
 const carga=x=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=x;e.onload=ok;e.onerror=no;document.head.append(e)});
-const prepara=()=>libs??=Promise.all([carga('jspdf.umd.min.js').then(()=>carga('informe.js?v=6')),new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src='cabecera.png'})]).then(x=>x[1]).catch(e=>{libs=null;throw e});
+const prepara=()=>libs??=Promise.all([carga('jspdf.umd.min.js').then(()=>carga('informe.js?v=7')),new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src='cabecera.png'})]).then(x=>x[1]).catch(e=>{libs=null;throw e});
 function informe(titulo,datos,falta){
   $('fecha').textContent='Fecha: '+fecha();prepara().catch(()=>{});
   const di=(m,url)=>{$('aviso').textContent=m;if(url){const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';a.textContent='Abrir el WhatsApp de Nia';a.style.cssText='color:inherit;display:block;margin-top:8px;font-weight:600';$('aviso').append(a)}};
@@ -1291,7 +1291,7 @@ const T=[
 ['Me fijo en detalles que otros no ven.',3],['Me cuesta que me digan cómo tengo que hacer las cosas.',0],['Los detalles me aburren.',1],['Me importa que todos estén a gusto.',2]];
 const POR=5,N=T.length,PAG=Math.ceil(N/POR);
 const E=[
-{l:'D',n:'Dominancia',c:'#0F433F',t:'Directo/a, decidido/a y orientado/a a resultados',
+{l:'D',n:'Decidir y avanzar',c:'#C8463A',t:'Vas al grano y haces que las cosas pasen',
  d:'Te mueven los retos y conseguir resultados. Decides rápido, vas al grano y te sientes cómodo/a cuando tienes margen para actuar.',
  mo:'Avanzar, superar retos, tener autonomía y ver resultados.',
  co:'Hablas claro y directo. Prefieres ir a lo importante y que te den las cosas resumidas.',
@@ -1301,7 +1301,7 @@ const E=[
  cr:'Pararte a escuchar antes de decidir, explicar el porqué y dejar espacio a otros ritmos.',
  ap:'te da empuje y decisión cuando hace falta actuar.',
  po:'Desarrollarlo te ayudaría a poner límites, decir que no y tomar decisiones sin esperar a tenerlo todo claro.'},
-{l:'I',n:'Influencia',c:'#DBB985',t:'Sociable, expresivo/a y entusiasta',
+{l:'I',n:'Conectar y animar',c:'#E8B630',t:'Te mueven las personas y las ideas nuevas',
  d:'Te mueven las personas y compartir. Contagias energía, generas ideas y te expresas con facilidad.',
  mo:'Conectar con la gente, sentirte valorado/a, la novedad y el buen ambiente.',
  co:'Hablas con calidez y emoción. Te gusta contar historias, bromear y crear cercanía.',
@@ -1311,7 +1311,7 @@ const E=[
  cr:'Bajar las ideas a pasos concretos, cuidar el seguimiento y escuchar tanto como hablas.',
  ap:'añade cercanía, optimismo y facilidad para conectar con los demás.',
  po:'Desarrollarlo te ayudaría a expresar más lo que sientes, pedir ayuda y disfrutar más de la gente.'},
-{l:'S',n:'Estabilidad',c:'#A9AF79',t:'Sereno/a, paciente y constante',
+{l:'S',n:'Cuidar y sostener',c:'#5E9A4E',t:'Das calma, constancia y apoyo a quien tienes cerca',
  d:'Te mueven la armonía, la confianza y la estabilidad. Eres de las personas que sostienen y en las que se puede confiar.',
  mo:'Sentir seguridad, cuidar los vínculos, la calma y saber qué viene.',
  co:'Hablas con calma, escuchas mucho y cuidas cómo dices las cosas.',
@@ -1321,7 +1321,7 @@ const E=[
  cr:'Decir lo que necesitas, poner límites y preparar los cambios poco a poco, sin aplazarlos.',
  ap:'aporta calma, paciencia y cuidado por las personas.',
  po:'Desarrollarlo te ayudaría a frenar, escuchar con más paciencia y cuidar el ritmo de los demás.'},
-{l:'C',n:'Cumplimiento',c:'#5E8580',t:'Analítico/a, cuidadoso/a y riguroso/a',
+{l:'C',n:'Analizar y asegurar',c:'#3A6EA5',t:'Buscas hacer las cosas bien, con calma y con datos',
  d:'Te mueve hacer las cosas bien, con calidad y con criterio. Te gusta entender antes de actuar.',
  mo:'La calidad, entender cómo funcionan las cosas y hacerlo bien desde el principio.',
  co:'Hablas con precisión, das datos y prefieres pensar antes de responder.',
@@ -1341,15 +1341,15 @@ const puntos=()=>{const t=[0,0,0,0],n=[0,0,0,0];s.r.forEach((x,i)=>{if(x>0){t[T[
   return t.map((v,k)=>n[k]?Math.round((v/n[k]-1)/7*100):0)};
 const orden=()=>{const p=puntos();return [0,1,2,3].sort((a,b)=>p[b]-p[a])};
 const lectura=()=>{const o=orden(),[a,b]=[E[o[0]],E[o[1]]];
-  return 'En «'+ambito()+'» predomina tu estilo '+a.n+' ('+a.l+'), con el apoyo de '+b.n+' ('+b.l+'). Tu estilo principal te hace '+a.t.toLowerCase()+', y tu estilo de apoyo '+b.ap+' Recuerda que los cuatro estilos están en ti y que, en otro ámbito o en otra situación, el resultado puede cambiar.'};
+  return 'En «'+ambito()+'», lo que más aparece en ti es «'+a.n+'», y le acompaña «'+b.n+'». Es decir: '+a.t.toLowerCase()+', y además tu segunda forma de actuar '+b.ap+' Recuerda que las cuatro formas están en ti y que, en otro ámbito o en otra situación, el resultado puede cambiar.'};
 const guarda=()=>{try{localStorage.setItem(K,JSON.stringify(s))}catch{}};
 const datos=()=>{const p=puntos(),o=orden(),[a,b,,z]=o.map(k=>E[k]);return{nombre:s.quien.trim(),
   sub:[['He respondido pensando en',ambito()]],
   disc:{v:E.map((e,k)=>({l:e.l,n:e.n,v:p[k],c:e.c})),texto:lectura()},
-  cajas:[{t:'Estilo principal: '+a.n,d:a.t,c:a.c,l:['Cómo eres: '+a.d,'Qué te motiva: '+a.mo,'Cómo comunicas: '+a.co,'Qué necesitas de los demás: '+a.ne,'Tus fortalezas: '+a.f,'Bajo presión: '+a.p,'Para crecer: '+a.cr]},
-    {t:'Estilo de apoyo: '+b.n,d:b.t,c:b.c,l:['Cómo eres: '+b.d,'Tus fortalezas: '+b.f,'Bajo presión: '+b.p]},
-    {t:'Estilo menos presente: '+z.n,d:z.t,c:z.c,l:[z.po]}],col:1,
-  notas:[['¿En qué te reconoces?',s.reconoce.trim()],['¿Qué te ha sorprendido?',s.sorpresa.trim()],['¿Qué estilo te gustaría usar más, y en qué situación?',s.equilibra.trim()]]}};
+  cajas:[{t:'Lo que más aparece en ti: '+a.n,d:a.t,c:a.c,l:['Cómo eres: '+a.d,'Qué te motiva: '+a.mo,'Cómo comunicas: '+a.co,'Qué necesitas de los demás: '+a.ne,'Tus fortalezas: '+a.f,'Bajo presión: '+a.p,'Para crecer: '+a.cr]},
+    {t:'Lo que te acompaña: '+b.n,d:b.t,c:b.c,l:['Cómo eres: '+b.d,'Tus fortalezas: '+b.f,'Bajo presión: '+b.p]},
+    {t:'Lo que menos aparece: '+z.n,d:z.t,c:z.c,l:[z.po]}],col:1,
+  notas:[['¿En qué te reconoces?',s.reconoce.trim()],['¿Qué te ha sorprendido?',s.sorpresa.trim()],['¿Qué forma de actuar te gustaría usar más, y en qué situación?',s.equilibra.trim()]]}};
 function amb(){
   $('amb').replaceChildren(...AMB.map(x=>{const b=el('button',x);b.type='button';b.setAttribute('aria-pressed',s.amb===x);b.addEventListener('click',()=>{s.amb=x;amb();guarda();if(x==='Otro')$('otro').focus()});return b}));
   $('otro').hidden=s.amb!=='Otro';
@@ -1375,13 +1375,13 @@ function perfil(){
   const p=puntos(),o=orden(),[a,b,,z]=o.map(k=>E[k]);
   $('lee').textContent=lectura();
   $('barras').replaceChildren(...o.map(k=>{const l=el('li'),d=el('div'),i=el('i');i.style.width=Math.max(p[k],3)+'%';i.style.background=E[k].c;d.append(i);
-    l.append(el('b',E[k].l+' · '+E[k].n),el('small',p[k]+' %'),d);return l}));
+    l.append(el('b',E[k].n),el('small',p[k]+' %'),d);return l}));
   const tarjeta=(e,t,filas)=>{const x=el('article'),h=el('h3'),c=el('i');c.style.background=e.c;h.append(c,t+e.n);const dl=el('dl');
     for(const [q,v] of filas)dl.append(el('dt',q),el('dd',v));x.append(h,el('p',e.t,'tag'),dl);return x};
   $('estilos').replaceChildren(
-    tarjeta(a,'Tu estilo principal: ',[['Cómo eres',a.d],['Qué te motiva',a.mo],['Cómo comunicas',a.co],['Qué necesitas de los demás',a.ne],['Tus fortalezas',a.f],['Bajo presión',a.p],['Para crecer',a.cr]]),
-    tarjeta(b,'Tu estilo de apoyo: ',[['Cómo eres',b.d],['Tus fortalezas',b.f],['Bajo presión',b.p]]),
-    tarjeta(z,'Tu estilo menos presente: ',[['Qué te aportaría',z.po]]));
+    tarjeta(a,'Lo que más aparece en ti: ',[['Cómo eres',a.d],['Qué te motiva',a.mo],['Cómo comunicas',a.co],['Qué necesitas de los demás',a.ne],['Tus fortalezas',a.f],['Bajo presión',a.p],['Para crecer',a.cr]]),
+    tarjeta(b,'Lo que te acompaña: ',[['Cómo eres',b.d],['Tus fortalezas',b.f],['Bajo presión',b.p]]),
+    tarjeta(z,'Lo que menos aparece: ',[['Qué te aportaría',z.po]]));
 }
 const ir=i=>{s.i=i;paso();$('test').scrollIntoView({block:'start'})};
 $('otro').value=s.otro;$('otro').addEventListener('input',e=>{s.otro=e.target.value;guarda()});
@@ -1401,7 +1401,7 @@ const falta=()=>{
   if(!ambito())return no('Arriba del todo, elige en qué parte de tu vida has pensado al responder.');
   if(!s.reconoce.trim())return no('Escribe en qué te reconoces.','reconoce');
   if(!s.sorpresa.trim())return no('Escribe qué te ha sorprendido.','sorpresa');
-  if(!s.equilibra.trim())return no('Escribe qué estilo te gustaría usar más.','equilibra');
+  if(!s.equilibra.trim())return no('Escribe qué forma de actuar te gustaría usar más.','equilibra');
   if(!s.quien.trim())return no('Escribe tu nombre.','quien');
   return false};
 $('borrar').addEventListener('click',()=>{if(Date.now()-seguro>5000){seguro=Date.now();$('aviso').textContent='Se borrarán todas tus respuestas. Pulsa otra vez para confirmar.';return}seguro=0;s=nuevo();for(const c of CAMPOS)$(c).value='';$('otro').value='';amb();paso();perfil();scrollTo(0,0)});

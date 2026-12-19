@@ -48,12 +48,12 @@ function hacerPDF(d,logo){
   function disc({v,texto}){
     y+=2;const L=58,W=A-L-14;
     [...v].sort((a,b)=>b.v-a.v).forEach(x=>{
-      cabe(12);tx('PoppinsSB',11,TIN);doc.text(lim(x.l+' · '+x.n),M,y+4.6);
+      cabe(12);tx('PoppinsSB',11,TIN);doc.text(lim(x.n),M,y+4.6);
       doc.setFillColor('#E4E3D7');doc.roundedRect(M+L,y,W,6.5,3.2,3.2,'F');
       doc.setFillColor(x.c);doc.roundedRect(M+L,y,Math.max(W*x.v/100,6.5),6.5,3.2,3.2,'F');
       tx('Poppins',10.5,TIN);doc.text(x.v+' %',M+A,y+4.8,{align:'right'});y+=11});
     y+=2;parrafo(texto,'Poppins',10.5,TIN,5.4);y+=2;
-    parrafo('El DISC describe cómo sueles comportarte en un ámbito concreto, no quién eres. Todos tenemos los cuatro estilos y vamos pasando de uno a otro según la situación.','Poppins',9,GRIS,4.4);
+    parrafo('El DISC describe cómo sueles comportarte en un ámbito concreto, no quién eres. Todos tenemos las cuatro formas de actuar y vamos pasando de una a otra según la situación.','Poppins',9,GRIS,4.4);
     y+=6;
   }
   function fuerzas({e,c}){
