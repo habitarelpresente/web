@@ -739,16 +739,19 @@ input,textarea{width:100%;min-height:44px;border:1px solid var(--line);border-ra
 <style>
 .intro{padding-top:18px}.intro h1{font-size:clamp(32px,5vw,46px);line-height:1.08}
 .intro ul{margin:12px 0 0;padding-left:20px;max-width:62ch}.intro li{margin:4px 0}
-.intro .lab{display:block;font-weight:600;margin:18px 0 6px}
+.intro .lab{display:block;font-weight:600;margin:22px 0 4px}
+.intro .exp{color:var(--mute);max-width:62ch;margin-bottom:10px}
 input,textarea{width:100%;min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:10px 12px;font-size:16px}
-.pasos{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:520px}
-.pasos button{min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;padding:0 12px}
-.pasos [aria-pressed=true]{border:2px solid var(--pet);font-weight:600}
+.amb{display:flex;flex-wrap:wrap;gap:8px;max-width:680px}
+.amb button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:15px}
+.amb [aria-pressed=true]{background:var(--pet);border-color:var(--pet);color:var(--bg);font-weight:600}
+#otro{max-width:420px;margin-top:10px}
+.todos{border-left:4px solid var(--gold);padding:4px 0 4px 14px;margin-top:20px;max-width:62ch}
 .test{padding-block:20px 36px;max-width:640px}
 .prog{display:flex;justify-content:space-between;align-items:baseline;font-size:15px;color:var(--mute)}
 .barra{height:8px;border-radius:4px;background:var(--line);margin:8px 0 18px;overflow:hidden}
 .barra i{display:block;height:100%;background:var(--pet);transition:width .3s}
-.test h2{font-size:26px;line-height:1.15}
+.test h2{font-size:26px;line-height:1.2}
 .test .q{color:var(--mute);margin:6px 0 14px}
 .pal4{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .pal4 li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
@@ -756,6 +759,9 @@ input,textarea{width:100%;min-height:44px;border:1px solid var(--line);border-ra
 .pal4 button{min-height:44px;min-width:92px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:15px}
 .pal4 .mas[aria-pressed=true]{background:var(--pet);border-color:var(--pet);color:var(--bg);font-weight:600}
 .pal4 .men[aria-pressed=true]{background:#C99A55;border-color:#C99A55;color:var(--ink);font-weight:600}
+.opc{display:grid;gap:8px}
+.opc button{min-height:52px;padding:10px 16px;border-radius:16px;border:1px solid var(--line);background:var(--card);cursor:pointer;text-align:left;font-size:17px}
+.opc [aria-pressed=true]{background:var(--pet);border-color:var(--pet);color:var(--bg);font-weight:600}
 @media(max-width:560px){.pal4 li{grid-template-columns:1fr 1fr;padding:10px 0}.pal4 span{grid-column:1/-1;font-weight:600}.pal4 button{min-width:0}}
 .nav{display:flex;gap:10px;margin-top:18px}.nav .sig{flex:1}
 .nav button{min-height:48px;border-radius:999px;cursor:pointer;font-weight:600;padding:0 20px}
@@ -764,44 +770,50 @@ input,textarea{width:100%;min-height:44px;border:1px solid var(--line);border-ra
 #av1{color:var(--err);min-height:24px;margin-top:8px}
 .perfil{padding-block:8px 36px}
 .perfil h2{font-size:28px;line-height:1.15}
+.perfil .lee{max-width:64ch;margin-top:10px}
 .barras{list-style:none;margin:16px 0 0;padding:0;max-width:620px}
 .barras li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:8px 0}
 .barras b{font-weight:600}.barras small{color:var(--mute);font-size:14px}
 .barras div{grid-column:1/-1;height:14px;border-radius:7px;background:var(--line);overflow:hidden}
 .barras div i{display:block;height:100%;border-radius:7px}
-.estilos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px;margin-top:20px}
-.estilos article{border:1px solid var(--line);border-radius:22px;background:var(--card);padding:16px 18px}
-.estilos h3{font:400 22px/1.2 Georgia,serif;margin:0;display:flex;align-items:center;gap:8px}
+.estilos{display:grid;gap:14px;margin-top:22px;max-width:760px}
+.estilos article{border:1px solid var(--line);border-radius:22px;background:var(--card);padding:18px 20px}
+.estilos h3{font:400 23px/1.2 Georgia,serif;margin:0;display:flex;align-items:center;gap:8px}
 .estilos h3 i{width:14px;height:14px;border-radius:50%;flex:none}
-.estilos .tag{font-size:13px;color:var(--mute);margin-top:2px}
+.estilos .tag{font-size:14px;color:var(--mute);margin-top:2px}
 .estilos p{margin-top:8px}
-.estilos dl{margin:10px 0 0}.estilos dt{font-weight:600;margin-top:8px}.estilos dd{margin:2px 0 0}
+.estilos dl{margin:10px 0 0}.estilos dt{font-weight:600;margin-top:10px}.estilos dd{margin:2px 0 0}
 .nota{font-size:14px;color:var(--mute);margin-top:16px;max-width:62ch}
 </style>
 <section class="band intro">
   <h1>Test DISC · Tu estilo</h1>
   <ul>
     <li>Descubre cómo sueles actuar, comunicarte y decidir</li>
-    <li>Verás 24 grupos de 4 palabras. En cada uno eliges la que más se parece a ti y la que menos</li>
+    <li>Son 24 pasos: grupos de frases y preguntas sobre situaciones del día a día</li>
     <li>No hay respuestas buenas ni malas. Responde rápido, con lo primero que te salga</li>
   </ul>
-  <span class="lab" id="ctxt">¿En qué piensas al responder?</span>
-  <div class="pasos" role="group" aria-labelledby="ctxt"><button type="button" id="c1">En mi trabajo</button><button type="button" id="c2">En mi vida en general</button></div>
+  <span class="lab" id="ambt">¿En qué parte de tu vida vas a pensar al responder?</span>
+  <p class="exp">Elige solo una y piensa en ella durante todo el test. El resultado puede cambiar según lo que elijas: no actuamos igual en el trabajo que como pareja o como madre.</p>
+  <div class="amb" id="amb" role="group" aria-labelledby="ambt"></div>
+  <input id="otro" maxlength="40" placeholder="Escribe cuál" aria-label="Otro ámbito" hidden>
+  <p class="todos"><b>Todos tenemos los cuatro estilos.</b> Siempre hay uno que predomina, pero vamos pasando de uno a otro según la situación y las personas. Los cuatro forman parte de ti.</p>
 </section>
 <section class="band test" id="test">
   <div class="prog"><span id="prog"></span><span id="falta"></span></div>
   <div class="barra"><i id="barra"></i></div>
   <h2 id="bt"></h2>
-  <p class="q">Marca una palabra en «Más como yo» y otra distinta en «Menos como yo».</p>
+  <p class="q" id="bq"></p>
   <ul class="pal4" id="pal4"></ul>
+  <div class="opc" id="opc" role="group" aria-labelledby="bt"></div>
   <div class="nav"><button type="button" class="atr" id="atr">Atrás</button><button type="button" class="sig" id="sig"></button></div>
   <p id="av1" role="status"></p>
 </section>
 <section class="band perfil" id="perfil" hidden>
   <h2>Tu perfil DISC</h2>
+  <p class="lee" id="lee"></p>
   <ul class="barras" id="barras"></ul>
   <div class="estilos" id="estilos"></div>
-  <p class="nota">El DISC describe cómo sueles comportarte en un contexto, no quién eres. Todos tenemos los cuatro estilos; cambia cuánto usamos cada uno. Es una herramienta para conocerte, no un diagnóstico.</p>
+  <p class="nota">El DISC describe cómo sueles comportarte en un ámbito concreto, no quién eres. Es una herramienta para conocerte mejor, no un diagnóstico.</p>
 </section>
 <style>
 .fin{background:var(--pet);color:var(--bg)}
@@ -823,7 +835,7 @@ input,textarea{width:100%;min-height:44px;border:1px solid var(--line);border-ra
   <textarea id="reconoce" rows="3" maxlength="300" required></textarea>
   <label for="sorpresa">¿Qué te ha sorprendido?</label>
   <textarea id="sorpresa" rows="3" maxlength="300" required></textarea>
-  <label for="equilibra">¿Qué te gustaría equilibrar o usar más, y en qué situación?</label>
+  <label for="equilibra">¿Qué estilo te gustaría usar más, y en qué situación?</label>
   <textarea id="equilibra" rows="3" maxlength="300" required></textarea>
   <label for="quien">Tu nombre</label>
   <input id="quien" maxlength="40" autocomplete="given-name" required>
@@ -855,7 +867,7 @@ const fecha=()=>new Date().toLocaleDateString('es-ES',{day:'numeric',month:'long
 /* Común a todas las herramientas: informe en PDF con fecha, para Nia o para uno mismo */
 let libs=null;
 const carga=x=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=x;e.onload=ok;e.onerror=no;document.head.append(e)});
-const prepara=()=>libs??=Promise.all([carga('jspdf.umd.min.js').then(()=>carga('informe.js?v=5')),new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src='cabecera.png'})]).then(x=>x[1]).catch(e=>{libs=null;throw e});
+const prepara=()=>libs??=Promise.all([carga('jspdf.umd.min.js').then(()=>carga('informe.js?v=6')),new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src='cabecera.png'})]).then(x=>x[1]).catch(e=>{libs=null;throw e});
 function informe(titulo,datos,falta){
   $('fecha').textContent='Fecha: '+fecha();prepara().catch(()=>{});
   const di=(m,url)=>{$('aviso').textContent=m;if(url){const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';a.textContent='Abrir el WhatsApp de Nia';a.style.cssText='color:inherit;display:block;margin-top:8px;font-weight:600';$('aviso').append(a)}};
@@ -1253,104 +1265,161 @@ informe('Mi campo de fuerzas',datos,falta);
 return ()=>s;
 },
 disc(){
-const K='disc-1',CAMPOS=['reconoce','sorpresa','equilibra','quien'];
-/* 24 grupos propios de 4 palabras, en orden D, I, S, C. En pantalla se muestran mezcladas */
-const G=[
-['Decidido/a','Entusiasta','Paciente','Preciso/a'],['Directo/a','Sociable','Tranquilo/a','Cuidadoso/a'],
-['Competitivo/a','Optimista','Leal','Ordenado/a'],['Firme','Expresivo/a','Comprensivo/a','Analítico/a'],
-['Atrevido/a','Animado/a','Constante','Detallista'],['Exigente','Persuasivo/a','Servicial','Riguroso/a'],
-['Resolutivo/a','Espontáneo/a','Sereno/a','Metódico/a'],['Ambicioso/a','Comunicativo/a','Conciliador/a','Prudente'],
-['Independiente','Inspirador/a','Fiel','Perfeccionista'],['Enérgico/a','Divertido/a','Estable','Lógico/a'],
-['Valiente','Carismático/a','Amable','Reservado/a'],['Emprendedor/a','Popular','Previsible','Exacto/a'],
-['Dominante','Confiado/a','Tolerante','Correcto/a'],['Retador/a','Alegre','Cooperador/a','Sistemático/a'],
-['Seguro/a de mí','Hablador/a','Calmado/a','Disciplinado/a'],['Insistente','Encantador/a','Colaborador/a','Objetivo/a'],
-['Tenaz','Extrovertido/a','Moderado/a','Cauteloso/a'],['Autoritario/a','Simpático/a','Acogedor/a','Formal'],
-['Arriesgado/a','Impulsivo/a','Fiable','Escrupuloso/a'],['Determinado/a','Motivador/a','Sosegado/a','Reflexivo/a'],
-['Franco/a','Festivo/a','Respetuoso/a','Minucioso/a'],['Autónomo/a','Influyente','Equilibrado/a','Planificador/a'],
-['Audaz','Jovial','Atento/a','Crítico/a'],['Directivo/a','Abierto/a','Considerado/a','Estructurado/a']];
-const ORD=G.map((_,i)=>[[0,1,2,3],[2,0,3,1],[1,3,0,2],[3,2,1,0]][i%4]);
+const K='disc-2',CAMPOS=['reconoce','sorpresa','equilibra','quien'];
+const AMB=['El trabajo','Mi día a día','Como pareja','Como madre o padre','Como hija o hijo','Con mis amistades','Otro'];
+/* Grupos de frases propias, en orden D, I, S, C. En pantalla se muestran mezcladas */
+const F=[
+['Decido rápido','Contagio mi entusiasmo','Espero con paciencia','Cuido cada detalle'],
+['Voy al grano','Hablo con todo el mundo','Busco la calma','Lo pienso antes de hablar'],
+['Me gusta ganar','Veo el lado bueno','Soy fiel a los míos','Necesito orden'],
+['Defiendo mi opinión','Expreso lo que siento','Me pongo en el lugar del otro','Analizo los datos'],
+['Me lanzo sin miedo','Animo el ambiente','Mantengo el ritmo','Lo compruebo dos veces'],
+['Pido mucho a los demás','Convenzo con facilidad','Ayudo sin que me lo pidan','Sigo las normas'],
+['Resuelvo problemas','Improviso','Mantengo la serenidad','Sigo un método'],
+['Quiero llegar lejos','Me encanta conversar','Busco el acuerdo','Voy con cuidado'],
+['Hago las cosas a mi manera','Inspiro a otros','Cumplo lo que prometo','Quiero que salga perfecto'],
+['Tengo mucha energía','Me río a menudo','Me gusta lo conocido','Busco la lógica'],
+['Asumo riesgos','Me gusta caer bien','Escucho más que hablo','Me guardo lo que pienso'],
+['Tomo el mando','Me fío de la gente','Acepto a cada cual como es','Quiero hacerlo bien']];
+/* Situaciones propias: [pregunta, opción D, I, S, C] */
+const S=[
+['Cuando surge un problema inesperado…','Tomo una decisión y actúo','Lo hablo con alguien para buscar ideas','Mantengo la calma y veo cómo evoluciona','Busco información y analizo las causas'],
+['Cuando estoy con varias personas, suelo…','Llevar la conversación hacia lo que importa','Animar y hacer que todos participen','Escuchar y asegurarme de que todos estén bien','Observar y hablar cuando tengo algo claro'],
+['Cuando alguien me lleva la contraria…','Defiendo mi postura con firmeza','Intento convencerle con buen humor','Cedo para evitar el conflicto','Le pido argumentos y datos'],
+['Ante un cambio importante…','Lo veo como un reto y voy a por él','Me ilusiona lo nuevo que puede traer','Necesito tiempo para adaptarme','Quiero saber bien cómo será antes de dar el paso'],
+['Lo que más me molesta es…','Perder el tiempo o que no se avance','Que no me tengan en cuenta','Las prisas y los gritos','Los errores y la improvisación'],
+['Cuando tengo que tomar una decisión…','La tomo rápido; ya ajustaré después','Me dejo llevar por lo que siento','Pienso en cómo afectará a los demás','Comparo todas las opciones con calma'],
+['Me siento a gusto cuando…','Tengo retos por delante','Hay gente y buen ambiente','Todo está tranquilo con los míos','Sé exactamente qué se espera de mí'],
+['Si alguien cercano lo está pasando mal…','Le propongo soluciones concretas','Intento animarle y sacarle una sonrisa','Me quedo a su lado y le escucho','Le ayudo a entender qué está pasando'],
+['Cuando organizo algo (un viaje, un proyecto, una celebración)…','Marco el objetivo y reparto tareas','Lo vivo con ilusión y voy viendo sobre la marcha','Me aseguro de que todo el mundo esté a gusto','Lo planifico al detalle'],
+['Cuando estoy bajo mucha presión, me pasa que…','Me impaciento y quiero mandar','Me disperso o hablo de más','Me callo y lo aguanto todo','Me vuelvo muy crítico/a, conmigo y con los demás'],
+['Lo que más valoro de los demás es…','Que resuelvan','Que sean alegres y cercanos','Que sean leales y de confianza','Que sean coherentes y rigurosos'],
+['Me gustaría que me reconocieran por…','Lo que consigo','Mi forma de conectar con la gente','Estar siempre ahí','Hacer las cosas bien']];
+const MEZ=[[0,1,2,3],[2,0,3,1],[1,3,0,2],[3,2,1,0]];
+const N=F.length+S.length;
+const tipo=i=>i%2?'s':'f',idx=i=>i>>1,ord=i=>MEZ[(i+idx(i))%4];
 const E=[
-{l:'D',n:'Dominancia',t:'Directo/a y orientado/a a resultados',c:'#0F433F',
- d:'Te mueven los retos y conseguir resultados. Decides rápido, vas al grano y te gusta tener el control de lo que haces.',
- f:'Tomas decisiones, asumes riesgos y empujas los proyectos hacia delante.',
- p:'Puedes volverte impaciente o imponer tu criterio sin escuchar del todo.',
- a:'Pararte a escuchar antes de decidir y explicar el porqué a los demás.'},
-{l:'I',n:'Influencia',t:'Sociable y entusiasta',c:'#DBB985',
+{l:'D',n:'Dominancia',c:'#0F433F',t:'Directo/a, decidido/a y orientado/a a resultados',
+ d:'Te mueven los retos y conseguir resultados. Decides rápido, vas al grano y te sientes cómodo/a cuando tienes margen para actuar.',
+ mo:'Avanzar, superar retos, tener autonomía y ver resultados.',
+ co:'Hablas claro y directo. Prefieres ir a lo importante y que te den las cosas resumidas.',
+ ne:'Que vayan al grano, que respeten tu autonomía y que te digan las cosas de frente.',
+ f:'Tomas decisiones, asumes riesgos, afrontas los problemas y empujas las cosas hacia delante.',
+ p:'Puedes volverte impaciente, imponer tu criterio o pasar por encima de cómo se sienten los demás.',
+ cr:'Pararte a escuchar antes de decidir, explicar el porqué y dejar espacio a otros ritmos.',
+ ap:'te da empuje y decisión cuando hace falta actuar.',
+ po:'Desarrollarlo te ayudaría a poner límites, decir que no y tomar decisiones sin esperar a tenerlo todo claro.'},
+{l:'I',n:'Influencia',c:'#DBB985',t:'Sociable, expresivo/a y entusiasta',
  d:'Te mueven las personas y compartir. Contagias energía, generas ideas y te expresas con facilidad.',
- f:'Motivas, conectas con la gente y comunicas con naturalidad.',
- p:'Puedes dispersarte, comprometerte a más de lo que llegas o pasar por encima de los detalles.',
- a:'Bajar las ideas a pasos concretos y cuidar el seguimiento.'},
-{l:'S',n:'Estabilidad',t:'Sereno/a y constante',c:'#A9AF79',
+ mo:'Conectar con la gente, sentirte valorado/a, la novedad y el buen ambiente.',
+ co:'Hablas con calidez y emoción. Te gusta contar historias, bromear y crear cercanía.',
+ ne:'Reconocimiento, buen ambiente y espacio para expresarte y proponer ideas.',
+ f:'Motivas, conectas, comunicas con naturalidad y das energía a los grupos.',
+ p:'Puedes dispersarte, comprometerte a más de lo que llegas o evitar los temas incómodos.',
+ cr:'Bajar las ideas a pasos concretos, cuidar el seguimiento y escuchar tanto como hablas.',
+ ap:'añade cercanía, optimismo y facilidad para conectar con los demás.',
+ po:'Desarrollarlo te ayudaría a expresar más lo que sientes, pedir ayuda y disfrutar más de la gente.'},
+{l:'S',n:'Estabilidad',c:'#A9AF79',t:'Sereno/a, paciente y constante',
  d:'Te mueven la armonía, la confianza y la estabilidad. Eres de las personas que sostienen y en las que se puede confiar.',
- f:'Escuchas, tienes paciencia, eres leal y constante.',
- p:'Puedes callar lo que necesitas, resistirte a los cambios o cargar con demasiado.',
- a:'Decir lo que necesitas y preparar los cambios poco a poco.'},
-{l:'C',n:'Cumplimiento',t:'Analítico/a y riguroso/a',c:'#5E8580',
+ mo:'Sentir seguridad, cuidar los vínculos, la calma y saber qué viene.',
+ co:'Hablas con calma, escuchas mucho y cuidas cómo dices las cosas.',
+ ne:'Tiempo para adaptarte a los cambios, un trato amable y saber que cuentan contigo.',
+ f:'Escuchas, tienes paciencia, eres leal, constante y das seguridad a quien tienes cerca.',
+ p:'Puedes callar lo que necesitas, resistirte a los cambios o cargar con más de lo que te toca.',
+ cr:'Decir lo que necesitas, poner límites y preparar los cambios poco a poco, sin aplazarlos.',
+ ap:'aporta calma, paciencia y cuidado por las personas.',
+ po:'Desarrollarlo te ayudaría a frenar, escuchar con más paciencia y cuidar el ritmo de los demás.'},
+{l:'C',n:'Cumplimiento',c:'#5E8580',t:'Analítico/a, cuidadoso/a y riguroso/a',
  d:'Te mueve hacer las cosas bien, con calidad y con criterio. Te gusta entender antes de actuar.',
- f:'Analizas, planificas y cuidas la precisión y la calidad.',
- p:'Puedes exigirte demasiado, bloquearte buscando la perfección o tomar distancia.',
- a:'Darte permiso para decidir con información suficiente, aunque no sea perfecta.'}];
-const N=G.length;
-const nuevo=()=>({ctx:'',r:G.map(()=>({m:-1,l:-1})),i:0,reconoce:'',sorpresa:'',equilibra:'',quien:''});
+ mo:'La calidad, entender cómo funcionan las cosas y hacerlo bien desde el principio.',
+ co:'Hablas con precisión, das datos y prefieres pensar antes de responder.',
+ ne:'Información clara, tiempo para pensar y que se respete tu forma de hacer las cosas.',
+ f:'Analizas, planificas, cuidas los detalles y das rigor a lo que haces.',
+ p:'Puedes exigirte demasiado, bloquearte buscando la perfección o tomar distancia de los demás.',
+ cr:'Darte permiso para decidir con información suficiente, aunque no sea perfecta, y confiar más en ti.',
+ ap:'suma orden, criterio y atención al detalle.',
+ po:'Desarrollarlo te ayudaría a planificar, revisar antes de lanzarte y cuidar más los detalles.'}];
+const nuevo=()=>({amb:'',otro:'',r:Array.from({length:N},(_,i)=>tipo(i)==='f'?{m:-1,l:-1}:{o:-1}),i:0,reconoce:'',sorpresa:'',equilibra:'',quien:''});
 let s=nuevo(),seguro=0;
 try{const g=JSON.parse(localStorage.getItem(K));if(g&&Array.isArray(g.r)&&g.r.length===N)s={...nuevo(),...g}}catch{}
 const el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
-const hechos=()=>s.r.filter(x=>x.m>=0&&x.l>=0).length;
-const puntos=()=>{const p=[0,0,0,0];s.r.forEach(x=>{if(x.m>=0&&x.l>=0){p[x.m]++;p[x.l]--}});return p.map(v=>Math.round((v+N)/(2*N)*100))};
+const ok=x=>'o' in x?x.o>=0:x.m>=0&&x.l>=0;
+const hechos=()=>s.r.filter(ok).length;
+const ambito=()=>s.amb==='Otro'?s.otro.trim():s.amb;
+const puntos=()=>{const f=[0,0,0,0],q=[0,0,0,0];s.r.forEach(x=>{if(!ok(x))return;if('o' in x)q[x.o]++;else{f[x.m]++;f[x.l]--}});
+  return f.map((v,k)=>Math.round(((v+F.length)/(2*F.length)+q[k]/S.length)/2*100))};
 const orden=()=>{const p=puntos();return [0,1,2,3].sort((a,b)=>p[b]-p[a])};
+const lectura=()=>{const o=orden(),[a,b]=[E[o[0]],E[o[1]]];
+  return 'En «'+ambito()+'» predomina tu estilo '+a.n+' ('+a.l+'), con el apoyo de '+b.n+' ('+b.l+'). Tu estilo principal te hace '+a.t.toLowerCase()+', y tu estilo de apoyo '+b.ap+' Recuerda que los cuatro estilos están en ti y que, en otro ámbito o en otra situación, el resultado puede cambiar.'};
 const guarda=()=>{try{localStorage.setItem(K,JSON.stringify(s))}catch{}};
-const datos=()=>{const p=puntos(),o=orden().slice(0,2);return{nombre:s.quien.trim(),
-  sub:[['He respondido pensando en',s.ctx==='t'?'Mi trabajo':'Mi vida en general']],
-  disc:E.map((e,k)=>({l:e.l,n:e.n,v:p[k],c:e.c})),
-  cajas:o.map((k,j)=>({t:(j?'Estilo de apoyo: ':'Estilo principal: ')+E[k].n,d:E[k].t,c:E[k].c,l:['Cómo eres: '+E[k].d,'Fortalezas: '+E[k].f,'Bajo presión: '+E[k].p,'Te ayuda: '+E[k].a]})),col:1,
-  notas:[['¿En qué te reconoces?',s.reconoce.trim()],['¿Qué te ha sorprendido?',s.sorpresa.trim()],['¿Qué te gustaría equilibrar o usar más, y en qué situación?',s.equilibra.trim()]]}};
-function ctx(){$('c1').setAttribute('aria-pressed',s.ctx==='t');$('c2').setAttribute('aria-pressed',s.ctx==='v')}
-function bloque(){
-  const i=s.i,r=s.r[i];
-  $('prog').textContent='Grupo '+(i+1)+' de '+N;$('falta').textContent=hechos()+(hechos()===1?' respondido':' respondidos');
-  $('barra').style.width=hechos()/N*100+'%';$('bt').textContent='Grupo '+(i+1);
-  $('pal4').replaceChildren(...ORD[i].map(k=>{
-    const l=el('li'),m=el('button','Más como yo','mas'),n=el('button','Menos como yo','men');
-    m.type=n.type='button';m.setAttribute('aria-pressed',r.m===k);n.setAttribute('aria-pressed',r.l===k);
-    m.setAttribute('aria-label','Más como yo: '+G[i][k]);n.setAttribute('aria-label','Menos como yo: '+G[i][k]);
-    m.addEventListener('click',()=>{r.m=r.m===k?-1:k;if(r.l===k)r.l=-1;bloque()});
-    n.addEventListener('click',()=>{r.l=r.l===k?-1:k;if(r.m===k)r.m=-1;bloque()});
-    l.append(el('span',G[i][k]),m,n);return l}));
+const datos=()=>{const p=puntos(),o=orden(),[a,b,,z]=o.map(k=>E[k]);return{nombre:s.quien.trim(),
+  sub:[['He respondido pensando en',ambito()]],
+  disc:{v:E.map((e,k)=>({l:e.l,n:e.n,v:p[k],c:e.c})),texto:lectura()},
+  cajas:[{t:'Estilo principal: '+a.n,d:a.t,c:a.c,l:['Cómo eres: '+a.d,'Qué te motiva: '+a.mo,'Cómo comunicas: '+a.co,'Qué necesitas de los demás: '+a.ne,'Tus fortalezas: '+a.f,'Bajo presión: '+a.p,'Para crecer: '+a.cr]},
+    {t:'Estilo de apoyo: '+b.n,d:b.t,c:b.c,l:['Cómo eres: '+b.d,'Tus fortalezas: '+b.f,'Bajo presión: '+b.p]},
+    {t:'Estilo menos presente: '+z.n,d:z.t,c:z.c,l:[z.po]}],col:1,
+  notas:[['¿En qué te reconoces?',s.reconoce.trim()],['¿Qué te ha sorprendido?',s.sorpresa.trim()],['¿Qué estilo te gustaría usar más, y en qué situación?',s.equilibra.trim()]]}};
+function amb(){
+  $('amb').replaceChildren(...AMB.map(x=>{const b=el('button',x);b.type='button';b.setAttribute('aria-pressed',s.amb===x);b.addEventListener('click',()=>{s.amb=x;amb();guarda();if(x==='Otro')$('otro').focus()});return b}));
+  $('otro').hidden=s.amb!=='Otro';
+}
+function paso(){
+  const i=s.i,r=s.r[i],k=idx(i),fr=tipo(i)==='f';
+  $('prog').textContent='Paso '+(i+1)+' de '+N;$('falta').textContent=hechos()+(hechos()===1?' respondido':' respondidos');
+  $('barra').style.width=hechos()/N*100+'%';
+  $('pal4').hidden=!fr;$('opc').hidden=fr;
+  if(fr){
+    $('bt').textContent='¿Qué frase se parece más a ti?';$('bq').textContent='Marca una en «Más como yo» y otra distinta en «Menos como yo».';
+    $('pal4').replaceChildren(...ord(i).map(j=>{
+      const l=el('li'),m=el('button','Más como yo','mas'),n=el('button','Menos como yo','men');
+      m.type=n.type='button';m.setAttribute('aria-pressed',r.m===j);n.setAttribute('aria-pressed',r.l===j);
+      m.setAttribute('aria-label','Más como yo: '+F[k][j]);n.setAttribute('aria-label','Menos como yo: '+F[k][j]);
+      m.addEventListener('click',()=>{r.m=r.m===j?-1:j;if(r.l===j)r.l=-1;paso()});
+      n.addEventListener('click',()=>{r.l=r.l===j?-1:j;if(r.m===j)r.m=-1;paso()});
+      l.append(el('span',F[k][j]),m,n);return l}));
+  }else{
+    $('bt').textContent=S[k][0];$('bq').textContent='Elige la respuesta que más se parece a lo que haces normalmente.';
+    $('opc').replaceChildren(...ord(i).map(j=>{const b=el('button',S[k][j+1]);b.type='button';b.setAttribute('aria-pressed',r.o===j);b.addEventListener('click',()=>{r.o=r.o===j?-1:j;paso()});return b}));
+  }
   $('atr').hidden=i===0;$('sig').textContent=i===N-1?'Ver mi perfil':'Siguiente';
   $('av1').textContent='';guarda();
 }
 function perfil(){
-  const listo=hechos()===N;$('perfil').hidden=$('fin').hidden=!listo;if(!listo)return;
-  const p=puntos(),o=orden();
-  $('barras').replaceChildren(...o.map(k=>{const l=el('li'),d=el('div'),b=el('i');b.style.width=Math.max(p[k],3)+'%';b.style.background=E[k].c;d.append(b);
-    const t=el('b',E[k].l+' · '+E[k].n);l.append(t,el('small',p[k]+' %'),d);return l}));
-  $('estilos').replaceChildren(...o.slice(0,2).map((k,j)=>{const a=el('article'),h=el('h3'),c=el('i');c.style.background=E[k].c;h.append(c,(j?'Estilo de apoyo: ':'Estilo principal: ')+E[k].n);
-    const dl=el('dl');for(const [x,y] of [['Fortalezas',E[k].f],['Bajo presión',E[k].p],['Te ayuda',E[k].a]])dl.append(el('dt',x),el('dd',y));
-    a.append(h,el('p',E[k].t,'tag'),el('p',E[k].d),dl);return a}));
+  const listo=hechos()===N&&!!ambito();$('perfil').hidden=$('fin').hidden=!listo;if(!listo)return;
+  const p=puntos(),o=orden(),[a,b,,z]=o.map(k=>E[k]);
+  $('lee').textContent=lectura();
+  $('barras').replaceChildren(...o.map(k=>{const l=el('li'),d=el('div'),i=el('i');i.style.width=Math.max(p[k],3)+'%';i.style.background=E[k].c;d.append(i);
+    l.append(el('b',E[k].l+' · '+E[k].n),el('small',p[k]+' %'),d);return l}));
+  const tarjeta=(e,t,filas)=>{const x=el('article'),h=el('h3'),c=el('i');c.style.background=e.c;h.append(c,t+e.n);const dl=el('dl');
+    for(const [q,v] of filas)dl.append(el('dt',q),el('dd',v));x.append(h,el('p',e.t,'tag'),dl);return x};
+  $('estilos').replaceChildren(
+    tarjeta(a,'Tu estilo principal: ',[['Cómo eres',a.d],['Qué te motiva',a.mo],['Cómo comunicas',a.co],['Qué necesitas de los demás',a.ne],['Tus fortalezas',a.f],['Bajo presión',a.p],['Para crecer',a.cr]]),
+    tarjeta(b,'Tu estilo de apoyo: ',[['Cómo eres',b.d],['Tus fortalezas',b.f],['Bajo presión',b.p]]),
+    tarjeta(z,'Tu estilo menos presente: ',[['Qué te aportaría',z.po]]));
 }
-const ir=i=>{s.i=i;bloque();$('test').scrollIntoView({block:'start'})};
-$('c1').addEventListener('click',()=>{s.ctx='t';ctx();guarda()});$('c2').addEventListener('click',()=>{s.ctx='v';ctx();guarda()});
+const ir=i=>{s.i=i;paso();$('test').scrollIntoView({block:'start'})};
+$('otro').value=s.otro;$('otro').addEventListener('input',e=>{s.otro=e.target.value;guarda()});
 $('atr').addEventListener('click',()=>{if(s.i>0)ir(s.i-1)});
 $('sig').addEventListener('click',()=>{
   const r=s.r[s.i];
-  if(r.m<0||r.l<0){$('av1').textContent=r.m<0&&r.l<0?'Marca una palabra en «Más como yo» y otra en «Menos como yo».':r.m<0?'Falta marcar la palabra que más se parece a ti.':'Falta marcar la palabra que menos se parece a ti.';return}
+  if(!ok(r)){$('av1').textContent='o' in r?'Elige una respuesta.':r.m<0&&r.l<0?'Marca una frase en «Más como yo» y otra en «Menos como yo».':r.m<0?'Falta marcar la frase que más se parece a ti.':'Falta marcar la frase que menos se parece a ti.';return}
   if(s.i<N-1)return ir(s.i+1);
-  const f=s.r.findIndex(x=>x.m<0||x.l<0);if(f>=0){$('av1').textContent='Te falta el grupo '+(f+1)+'.';return ir(f)}
-  if(!s.ctx){$('av1').textContent='Arriba del todo, elige si has pensado en tu trabajo o en tu vida en general.';return}
+  const f=s.r.findIndex(x=>!ok(x));if(f>=0){ir(f);$('av1').textContent='Te falta el paso '+(f+1)+'.';return}
+  if(!ambito()){$('av1').textContent='Arriba del todo, elige en qué parte de tu vida has pensado al responder.';return}
   perfil();$('perfil').scrollIntoView();
 });
 for(const c of CAMPOS){$(c).value=s[c];$(c).addEventListener('input',e=>{s[c]=e.target.value;$('aviso').textContent='';guarda()})}
 const falta=()=>{
   const no=(m,e)=>{$('aviso').textContent=m;if(e)$(e).focus();return true};
-  if(hechos()<N)return no('Te faltan grupos por responder.');
-  if(!s.ctx)return no('Arriba del todo, elige si has pensado en tu trabajo o en tu vida en general.');
+  if(hechos()<N)return no('Te faltan pasos por responder.');
+  if(!ambito())return no('Arriba del todo, elige en qué parte de tu vida has pensado al responder.');
   if(!s.reconoce.trim())return no('Escribe en qué te reconoces.','reconoce');
   if(!s.sorpresa.trim())return no('Escribe qué te ha sorprendido.','sorpresa');
-  if(!s.equilibra.trim())return no('Escribe qué te gustaría equilibrar o usar más.','equilibra');
+  if(!s.equilibra.trim())return no('Escribe qué estilo te gustaría usar más.','equilibra');
   if(!s.quien.trim())return no('Escribe tu nombre.','quien');
   return false};
-$('borrar').addEventListener('click',()=>{if(Date.now()-seguro>5000){seguro=Date.now();$('aviso').textContent='Se borrarán todas tus respuestas. Pulsa otra vez para confirmar.';return}seguro=0;s=nuevo();for(const c of CAMPOS)$(c).value='';ctx();bloque();perfil();scrollTo(0,0)});
-ctx();bloque();perfil();
+$('borrar').addEventListener('click',()=>{if(Date.now()-seguro>5000){seguro=Date.now();$('aviso').textContent='Se borrarán todas tus respuestas. Pulsa otra vez para confirmar.';return}seguro=0;s=nuevo();for(const c of CAMPOS)$(c).value='';$('otro').value='';amb();paso();perfil();scrollTo(0,0)});
+amb();paso();perfil();
 informe('Mi perfil DISC',datos,falta);
 return ()=>s;
 }
