@@ -1348,7 +1348,7 @@ CI:'Combinas ideas y rigor: imaginas y también aterrizas. A veces puedes sentir
 CS:'Aportas calma, orden y fiabilidad: contigo las cosas se hacen con cuidado. Puede que necesites un empujón para arriesgar o para cambiar.'};
 const lectura=()=>{const p=puntos(),o=orden(),[a,b,c,z]=o.map(k=>E[k]),[pa,pb,pc,pz]=o.map(k=>p[k]),am=ambito();
   const par=[a.l,b.l].sort().join(''),r=[];
-  r.push('En «'+am+'», lo que más aparece en ti es '+a.fr.toLowerCase()+' (estilo '+a.n+', '+pa+' %), y te acompaña '+b.fr.toLowerCase()+' (estilo '+b.n+', '+pb+' %). Es decir: '+a.t.toLowerCase()+'. '+a.d);
+  r.push('En «'+am+'», lo que más aparece en ti es '+a.fr.toLowerCase()+' (estilo '+a.n+', '+pa+' %), y te acompaña '+b.fr.toLowerCase()+' (estilo '+b.n+', '+pb+' %). Es decir: '+a.t.toLowerCase()+'.');
   r.push('Tu estilo de apoyo '+b.ap+' '+PAR[par]);
   r.push(pa-pb<=5?'Estos dos estilos están muy igualados, así que es probable que pases de uno a otro con facilidad según lo que pida cada momento.'
     :pa-pb>=20?'Tu estilo principal destaca claramente sobre los demás: es tu forma natural de actuar en este ámbito, la que te sale sin pensar.'
@@ -1356,7 +1356,7 @@ const lectura=()=>{const p=puntos(),o=orden(),[a,b,c,z]=o.map(k=>E[k]),[pa,pb,pc
   r.push('Lo que menos aparece ahora es '+z.fr.toLowerCase()+' (estilo '+z.n+', '+pz+' %). No es algo que te falte: también está en ti, pero en este ámbito lo usas menos. '+z.po);
   if(pa-pz<=15)r.push('Tus cuatro estilos están bastante equilibrados: eso suele indicar que te adaptas con facilidad a personas y situaciones distintas.');
   else if(pa-pz>=45)r.push('Hay bastante distancia entre tu estilo principal y el menos presente: en este ámbito tienes una forma de actuar muy marcada, y ahí está tu fuerza, pero también lo que te cuesta más.');
-  r.push('Recuerda que los cuatro estilos están en ti y que, en otro ámbito o en otra situación, el resultado puede cambiar. Este perfil es un punto de partida para conocerte, no una etiqueta.');
+  r.push('Este perfil es un punto de partida para conocerte, no una etiqueta: en otro ámbito o en otra situación, el resultado puede cambiar.');
   return r};
 const guarda=()=>{try{localStorage.setItem(K,JSON.stringify(s))}catch{}};
 const datos=()=>{const p=puntos(),o=orden(),[a,b,,z]=o.map(k=>E[k]);return{nombre:s.quien.trim(),
