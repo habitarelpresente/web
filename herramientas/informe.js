@@ -48,11 +48,11 @@ function hacerPDF(d,logo){
   function disc({v,texto}){
     y+=2;const L=58,W=A-L-14;
     [...v].sort((a,b)=>b.v-a.v).forEach(x=>{
-      cabe(12);tx('PoppinsSB',11,TIN);doc.text(lim(x.l+' · '+x.n),M,y+4.6);
+      cabe(14);tx('PoppinsSB',11,TIN);doc.text(lim(x.l+' · '+x.n),M,y+3.4);if(x.eje){tx('Poppins',8,GRIS);doc.text(lim(x.eje),M,y+7.4)}
       doc.setFillColor('#E4E3D7');doc.roundedRect(M+L,y,W,6.5,3.2,3.2,'F');
       doc.setFillColor(x.c);doc.roundedRect(M+L,y,Math.max(W*x.v/100,6.5),6.5,3.2,3.2,'F');
-      tx('Poppins',10.5,TIN);doc.text(x.v+' %',M+A,y+4.8,{align:'right'});y+=11});
-    y+=2;for(const t of [].concat(texto)){parrafo(t,'Poppins',10.5,TIN,5.4);y+=2.4}
+      tx('Poppins',10.5,TIN);doc.text(x.v+' %',M+A,y+4.8,{align:'right'});y+=12.5});
+    y+=3;for(const t of [].concat(texto)){if(Array.isArray(t)){cabe(16);parrafo(t[0],'PoppinsSB',10.5,TIN,5.4);parrafo(t[1],'Poppins',10.5,TIN,5.4)}else parrafo(t,'Poppins',10.5,TIN,5.4);y+=3}
     parrafo('El DISC describe cómo sueles comportarte en un ámbito concreto, no quién eres. Todos tenemos los cuatro estilos y vamos pasando de uno a otro según la situación.','Poppins',9,GRIS,4.4);
     y+=6;
   }

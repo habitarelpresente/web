@@ -780,10 +780,11 @@ input,textarea{width:100%;min-height:44px;border:1px solid var(--line);border-ra
 #av1{color:var(--err);min-height:24px;margin-top:8px}
 .perfil{padding-block:8px 36px}
 .perfil h2{font-size:28px;line-height:1.15}
-.perfil .lee{max-width:64ch;margin-top:10px}.perfil .lee p{margin:0 0 10px}
+.perfil .lee{max-width:64ch;margin-top:18px}.perfil .lee p{margin:0 0 10px}
 .barras{list-style:none;margin:16px 0 0;padding:0;max-width:620px}
 .barras li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:8px 0}
 .barras b{font-weight:600}.barras small{color:var(--mute);font-size:14px}
+.barras em{grid-column:1;grid-row:2;font-style:normal;color:var(--mute);font-size:13px}.barras small{grid-column:2;grid-row:1;align-self:center}.barras div{grid-row:3}.perfil .lee b{font-weight:600}
 .barras div{grid-column:1/-1;height:14px;border-radius:7px;background:var(--line);overflow:hidden}
 .barras div i{display:block;height:100%;border-radius:7px}
 .estilos{display:grid;gap:14px;margin-top:22px;max-width:760px}
@@ -820,8 +821,9 @@ input,textarea{width:100%;min-height:44px;border:1px solid var(--line);border-ra
 </section>
 <section class="band perfil" id="perfil" hidden>
   <h2>Tu perfil DISC</h2>
-  <div class="lee" id="lee"></div>
+  
   <ul class="barras" id="barras"></ul>
+  <div class="lee" id="lee"></div>
   <div class="estilos" id="estilos"></div>
   <p class="nota">El DISC describe cómo sueles comportarte en un ámbito concreto, no quién eres. Es una herramienta para conocerte mejor, no un diagnóstico.</p>
 </section>
@@ -877,7 +879,7 @@ const fecha=()=>new Date().toLocaleDateString('es-ES',{day:'numeric',month:'long
 /* Común a todas las herramientas: informe en PDF con fecha, para Nia o para uno mismo */
 let libs=null;
 const carga=x=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=x;e.onload=ok;e.onerror=no;document.head.append(e)});
-const prepara=()=>libs??=Promise.all([carga('jspdf.umd.min.js').then(()=>carga('informe.js?v=10')),new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src='cabecera.png'})]).then(x=>x[1]).catch(e=>{libs=null;throw e});
+const prepara=()=>libs??=Promise.all([carga('jspdf.umd.min.js').then(()=>carga('informe.js?v=11')),new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src='cabecera.png'})]).then(x=>x[1]).catch(e=>{libs=null;throw e});
 function informe(titulo,datos,falta){
   $('fecha').textContent='Fecha: '+fecha();prepara().catch(()=>{});
   const di=(m,url)=>{$('aviso').textContent=m;if(url){const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';a.textContent='Abrir el WhatsApp de Nia';a.style.cssText='color:inherit;display:block;margin-top:8px;font-weight:600';$('aviso').append(a)}};
@@ -1291,7 +1293,7 @@ const T=[
 ['Me fijo en detalles que otros no ven.',3],['Me cuesta que me digan cómo tengo que hacer las cosas.',0],['Los detalles me aburren.',1],['Me importa que todos estén a gusto.',2]];
 const POR=5,N=T.length,PAG=Math.ceil(N/POR);
 const E=[
-{l:'D',n:'Decidido',fr:'Decidir y avanzar',c:'#C8463A',t:'Vas al grano y haces que las cosas pasen',
+{l:'D',n:'Decidido',eje:'Tareas · ritmo rápido',fr:'Decidir y avanzar',c:'#C8463A',t:'Vas al grano y haces que las cosas pasen',
  d:'Te mueven los retos y conseguir resultados. Decides rápido, vas al grano y te sientes cómodo/a cuando tienes margen para actuar.',
  mo:'Avanzar, superar retos, tener autonomía y ver resultados.',
  co:'Hablas claro y directo. Prefieres ir a lo importante y que te den las cosas resumidas.',
@@ -1301,7 +1303,7 @@ const E=[
  cr:'Pararte a escuchar antes de decidir, explicar el porqué y dejar espacio a otros ritmos.',
  ap:'te da empuje y decisión cuando hace falta actuar.',
  po:'Desarrollarlo te ayudaría a poner límites, decir que no y tomar decisiones sin esperar a tenerlo todo claro.'},
-{l:'I',n:'Influyente',fr:'Conectar y animar',c:'#E8B630',t:'Te mueven las personas y las ideas nuevas',
+{l:'I',n:'Influyente',eje:'Personas · ritmo rápido',fr:'Conectar y animar',c:'#E8B630',t:'Te mueven las personas y las ideas nuevas',
  d:'Te mueven las personas y compartir. Contagias energía, generas ideas y te expresas con facilidad.',
  mo:'Conectar con la gente, sentirte valorado/a, la novedad y el buen ambiente.',
  co:'Hablas con calidez y emoción. Te gusta contar historias, bromear y crear cercanía.',
@@ -1311,7 +1313,7 @@ const E=[
  cr:'Bajar las ideas a pasos concretos, cuidar el seguimiento y escuchar tanto como hablas.',
  ap:'añade cercanía, optimismo y facilidad para conectar con los demás.',
  po:'Desarrollarlo te ayudaría a expresar más lo que sientes, pedir ayuda y disfrutar más de la gente.'},
-{l:'S',n:'Sereno',fr:'Cuidar y sostener',c:'#5E9A4E',t:'Das calma, constancia y apoyo a quien tienes cerca',
+{l:'S',n:'Sereno',eje:'Personas · ritmo pausado',fr:'Cuidar y sostener',c:'#5E9A4E',t:'Das calma, constancia y apoyo a quien tienes cerca',
  d:'Te mueven la armonía, la confianza y la estabilidad. Eres de las personas que sostienen y en las que se puede confiar.',
  mo:'Sentir seguridad, cuidar los vínculos, la calma y saber qué viene.',
  co:'Hablas con calma, escuchas mucho y cuidas cómo dices las cosas.',
@@ -1321,7 +1323,7 @@ const E=[
  cr:'Decir lo que necesitas, poner límites y preparar los cambios poco a poco, sin aplazarlos.',
  ap:'aporta calma, paciencia y cuidado por las personas.',
  po:'Desarrollarlo te ayudaría a frenar, escuchar con más paciencia y cuidar el ritmo de los demás.'},
-{l:'C',n:'Concienzudo',fr:'Analizar y asegurar',c:'#3A6EA5',t:'Buscas hacer las cosas bien, con calma y con datos',
+{l:'C',n:'Concienzudo',eje:'Tareas · ritmo pausado',fr:'Analizar y asegurar',c:'#3A6EA5',t:'Buscas hacer las cosas bien, con calma y con datos',
  d:'Te mueve hacer las cosas bien, con calidad y con criterio. Te gusta entender antes de actuar.',
  mo:'La calidad, entender cómo funcionan las cosas y hacerlo bien desde el principio.',
  co:'Hablas con precisión, das datos y prefieres pensar antes de responder.',
@@ -1347,24 +1349,27 @@ IS:'Pones a las personas en el centro: conectas, animas y cuidas. Puede costarte
 CI:'Combinas ideas y rigor: imaginas y también aterrizas. A veces puedes sentir un tirón entre lanzarte y querer tenerlo todo claro antes.',
 CS:'Aportas calma, orden y fiabilidad: contigo las cosas se hacen con cuidado. Puede que necesites un empujón para arriesgar o para cambiar.'};
 const lectura=()=>{const p=puntos(),o=orden(),[a,b,c,z]=o.map(k=>E[k]),[pa,pb,pc,pz]=o.map(k=>p[k]),am=ambito();
-  const par=[a.l,b.l].sort().join(''),r=[];
-  r.push(pa===pb?'En «'+am+'» comparten el primer lugar dos estilos: '+a.n+' y '+b.n+' ('+pa+' %).':'En «'+am+'» tu estilo principal es '+a.n+' ('+a.l+', '+pa+' %): lo que más aparece en ti es '+a.fr.toLowerCase()+'.');
-  r.push('Por tu estilo '+a.n+', '+a.t.toLowerCase()+'. '+(pa===pb?'Y por tu estilo '+b.n+', ':'Te acompaña el estilo '+b.n+' ('+b.l+', '+pb+' %): por él, ')+b.t.toLowerCase()+'. '+PAR[par]);
+  const par=[a.l,b.l].sort().join(''),r=[],q=(e,v)=>e.n+' ('+e.l+') · '+v+' %',ti=pa===pb;
+  if(ti){r.push(['Tus dos estilos principales: '+a.n+' ('+a.l+') y '+b.n+' ('+b.l+') · '+pa+' %','Los dos aparecen por igual en «'+am+'». Por tu estilo '+a.n+': '+a.t.toLowerCase()+'. Por tu estilo '+b.n+': '+b.t.toLowerCase()+'.'])}
+  else{r.push(['Tu estilo principal: '+q(a,pa),'Es lo que más aparece en ti en «'+am+'»: '+a.fr.toLowerCase()+'. '+a.t+'.']);
+    r.push(['Tu estilo de apoyo: '+q(b,pb),'Es lo segundo que más aparece: '+b.fr.toLowerCase()+'. '+b.t+'.'])}
+  r.push(['Cómo se combinan '+a.n+' y '+b.n,PAR[par]+' '+(ti?'Como están empatados, es probable que pases de uno a otro con facilidad según lo que pida cada momento.'
+    :pa-pb<=5?'Están muy igualados, así que es probable que pases de uno a otro con facilidad según lo que pida cada momento.'
+    :pa-pb>=20?'El estilo '+a.n+' destaca claramente: es tu forma natural de actuar en este ámbito, la que te sale sin pensar.'
+    :'El estilo '+a.n+' es el que más te define aquí, y el '+b.n+' aparece cuando la situación lo pide.')]);
   const pe=p[1]+p[2],ta=p[0]+p[3],ra=p[0]+p[1],pau=p[2]+p[3];
-  r.push((Math.abs(pe-ta)<=5?'Atiendes por igual a las personas y a las tareas':pe>ta?'Te orientas más a las personas que a las tareas':'Te orientas más a las tareas que a las personas')+', '+
-    (Math.abs(ra-pau)<=5?'y combinas un ritmo rápido con uno más pausado.':ra>pau?'y sueles actuar a un ritmo rápido, hacia fuera.':'y sueles actuar a un ritmo más pausado y reflexivo.'));
-  r.push(pa-pb<=5?'Estos dos estilos están muy igualados, así que es probable que pases de uno a otro con facilidad según lo que pida cada momento.'
-    :pa-pb>=20?'Tu estilo principal destaca claramente sobre los demás: es tu forma natural de actuar en este ámbito, la que te sale sin pensar.'
-    :'Tu estilo principal es el que más te define aquí, y el de apoyo aparece cuando la situación lo pide.');
-  r.push('Lo que menos aparece ahora es '+z.fr.toLowerCase()+' (estilo '+z.n+', '+pz+' %). No es algo que te falte: también está en ti, pero en este ámbito lo usas menos. '+z.po);
-  if(pa-pz<=15)r.push('Tus cuatro estilos están bastante equilibrados: eso suele indicar que te adaptas con facilidad a personas y situaciones distintas.');
-  else if(pa-pz>=45)r.push('Hay bastante distancia entre tu estilo principal y el menos presente: en este ámbito tienes una forma de actuar muy marcada, y ahí está tu fuerza, pero también lo que te cuesta más.');
-  r.push('Este perfil es un punto de partida para conocerte, no una etiqueta: en otro ámbito o en otra situación, el resultado puede cambiar.');
+  r.push(['¿Personas o tareas? ¿Rápido o pausado?',(Math.abs(pe-ta)<=5?'Atiendes por igual a las personas y a las tareas':pe>ta?'Te orientas más a las personas que a las tareas':'Te orientas más a las tareas que a las personas')+', '+
+    (Math.abs(ra-pau)<=5?'y combinas un ritmo rápido con uno más pausado.':ra>pau?'y sueles actuar a un ritmo rápido, hacia fuera.':'y sueles actuar a un ritmo más pausado y reflexivo.')+
+    ' (Los estilos Influyente y Sereno miran a las personas; Decidido y Concienzudo, a las tareas. Decidido e Influyente van más rápido; Sereno y Concienzudo, más pausados.)']);
+  r.push(['Tu estilo menos presente: '+q(z,pz),'Es lo que menos aparece ahora: '+z.fr.toLowerCase()+'. No es algo que te falte: también está en ti, pero en este ámbito lo usas menos. '+z.po]);
+  r.push(['En conjunto',(pa-pz<=15?'Tus cuatro estilos están bastante equilibrados: eso suele indicar que te adaptas con facilidad a personas y situaciones distintas. '
+    :pa-pz>=45?'Hay bastante distancia entre tu estilo principal y el menos presente: en este ámbito tienes una forma de actuar muy marcada, y ahí está tu fuerza, pero también lo que te cuesta más. ':'')+
+    'Este perfil es un punto de partida para conocerte, no una etiqueta: en otro ámbito o en otra situación, el resultado puede cambiar.']);
   return r};
 const guarda=()=>{try{localStorage.setItem(K,JSON.stringify(s))}catch{}};
 const datos=()=>{const p=puntos(),o=orden(),[a,b,,z]=o.map(k=>E[k]);return{nombre:s.quien.trim(),
   sub:[['He respondido pensando en',ambito()]],
-  disc:{v:E.map((e,k)=>({l:e.l,n:e.n,v:p[k],c:e.c})),texto:lectura()},
+  disc:{v:E.map((e,k)=>({l:e.l,n:e.n,eje:e.eje,v:p[k],c:e.c})),texto:lectura()},
   cajas:[{t:'Lo que más aparece en ti: '+a.fr,d:'Estilo '+a.n+' ('+a.l+') · '+a.t,c:a.c,l:['Cómo eres: '+a.d,'Qué te motiva: '+a.mo,'Cómo comunicas: '+a.co,'Qué necesitas de los demás: '+a.ne,'Tus fortalezas: '+a.f,'Bajo presión: '+a.p,'Para crecer: '+a.cr]},
     {t:'Lo que te acompaña: '+b.fr,d:'Estilo '+b.n+' ('+b.l+') · '+b.t,c:b.c,l:['Cómo eres: '+b.d,'Tus fortalezas: '+b.f,'Bajo presión: '+b.p]},
     {t:'Lo que menos aparece: '+z.fr,d:'Estilo '+z.n+' ('+z.l+') · '+z.t,c:z.c,l:[z.po]}],col:1,
@@ -1392,9 +1397,9 @@ function paso(marca){
 function perfil(){
   const listo=hechos()===N&&!!ambito();$('perfil').hidden=$('fin').hidden=!listo;if(!listo)return;
   const p=puntos(),o=orden(),[a,b,,z]=o.map(k=>E[k]);
-  $('lee').replaceChildren(...lectura().map(t=>el('p',t)));
+  $('lee').replaceChildren(...lectura().map(([h,t])=>{const x=el('p');x.append(el('b',h),el('br'),t);return x}));
   $('barras').replaceChildren(...o.map(k=>{const l=el('li'),d=el('div'),i=el('i');i.style.width=Math.max(p[k],3)+'%';i.style.background=E[k].c;d.append(i);
-    l.append(el('b',E[k].l+' · '+E[k].n),el('small',p[k]+' %'),d);return l}));
+    l.append(el('b',E[k].l+' · '+E[k].n),el('em',E[k].eje),el('small',p[k]+' %'),d);return l}));
   const tarjeta=(e,t,filas)=>{const x=el('article'),h=el('h3'),c=el('i');c.style.background=e.c;h.append(c,t+e.fr);const dl=el('dl');
     for(const [q,v] of filas)dl.append(el('dt',q),el('dd',v));x.append(h,el('p','Estilo '+e.n+' ('+e.l+') · '+e.t,'tag'),dl);return x};
   $('estilos').replaceChildren(
