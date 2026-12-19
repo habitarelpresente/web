@@ -780,7 +780,7 @@ input,textarea{width:100%;min-height:44px;border:1px solid var(--line);border-ra
 #av1{color:var(--err);min-height:24px;margin-top:8px}
 .perfil{padding-block:8px 36px}
 .perfil h2{font-size:28px;line-height:1.15}
-.perfil .lee{max-width:64ch;margin-top:10px}
+.perfil .lee{max-width:64ch;margin-top:10px}.perfil .lee p{margin:0 0 10px}
 .barras{list-style:none;margin:16px 0 0;padding:0;max-width:620px}
 .barras li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:8px 0}
 .barras b{font-weight:600}.barras small{color:var(--mute);font-size:14px}
@@ -820,7 +820,7 @@ input,textarea{width:100%;min-height:44px;border:1px solid var(--line);border-ra
 </section>
 <section class="band perfil" id="perfil" hidden>
   <h2>Tu perfil DISC</h2>
-  <p class="lee" id="lee"></p>
+  <div class="lee" id="lee"></div>
   <ul class="barras" id="barras"></ul>
   <div class="estilos" id="estilos"></div>
   <p class="nota">El DISC describe cómo sueles comportarte en un ámbito concreto, no quién eres. Es una herramienta para conocerte mejor, no un diagnóstico.</p>
@@ -877,7 +877,7 @@ const fecha=()=>new Date().toLocaleDateString('es-ES',{day:'numeric',month:'long
 /* Común a todas las herramientas: informe en PDF con fecha, para Nia o para uno mismo */
 let libs=null;
 const carga=x=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=x;e.onload=ok;e.onerror=no;document.head.append(e)});
-const prepara=()=>libs??=Promise.all([carga('jspdf.umd.min.js').then(()=>carga('informe.js?v=9')),new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src='cabecera.png'})]).then(x=>x[1]).catch(e=>{libs=null;throw e});
+const prepara=()=>libs??=Promise.all([carga('jspdf.umd.min.js').then(()=>carga('informe.js?v=10')),new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src='cabecera.png'})]).then(x=>x[1]).catch(e=>{libs=null;throw e});
 function informe(titulo,datos,falta){
   $('fecha').textContent='Fecha: '+fecha();prepara().catch(()=>{});
   const di=(m,url)=>{$('aviso').textContent=m;if(url){const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';a.textContent='Abrir el WhatsApp de Nia';a.style.cssText='color:inherit;display:block;margin-top:8px;font-weight:600';$('aviso').append(a)}};
@@ -1340,8 +1340,24 @@ const ambito=()=>s.amb==='Otro'?s.otro.trim():s.amb;
 const puntos=()=>{const t=[0,0,0,0],n=[0,0,0,0];s.r.forEach((x,i)=>{if(x>0){t[T[i][1]]+=x;n[T[i][1]]++}});
   return t.map((v,k)=>n[k]?Math.round((v/n[k]-1)/7*100):0)};
 const orden=()=>{const p=puntos();return [0,1,2,3].sort((a,b)=>p[b]-p[a])};
-const lectura=()=>{const o=orden(),[a,b]=[E[o[0]],E[o[1]]];
-  return 'En «'+ambito()+'», lo que más aparece en ti es '+a.fr.toLowerCase()+' (estilo '+a.n+'), y te acompaña '+b.fr.toLowerCase()+' (estilo '+b.n+'). Es decir: '+a.t.toLowerCase()+', y tu estilo de apoyo '+b.ap+' Recuerda que los cuatro estilos están en ti y que, en otro ámbito o en otra situación, el resultado puede cambiar.'};
+const PAR={DI:'Juntos te dan empuje y capacidad para mover a otras personas: propones, convences y te pones en marcha rápido. Cuida no ir más deprisa que quienes te rodean.',
+DS:'Combinas decisión y constancia: sabes hacia dónde quieres ir y sostienes el esfuerzo en el tiempo. A veces puede costarte encontrar el equilibrio entre avanzar y cuidar.',
+CD:'Unes decisión y criterio: buscas resultados, pero bien hechos. Cuida la exigencia, contigo y con los demás.',
+IS:'Pones a las personas en el centro: conectas, animas y cuidas. Puede costarte decir que no o tomar decisiones que incomoden a alguien.',
+CI:'Combinas ideas y rigor: imaginas y también aterrizas. A veces puedes sentir un tirón entre lanzarte y querer tenerlo todo claro antes.',
+CS:'Aportas calma, orden y fiabilidad: contigo las cosas se hacen con cuidado. Puede que necesites un empujón para arriesgar o para cambiar.'};
+const lectura=()=>{const p=puntos(),o=orden(),[a,b,c,z]=o.map(k=>E[k]),[pa,pb,pc,pz]=o.map(k=>p[k]),am=ambito();
+  const par=[a.l,b.l].sort().join(''),r=[];
+  r.push('En «'+am+'», lo que más aparece en ti es '+a.fr.toLowerCase()+' (estilo '+a.n+', '+pa+' %), y te acompaña '+b.fr.toLowerCase()+' (estilo '+b.n+', '+pb+' %). Es decir: '+a.t.toLowerCase()+'. '+a.d);
+  r.push('Tu estilo de apoyo '+b.ap+' '+PAR[par]);
+  r.push(pa-pb<=5?'Estos dos estilos están muy igualados, así que es probable que pases de uno a otro con facilidad según lo que pida cada momento.'
+    :pa-pb>=20?'Tu estilo principal destaca claramente sobre los demás: es tu forma natural de actuar en este ámbito, la que te sale sin pensar.'
+    :'Tu estilo principal es el que más te define aquí, y el de apoyo aparece cuando la situación lo pide.');
+  r.push('Lo que menos aparece ahora es '+z.fr.toLowerCase()+' (estilo '+z.n+', '+pz+' %). No es algo que te falte: también está en ti, pero en este ámbito lo usas menos. '+z.po);
+  if(pa-pz<=15)r.push('Tus cuatro estilos están bastante equilibrados: eso suele indicar que te adaptas con facilidad a personas y situaciones distintas.');
+  else if(pa-pz>=45)r.push('Hay bastante distancia entre tu estilo principal y el menos presente: en este ámbito tienes una forma de actuar muy marcada, y ahí está tu fuerza, pero también lo que te cuesta más.');
+  r.push('Recuerda que los cuatro estilos están en ti y que, en otro ámbito o en otra situación, el resultado puede cambiar. Este perfil es un punto de partida para conocerte, no una etiqueta.');
+  return r};
 const guarda=()=>{try{localStorage.setItem(K,JSON.stringify(s))}catch{}};
 const datos=()=>{const p=puntos(),o=orden(),[a,b,,z]=o.map(k=>E[k]);return{nombre:s.quien.trim(),
   sub:[['He respondido pensando en',ambito()]],
@@ -1373,7 +1389,7 @@ function paso(marca){
 function perfil(){
   const listo=hechos()===N&&!!ambito();$('perfil').hidden=$('fin').hidden=!listo;if(!listo)return;
   const p=puntos(),o=orden(),[a,b,,z]=o.map(k=>E[k]);
-  $('lee').textContent=lectura();
+  $('lee').replaceChildren(...lectura().map(t=>el('p',t)));
   $('barras').replaceChildren(...o.map(k=>{const l=el('li'),d=el('div'),i=el('i');i.style.width=Math.max(p[k],3)+'%';i.style.background=E[k].c;d.append(i);
     l.append(el('b',E[k].l+' · '+E[k].n),el('small',p[k]+' %'),d);return l}));
   const tarjeta=(e,t,filas)=>{const x=el('article'),h=el('h3'),c=el('i');c.style.background=e.c;h.append(c,t+e.fr);const dl=el('dl');
