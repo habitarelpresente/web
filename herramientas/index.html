@@ -79,8 +79,13 @@ button,input,textarea,.wa{font:inherit;color:inherit}
 #fcat{display:block;width:100%;max-width:620px;min-height:48px;border:1px solid var(--pet);border-radius:999px;padding:10px 48px 10px 20px;font:16px Poppins,Arial,sans-serif;color:var(--ink);appearance:none;-webkit-appearance:none;cursor:pointer;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%230F433F' stroke-width='2'%3E%3Cpath d='M1 1l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 20px center}
 #nada:not(:empty){margin-top:20px}
 #niadice{min-height:26px;margin-top:14px;font-weight:600}
+#resdice{min-height:24px;margin-top:10px;font-weight:600}
+.nia li .ok{color:var(--pet);font-weight:600}.nia li .pend{color:#8a6a33;font-weight:600}
+.nia .nuevo{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.nia .nuevo input{flex:1 1 180px;min-height:44px;border:1px solid var(--pet);border-radius:999px;padding:0 16px;font-size:16px;background:var(--bg)}
+.nia .borra{border-color:#a4452f;color:#a4452f}
+.avisoper{background:var(--beige);border-left:4px solid #C99A55;border-radius:12px;padding:14px 18px;margin-top:18px;max-width:760px}
 </style>
-<section class="nia" id="nia" hidden><div class="band"><h2>Todas mis herramientas</h2><p>Solo se ve con tu código maestro.</p><label for="busca">Buscar una herramienta</label><input type="search" id="busca" placeholder="Nombre, tema o código" autocomplete="off"><label for="fcat">Ir a una categoría</label><select id="fcat"></select><p id="nada" role="status"></p><div id="cats"></div><p id="niadice" role="status"></p><button type="button" id="salir">Cerrar mi panel en este dispositivo</button></div></section>
+<section class="nia" id="nia" hidden><div class="band"><h2>Todas mis herramientas</h2><p>Solo se ve con tu código maestro.</p><label for="busca">Buscar una herramienta</label><input type="search" id="busca" placeholder="Nombre, tema o código" autocomplete="off"><label for="fcat">Ir a una categoría</label><select id="fcat"></select><p id="nada" role="status"></p><div id="cats"></div><p id="niadice" role="status"></p><h3>Resultados de mis clientes</h3><p>Cuando un cliente termina una herramienta con su código personal, sus resultados aparecen aquí.</p><div class="bt"><button type="button" class="ab" id="verres">Ver resultados</button></div><p id="resdice" role="status"></p><ul id="res"></ul><button type="button" id="salir">Cerrar mi panel en este dispositivo</button></div></section>
 <section class="mias" id="mias"><div class="band"><h2>Tus herramientas</h2><p id="vacio">Aquí irán apareciendo las que abras. Se quedan guardadas en este dispositivo.</p><ul id="lista"></ul></div></section>
 </div>
 <div id="vista"></div>
@@ -880,7 +885,7 @@ const fecha=()=>new Date().toLocaleDateString('es-ES',{day:'numeric',month:'long
 /* Común a todas las herramientas: informe en PDF con fecha, para Nia o para uno mismo */
 let libs=null;
 const carga=x=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=x;e.onload=ok;e.onerror=no;document.head.append(e)});
-const prepara=()=>libs??=Promise.all([carga('jspdf.umd.min.js').then(()=>carga('informe.js?v=11')),new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src='cabecera.png'})]).then(x=>x[1]).catch(e=>{libs=null;throw e});
+const prepara=()=>libs??=Promise.all([carga('jspdf.umd.min.js').then(()=>carga('informe.js?v=12')),new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src='cabecera.png'})]).then(x=>x[1]).catch(e=>{libs=null;throw e});
 function informe(titulo,datos,falta){
   $('fecha').textContent='Fecha: '+fecha();prepara().catch(()=>{});
   const di=(m,url)=>{$('aviso').textContent=m;if(url){const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';a.textContent='Abrir el WhatsApp de Nia';a.style.cssText='color:inherit;display:block;margin-top:8px;font-weight:600';$('aviso').append(a)}};
@@ -895,7 +900,19 @@ function informe(titulo,datos,falta){
     const u=URL.createObjectURL(f),a=document.createElement('a');a.href=u;a.download=f.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);
     if(aNia)di('Tu PDF se ha descargado. Abre el chat de Nia y adjúntalo.','https://wa.me/34677038110?text='+encodeURIComponent('Hola, Nia. Te envío un PDF: '+titulo+'.'));else di('Tu PDF se ha descargado.');
   };
-  $('wa').addEventListener('click',()=>envia(true));$('mio').addEventListener('click',()=>envia(false));
+  const per=PER[vista],hv=vista;
+  if(per){
+    $('wa').textContent='Terminar y enviar a Nia';
+    $('wa').addEventListener('click',async()=>{
+      if(falta())return;di('Enviando a Nia…');$('wa').disabled=true;
+      let r;try{r=await api({accion:'enviar',codigo:per,herr:hv,titulo,fecha:fecha(),datos:datos()})}catch{r={}}
+      if(r.ok||r.motivo==='usado'){delete PER[hv];guardaPer();ab=ab.filter(i=>i!==hv);guarda();
+        if(!r.ok){di('Este código ya se había usado. Si quieres repetir la herramienta, escribe a Nia.','https://wa.me/34677038110?text='+encodeURIComponent('Hola, Nia. Quiero repetir la herramienta: '+titulo+'.'));return}
+        $('wa').textContent='Enviado a Nia';await envia(false);di('Listo. Nia ya tiene tus resultados y tú tienes tu PDF descargado.');return}
+      $('wa').disabled=false;di('No se ha podido enviar. Comprueba tu conexión y vuelve a intentarlo.');
+    });
+  }else $('wa').addEventListener('click',()=>envia(true));
+  $('mio').addEventListener('click',()=>envia(false));
 }
 const INI={
 rueda(previo){
@@ -1445,17 +1462,21 @@ function lista(){
   for(const t of HERR)if(ab.includes(t.id)){const li=document.createElement('li');li.innerHTML='<button type="button"><i></i><div><b></b><span></span></div></button>';
     li.querySelector('b').textContent=t.n;li.querySelector('span').textContent=t.d;li.firstChild.addEventListener('click',()=>abre(t.id));$('lista').append(li)}
 }
-const KN='espacio-nia',DIR='https://habitarelpresente.com/herramientas/';
+const KN='espacio-nia',DIR='https://habitarelpresente.com/herramientas/',API='https://mapas.habitarelpresente.com/api/herramientas',KP='espacio-personal';
+const api=o=>fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(o)}).then(async r=>({st:r.status,...await r.json().catch(()=>({}))}));
+let PER={};try{PER=JSON.parse(localStorage.getItem(KP))||{}}catch{}
+const guardaPer=()=>{try{localStorage.setItem(KP,JSON.stringify(PER))}catch{}};
+const WA_REPETIR='https://wa.me/34677038110?text='+encodeURIComponent('Hola, Nia. Quiero repetir una herramienta.');
 const de=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0));
 async function descifra(c){
   const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(c),'PBKDF2',false,['deriveKey']);
   const a=await crypto.subtle.deriveKey({name:'PBKDF2',salt:de(CAJA.s),iterations:600000,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['decrypt']);
   return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:de(CAJA.i)},a,de(CAJA.d))));
 }
-let cods=null,guias={},cat='';
+let cods=null,guias={},cat='',ADM='';
 const llano=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 function panel(cod){
-  cods=cod&&cod.cod;guias=cod?cod.guia:{};cat='';$('busca').value='';$('nia').hidden=!cod;$('mias').hidden=$('portada').hidden=!!cod;muestra();
+  cods=cod&&cod.cod;guias=cod?cod.guia:{};ADM=cod&&cod.adm||'';$('res').replaceChildren();$('resdice').textContent='';cat='';$('busca').value='';$('nia').hidden=!cod;$('mias').hidden=$('portada').hidden=!!cod;muestra();
 }
 function muestra(){
   $('cats').replaceChildren();$('nada').textContent=$('niadice').textContent='';if(!cods)return;
@@ -1467,21 +1488,59 @@ function muestra(){
     const del=ok.filter(t=>t.c===c);if(!del.length)continue;
     const h=document.createElement('h3'),u=document.createElement('ul');h.textContent=c;$('cats').append(h,u);
     for(const t of del){
-      const l=document.createElement('li');l.innerHTML='<b></b><p></p><strong></strong><div class="bt"><button type="button" class="ab">Abrir</button><button type="button">Copiar mensaje para cliente</button></div><details><summary>Instrucciones para mí</summary></details>';
+      const l=document.createElement('li');l.innerHTML='<b></b><p></p><strong></strong><div class="bt"><button type="button" class="ab">Abrir</button><button type="button" class="ab">Crear código para un cliente</button><button type="button">Copiar código común</button></div><div class="nuevo" hidden><input placeholder="Nombre del cliente" aria-label="Nombre del cliente" maxlength="80"><button type="button" class="ab">Crear y copiar mensaje</button></div><details><summary>Instrucciones para mí</summary></details>';
       for(const [h,ls] of guias[t.id]||[]){const q=document.createElement('h4'),w=document.createElement(h==='Cómo usarla'?'ol':'ul');q.textContent=h;w.append(...ls.map(x=>{const e=document.createElement('li');e.textContent=x;return e}));l.lastChild.append(q,w)}
       l.children[0].textContent=t.n;l.children[1].textContent=t.d;l.children[2].textContent=cods[t.id]||'';
-      const [a,m]=l.querySelectorAll('button'),co=cods[t.id];a.addEventListener('click',()=>abre(t.id));
+      const [a,nu,m]=l.querySelectorAll('.bt button'),co=cods[t.id],fo=l.querySelector('.nuevo');a.addEventListener('click',()=>abre(t.id));
+      nu.addEventListener('click',()=>{fo.hidden=!fo.hidden;if(!fo.hidden)fo.querySelector('input').focus()});
+      fo.querySelector('button').addEventListener('click',async()=>{
+        const n=fo.querySelector('input').value.trim();if(!n){$('niadice').textContent='Escribe el nombre del cliente.';return}
+        if(!ADM){$('niadice').textContent='Los códigos personales aún no están activados en tu panel.';return}
+        $('niadice').textContent='Creando el código…';
+        let r;try{r=await api({accion:'crear',adm:ADM,herr:t.id,prefijo:(co||t.id).split('-')[0],nombre:n})}catch{r={}}
+        if(!r.ok){$('niadice').textContent='No se ha podido crear el código. Comprueba tu conexión.';return}
+        fo.querySelector('input').value='';fo.hidden=true;
+        const msj='Hola, '+n+'. Te abro una herramienta para trabajar: '+t.n+'.\nEntra aquí: '+DIR+'\nTu código personal: '+r.codigo+'\nSolo se puede usar una vez. Cuando termines, pulsa «Terminar y enviar a Nia».';
+        try{await navigator.clipboard.writeText(msj);$('niadice').textContent='Código para '+n+': '+r.codigo+'. Mensaje copiado, ya puedes pegarlo en WhatsApp.'}catch{$('niadice').textContent='Código para '+n+': '+r.codigo+'.'}
+      });
       m.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('Te abro una herramienta para trabajar: '+t.n+'.\nEntra aquí: '+DIR+'\nTu código: '+co);$('niadice').textContent='Mensaje de «'+t.n+'» copiado. Ya puedes pegarlo en WhatsApp.'}catch{$('niadice').textContent='No se ha podido copiar.'}});
       u.append(l);
     }
   }
 }
+const dia=x=>x?new Date(x).toLocaleDateString('es-ES',{day:'numeric',month:'short',year:'numeric'}):'';
+async function resultados(){
+  if(!ADM){$('resdice').textContent='Los resultados aún no están activados en tu panel.';return}
+  $('resdice').textContent='Cargando…';let r;try{r=await api({accion:'lista',adm:ADM})}catch{r={}}
+  if(!r.ok){$('resdice').textContent='No se han podido cargar. Comprueba tu conexión.';return}
+  $('resdice').textContent=r.codigos.length?'':'Todavía no has creado ningún código personal.';
+  $('res').replaceChildren(...r.codigos.map(c=>{
+    const t=HERR.find(x=>x.id===c.herr)||{n:c.herr},l=document.createElement('li');
+    l.innerHTML='<b></b><p></p><p></p><div class="bt"></div>';
+    l.children[0].textContent=c.nombre+' · '+t.n;l.children[1].textContent='Código: '+c.codigo;
+    l.children[2].textContent=c.usado?'Hecho el '+dia(c.usado):'Pendiente · creado el '+dia(c.creado);l.children[2].className=c.usado?'ok':'pend';
+    const bt=l.children[3],bo=(txt,f,cl)=>{const b=document.createElement('button');b.type='button';b.textContent=txt;if(cl)b.className=cl;b.addEventListener('click',()=>f(b));bt.append(b)};
+    if(c.usado)bo('Descargar PDF',async()=>{
+      $('resdice').textContent='Preparando el PDF de '+c.nombre+'…';
+      try{const x=await api({accion:'resultado',adm:ADM,codigo:c.codigo});if(!x.ok)throw 0;const logo=await prepara(),v=x.resultado;
+        const blob=new Blob([hacerPDF({...v.datos,titulo:v.titulo,fecha:v.fecha},logo)],{type:'application/pdf'}),u=URL.createObjectURL(blob),a=document.createElement('a');
+        a.href=u;a.download=(v.titulo+' - '+c.nombre).replace(/[^\p{L}\p{N} _-]/gu,'')+'.pdf';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);
+        $('resdice').textContent='PDF de '+c.nombre+' descargado.'}catch{$('resdice').textContent='No se ha podido preparar el PDF.'}
+    },'ab');
+    else bo('Copiar mensaje',async()=>{try{await navigator.clipboard.writeText('Hola, '+c.nombre+'. Te abro una herramienta para trabajar: '+t.n+'.\nEntra aquí: '+DIR+'\nTu código personal: '+c.codigo+'\nSolo se puede usar una vez. Cuando termines, pulsa «Terminar y enviar a Nia».');$('resdice').textContent='Mensaje para '+c.nombre+' copiado.'}catch{$('resdice').textContent='No se ha podido copiar.'}});
+    bo('Borrar',async b=>{if(!b.dataset.seguro){b.dataset.seguro=1;b.textContent='¿Seguro? Pulsa otra vez para borrar';return}
+      try{const x=await api({accion:'borrar',adm:ADM,codigo:c.codigo});if(!x.ok)throw 0;l.remove();$('resdice').textContent='Borrado.'}catch{$('resdice').textContent='No se ha podido borrar.'}},'borra');
+    return l}));
+}
+$('verres').addEventListener('click',resultados);
 $('busca').addEventListener('input',()=>{cat='';muestra()});
 $('fcat').addEventListener('change',()=>{cat=$('fcat').value;$('busca').value='';muestra()});
 $('salir').addEventListener('click',()=>{try{localStorage.removeItem(KN)}catch{}panel(null);scrollTo(0,0)});
 function abre(id,previo){
   vista=id;$('inicio').hidden=true;$('volver').hidden=false;
-  $('vista').replaceChildren($('t-'+id).content.cloneNode(true));estado=INI[id](previo);scrollTo(0,0);
+  $('vista').replaceChildren($('t-'+id).content.cloneNode(true));
+  if(PER[id]){const a=document.createElement('div');a.className='band';a.innerHTML='<p class="avisoper"><b>Tus respuestas le llegarán a Nia.</b> Cuando termines, pulsa «Terminar y enviar a Nia» y le llegarán tus resultados para preparar vuestra sesión. También podrás descargar tu PDF. Esta herramienta solo se puede enviar una vez.</p>';$('vista').prepend(a)}
+  estado=INI[id](previo);scrollTo(0,0);
 }
 $('volver').addEventListener('click',()=>{vista='';estado=null;$('vista').replaceChildren();$('inicio').hidden=false;$('volver').hidden=true;$('dice').textContent='';lista();scrollTo(0,0)});
 $('codigo').addEventListener('input',()=>$('dice').textContent='');
@@ -1492,6 +1551,12 @@ $('forma').addEventListener('submit',async e=>{
   let h='';try{h=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(c)))].map(b=>b.toString(16).padStart(2,'0')).join('')}catch{$('dice').textContent='Este navegador no puede comprobar el código. Prueba con otro.';return}
   const t=HERR.find(t=>t.h===h);
   if(!t&&c.length>14){$('dice').textContent='Comprobando…';try{const k=await descifra(c);try{localStorage.setItem(KN,c)}catch{}$('codigo').value='';$('dice').textContent='';panel(k);$('nia').scrollIntoView();return}catch{}}
+  if(!t&&/^[A-Z]{2,8}[A-Z0-9]{8}$/.test(c)){
+    $('dice').textContent='Comprobando…';let r;try{r=await api({accion:'entrar',codigo:c})}catch{r={st:0}}
+    if(r.ok&&HERR.some(x=>x.id===r.herr)){PER[r.herr]=c;guardaPer();if(!ab.includes(r.herr))ab.push(r.herr);guarda();$('codigo').value='';$('dice').textContent='';lista();abre(r.herr);return}
+    if(r.motivo==='usado'){$('dice').textContent='Este código ya se ha usado. Si quieres repetir la herramienta, escribe a Nia: ';const a=document.createElement('a');a.href=WA_REPETIR;a.target='_blank';a.rel='noopener';a.textContent='abrir su WhatsApp';a.style.color='inherit';$('dice').append(a);return}
+    if(!r.st){$('dice').textContent='No se ha podido comprobar el código. Revisa tu conexión y vuelve a intentarlo.';return}
+  }
   if(!t){$('dice').textContent='Ese código no abre ninguna herramienta. Revísalo o pregúntale a Nia.';return}
   if(!ab.includes(t.id))ab.push(t.id);guarda();$('codigo').value='';lista();abre(t.id);
 });
