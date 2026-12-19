@@ -735,6 +735,108 @@ input,textarea{width:100%;min-height:44px;border:1px solid var(--line);border-ra
   <p class="priv">Lo que escribes se guarda solo en este dispositivo. Nia no lo ve hasta que tú se lo envías.</p>
 </div></section>
 </template>
+<template id="t-disc">
+<style>
+.intro{padding-top:18px}.intro h1{font-size:clamp(32px,5vw,46px);line-height:1.08}
+.intro ul{margin:12px 0 0;padding-left:20px;max-width:62ch}.intro li{margin:4px 0}
+.intro .lab{display:block;font-weight:600;margin:18px 0 6px}
+input,textarea{width:100%;min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:10px 12px;font-size:16px}
+.pasos{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:520px}
+.pasos button{min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;padding:0 12px}
+.pasos [aria-pressed=true]{border:2px solid var(--pet);font-weight:600}
+.test{padding-block:20px 36px;max-width:640px}
+.prog{display:flex;justify-content:space-between;align-items:baseline;font-size:15px;color:var(--mute)}
+.barra{height:8px;border-radius:4px;background:var(--line);margin:8px 0 18px;overflow:hidden}
+.barra i{display:block;height:100%;background:var(--pet);transition:width .3s}
+.test h2{font-size:26px;line-height:1.15}
+.test .q{color:var(--mute);margin:6px 0 14px}
+.pal4{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.pal4 li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.pal4 span{font-size:18px;overflow-wrap:anywhere}
+.pal4 button{min-height:44px;min-width:92px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:15px}
+.pal4 .mas[aria-pressed=true]{background:var(--pet);border-color:var(--pet);color:var(--bg);font-weight:600}
+.pal4 .men[aria-pressed=true]{background:#C99A55;border-color:#C99A55;color:var(--ink);font-weight:600}
+@media(max-width:560px){.pal4 li{grid-template-columns:1fr 1fr;padding:10px 0}.pal4 span{grid-column:1/-1;font-weight:600}.pal4 button{min-width:0}}
+.nav{display:flex;gap:10px;margin-top:18px}.nav .sig{flex:1}
+.nav button{min-height:48px;border-radius:999px;cursor:pointer;font-weight:600;padding:0 20px}
+.nav .atr{border:1px solid var(--pet);background:none;color:var(--pet)}
+.nav .sig{border:0;background:var(--pet);color:var(--bg)}
+#av1{color:var(--err);min-height:24px;margin-top:8px}
+.perfil{padding-block:8px 36px}
+.perfil h2{font-size:28px;line-height:1.15}
+.barras{list-style:none;margin:16px 0 0;padding:0;max-width:620px}
+.barras li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:8px 0}
+.barras b{font-weight:600}.barras small{color:var(--mute);font-size:14px}
+.barras div{grid-column:1/-1;height:14px;border-radius:7px;background:var(--line);overflow:hidden}
+.barras div i{display:block;height:100%;border-radius:7px}
+.estilos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px;margin-top:20px}
+.estilos article{border:1px solid var(--line);border-radius:22px;background:var(--card);padding:16px 18px}
+.estilos h3{font:400 22px/1.2 Georgia,serif;margin:0;display:flex;align-items:center;gap:8px}
+.estilos h3 i{width:14px;height:14px;border-radius:50%;flex:none}
+.estilos .tag{font-size:13px;color:var(--mute);margin-top:2px}
+.estilos p{margin-top:8px}
+.estilos dl{margin:10px 0 0}.estilos dt{font-weight:600;margin-top:8px}.estilos dd{margin:2px 0 0}
+.nota{font-size:14px;color:var(--mute);margin-top:16px;max-width:62ch}
+</style>
+<section class="band intro">
+  <h1>Test DISC · Tu estilo</h1>
+  <ul>
+    <li>Descubre cómo sueles actuar, comunicarte y decidir</li>
+    <li>Verás 24 grupos de 4 palabras. En cada uno eliges la que más se parece a ti y la que menos</li>
+    <li>No hay respuestas buenas ni malas. Responde rápido, con lo primero que te salga</li>
+  </ul>
+  <span class="lab" id="ctxt">¿En qué piensas al responder?</span>
+  <div class="pasos" role="group" aria-labelledby="ctxt"><button type="button" id="c1">En mi trabajo</button><button type="button" id="c2">En mi vida en general</button></div>
+</section>
+<section class="band test" id="test">
+  <div class="prog"><span id="prog"></span><span id="falta"></span></div>
+  <div class="barra"><i id="barra"></i></div>
+  <h2 id="bt"></h2>
+  <p class="q">Marca una palabra en «Más como yo» y otra distinta en «Menos como yo».</p>
+  <ul class="pal4" id="pal4"></ul>
+  <div class="nav"><button type="button" class="atr" id="atr">Atrás</button><button type="button" class="sig" id="sig"></button></div>
+  <p id="av1" role="status"></p>
+</section>
+<section class="band perfil" id="perfil" hidden>
+  <h2>Tu perfil DISC</h2>
+  <ul class="barras" id="barras"></ul>
+  <div class="estilos" id="estilos"></div>
+  <p class="nota">El DISC describe cómo sueles comportarte en un contexto, no quién eres. Todos tenemos los cuatro estilos; cambia cuánto usamos cada uno. Es una herramienta para conocerte, no un diagnóstico.</p>
+</section>
+<style>
+.fin{background:var(--pet);color:var(--bg)}
+.fin .band{padding-block:32px 36px}
+.fin h2{font-size:28px;line-height:1.15}
+.fin label{display:block;margin-top:20px;font-weight:600}
+.fin label+*{margin-top:8px}
+.fin input,.fin textarea{color:var(--ink);max-width:620px;display:block}
+.acc{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.acc a,.acc button{min-height:48px;padding:0 22px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer;border:1px solid var(--bg);background:none;color:var(--bg)}
+.acc .wa{background:var(--bg);color:var(--ink);font-weight:600}
+#aviso{margin-top:12px;min-height:24px;color:var(--gold)}
+.fecha{margin-top:22px}.fecha+.acc{margin-top:12px}
+.priv{font-size:14px;margin-top:8px;max-width:62ch}
+</style>
+<section class="fin" id="fin" hidden><div class="band">
+  <h2>¿Qué te llevas de tu perfil?</h2>
+  <label for="reconoce">¿En qué te reconoces?</label>
+  <textarea id="reconoce" rows="3" maxlength="300" required></textarea>
+  <label for="sorpresa">¿Qué te ha sorprendido?</label>
+  <textarea id="sorpresa" rows="3" maxlength="300" required></textarea>
+  <label for="equilibra">¿Qué te gustaría equilibrar o usar más, y en qué situación?</label>
+  <textarea id="equilibra" rows="3" maxlength="300" required></textarea>
+  <label for="quien">Tu nombre</label>
+  <input id="quien" maxlength="40" autocomplete="given-name" required>
+  <p class="fecha" id="fecha"></p>
+  <div class="acc">
+    <button class="wa" id="wa" type="button">Enviar a Nia por WhatsApp</button>
+    <button id="mio" type="button">Enviármelo a mí</button>
+    <button id="borrar" type="button">Empezar de nuevo</button>
+  </div>
+  <p id="aviso" role="status"></p>
+  <p class="priv">Lo que respondes se guarda solo en este dispositivo. Nia no lo ve hasta que tú se lo envías.</p>
+</div></section>
+</template>
 <style>footer a{color:inherit}footer .band{padding-block:20px 28px;font-size:14px;color:var(--mute)}</style>
 <footer><div class="band">Nia Roncero · Habitar el presente · <a href="https://habitarelpresente.com/">habitarelpresente.com</a> · @nia.roncero · <a href="../privacidad.html">Privacidad</a></div></footer>
 <script>
@@ -745,14 +847,15 @@ const HERR=[{id:'rueda',c:'Punto de partida',n:'Rueda de la vida',d:'Cómo está
 {id:'disney',c:'Objetivos y acción',n:'Estrategia Disney',d:'Sueña, planifica y revisa una idea desde tres lugares',h:"1633bb72e1c9a8567625b1ae1669648c24e3e3077080f5b1ef8225a4bc6affe7"},
 {id:'johari',c:'Autoconocimiento',n:'Ventana de Johari',d:'Cómo te ves tú y cómo te ven los demás',h:"bb312c4deeadfaf94d189625f7ab5ffa40dd8637e04142be50623a3bd7bf9aa8"},
 {id:'ikigai',c:'Propósito',n:'Ikigai',d:'Lo que da sentido a tu vida, en cuatro círculos',h:"a37c58b4ff13cf2a79eba7774c90e0492fff31f3355dc2e6efe713d5254c3b7f"},
-{id:'fuerzas',c:'Análisis y decisiones',n:'Campo de fuerzas',d:'Lo que te empuja y lo que te frena ante un cambio',h:"428d8c8d92beed98294f964b024216166213532806011a84813978c513b275e0"}];
+{id:'fuerzas',c:'Análisis y decisiones',n:'Campo de fuerzas',d:'Lo que te empuja y lo que te frena ante un cambio',h:"428d8c8d92beed98294f964b024216166213532806011a84813978c513b275e0"},
+{id:'disc',c:'Autoconocimiento',n:'Test DISC',d:'Tu estilo al actuar, comunicarte y decidir',h:"d7d71bb246d782b7432f69145f8967ac9dab730aefbd9673a1dc330f77952469"}];
 /* Códigos e instrucciones para Nia, cifrados con su código maestro: {cod:{id:código},guia:{id:[[título,[líneas]]]}} */
 const CAJA={s:'ADLMOSNqzQ/BNgYqUtjq8A==',i:'AWLqrlkd6iDR6QNt',d:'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'};
 const fecha=()=>new Date().toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'});
 /* Común a todas las herramientas: informe en PDF con fecha, para Nia o para uno mismo */
 let libs=null;
 const carga=x=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=x;e.onload=ok;e.onerror=no;document.head.append(e)});
-const prepara=()=>libs??=Promise.all([carga('jspdf.umd.min.js').then(()=>carga('informe.js?v=4')),new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src='cabecera.png'})]).then(x=>x[1]).catch(e=>{libs=null;throw e});
+const prepara=()=>libs??=Promise.all([carga('jspdf.umd.min.js').then(()=>carga('informe.js?v=5')),new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src='cabecera.png'})]).then(x=>x[1]).catch(e=>{libs=null;throw e});
 function informe(titulo,datos,falta){
   $('fecha').textContent='Fecha: '+fecha();prepara().catch(()=>{});
   const di=(m,url)=>{$('aviso').textContent=m;if(url){const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';a.textContent='Abrir el WhatsApp de Nia';a.style.cssText='color:inherit;display:block;margin-top:8px;font-weight:600';$('aviso').append(a)}};
@@ -1147,6 +1250,108 @@ $('irsos').addEventListener('click',e=>{e.preventDefault();$('sos').scrollIntoVi
 $('sosb').addEventListener('click',()=>{s=nuevo();for(const c of [...CAMPOS,'nuevo'])$(c).value='';pinta();try{localStorage.removeItem(K)}catch{}$('sosd').textContent='Borrado. En este dispositivo ya no queda nada de lo que habías escrito aquí.'});
 pinta();
 informe('Mi campo de fuerzas',datos,falta);
+return ()=>s;
+},
+disc(){
+const K='disc-1',CAMPOS=['reconoce','sorpresa','equilibra','quien'];
+/* 24 grupos propios de 4 palabras, en orden D, I, S, C. En pantalla se muestran mezcladas */
+const G=[
+['Decidido/a','Entusiasta','Paciente','Preciso/a'],['Directo/a','Sociable','Tranquilo/a','Cuidadoso/a'],
+['Competitivo/a','Optimista','Leal','Ordenado/a'],['Firme','Expresivo/a','Comprensivo/a','Analítico/a'],
+['Atrevido/a','Animado/a','Constante','Detallista'],['Exigente','Persuasivo/a','Servicial','Riguroso/a'],
+['Resolutivo/a','Espontáneo/a','Sereno/a','Metódico/a'],['Ambicioso/a','Comunicativo/a','Conciliador/a','Prudente'],
+['Independiente','Inspirador/a','Fiel','Perfeccionista'],['Enérgico/a','Divertido/a','Estable','Lógico/a'],
+['Valiente','Carismático/a','Amable','Reservado/a'],['Emprendedor/a','Popular','Previsible','Exacto/a'],
+['Dominante','Confiado/a','Tolerante','Correcto/a'],['Retador/a','Alegre','Cooperador/a','Sistemático/a'],
+['Seguro/a de mí','Hablador/a','Calmado/a','Disciplinado/a'],['Insistente','Encantador/a','Colaborador/a','Objetivo/a'],
+['Tenaz','Extrovertido/a','Moderado/a','Cauteloso/a'],['Autoritario/a','Simpático/a','Acogedor/a','Formal'],
+['Arriesgado/a','Impulsivo/a','Fiable','Escrupuloso/a'],['Determinado/a','Motivador/a','Sosegado/a','Reflexivo/a'],
+['Franco/a','Festivo/a','Respetuoso/a','Minucioso/a'],['Autónomo/a','Influyente','Equilibrado/a','Planificador/a'],
+['Audaz','Jovial','Atento/a','Crítico/a'],['Directivo/a','Abierto/a','Considerado/a','Estructurado/a']];
+const ORD=G.map((_,i)=>[[0,1,2,3],[2,0,3,1],[1,3,0,2],[3,2,1,0]][i%4]);
+const E=[
+{l:'D',n:'Dominancia',t:'Directo/a y orientado/a a resultados',c:'#0F433F',
+ d:'Te mueven los retos y conseguir resultados. Decides rápido, vas al grano y te gusta tener el control de lo que haces.',
+ f:'Tomas decisiones, asumes riesgos y empujas los proyectos hacia delante.',
+ p:'Puedes volverte impaciente o imponer tu criterio sin escuchar del todo.',
+ a:'Pararte a escuchar antes de decidir y explicar el porqué a los demás.'},
+{l:'I',n:'Influencia',t:'Sociable y entusiasta',c:'#DBB985',
+ d:'Te mueven las personas y compartir. Contagias energía, generas ideas y te expresas con facilidad.',
+ f:'Motivas, conectas con la gente y comunicas con naturalidad.',
+ p:'Puedes dispersarte, comprometerte a más de lo que llegas o pasar por encima de los detalles.',
+ a:'Bajar las ideas a pasos concretos y cuidar el seguimiento.'},
+{l:'S',n:'Estabilidad',t:'Sereno/a y constante',c:'#A9AF79',
+ d:'Te mueven la armonía, la confianza y la estabilidad. Eres de las personas que sostienen y en las que se puede confiar.',
+ f:'Escuchas, tienes paciencia, eres leal y constante.',
+ p:'Puedes callar lo que necesitas, resistirte a los cambios o cargar con demasiado.',
+ a:'Decir lo que necesitas y preparar los cambios poco a poco.'},
+{l:'C',n:'Cumplimiento',t:'Analítico/a y riguroso/a',c:'#5E8580',
+ d:'Te mueve hacer las cosas bien, con calidad y con criterio. Te gusta entender antes de actuar.',
+ f:'Analizas, planificas y cuidas la precisión y la calidad.',
+ p:'Puedes exigirte demasiado, bloquearte buscando la perfección o tomar distancia.',
+ a:'Darte permiso para decidir con información suficiente, aunque no sea perfecta.'}];
+const N=G.length;
+const nuevo=()=>({ctx:'',r:G.map(()=>({m:-1,l:-1})),i:0,reconoce:'',sorpresa:'',equilibra:'',quien:''});
+let s=nuevo(),seguro=0;
+try{const g=JSON.parse(localStorage.getItem(K));if(g&&Array.isArray(g.r)&&g.r.length===N)s={...nuevo(),...g}}catch{}
+const el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
+const hechos=()=>s.r.filter(x=>x.m>=0&&x.l>=0).length;
+const puntos=()=>{const p=[0,0,0,0];s.r.forEach(x=>{if(x.m>=0&&x.l>=0){p[x.m]++;p[x.l]--}});return p.map(v=>Math.round((v+N)/(2*N)*100))};
+const orden=()=>{const p=puntos();return [0,1,2,3].sort((a,b)=>p[b]-p[a])};
+const guarda=()=>{try{localStorage.setItem(K,JSON.stringify(s))}catch{}};
+const datos=()=>{const p=puntos(),o=orden().slice(0,2);return{nombre:s.quien.trim(),
+  sub:[['He respondido pensando en',s.ctx==='t'?'Mi trabajo':'Mi vida en general']],
+  disc:E.map((e,k)=>({l:e.l,n:e.n,v:p[k],c:e.c})),
+  cajas:o.map((k,j)=>({t:(j?'Estilo de apoyo: ':'Estilo principal: ')+E[k].n,d:E[k].t,c:E[k].c,l:['Cómo eres: '+E[k].d,'Fortalezas: '+E[k].f,'Bajo presión: '+E[k].p,'Te ayuda: '+E[k].a]})),col:1,
+  notas:[['¿En qué te reconoces?',s.reconoce.trim()],['¿Qué te ha sorprendido?',s.sorpresa.trim()],['¿Qué te gustaría equilibrar o usar más, y en qué situación?',s.equilibra.trim()]]}};
+function ctx(){$('c1').setAttribute('aria-pressed',s.ctx==='t');$('c2').setAttribute('aria-pressed',s.ctx==='v')}
+function bloque(){
+  const i=s.i,r=s.r[i];
+  $('prog').textContent='Grupo '+(i+1)+' de '+N;$('falta').textContent=hechos()+(hechos()===1?' respondido':' respondidos');
+  $('barra').style.width=hechos()/N*100+'%';$('bt').textContent='Grupo '+(i+1);
+  $('pal4').replaceChildren(...ORD[i].map(k=>{
+    const l=el('li'),m=el('button','Más como yo','mas'),n=el('button','Menos como yo','men');
+    m.type=n.type='button';m.setAttribute('aria-pressed',r.m===k);n.setAttribute('aria-pressed',r.l===k);
+    m.setAttribute('aria-label','Más como yo: '+G[i][k]);n.setAttribute('aria-label','Menos como yo: '+G[i][k]);
+    m.addEventListener('click',()=>{r.m=r.m===k?-1:k;if(r.l===k)r.l=-1;bloque()});
+    n.addEventListener('click',()=>{r.l=r.l===k?-1:k;if(r.m===k)r.m=-1;bloque()});
+    l.append(el('span',G[i][k]),m,n);return l}));
+  $('atr').hidden=i===0;$('sig').textContent=i===N-1?'Ver mi perfil':'Siguiente';
+  $('av1').textContent='';guarda();
+}
+function perfil(){
+  const listo=hechos()===N;$('perfil').hidden=$('fin').hidden=!listo;if(!listo)return;
+  const p=puntos(),o=orden();
+  $('barras').replaceChildren(...o.map(k=>{const l=el('li'),d=el('div'),b=el('i');b.style.width=Math.max(p[k],3)+'%';b.style.background=E[k].c;d.append(b);
+    const t=el('b',E[k].l+' · '+E[k].n);l.append(t,el('small',p[k]+' %'),d);return l}));
+  $('estilos').replaceChildren(...o.slice(0,2).map((k,j)=>{const a=el('article'),h=el('h3'),c=el('i');c.style.background=E[k].c;h.append(c,(j?'Estilo de apoyo: ':'Estilo principal: ')+E[k].n);
+    const dl=el('dl');for(const [x,y] of [['Fortalezas',E[k].f],['Bajo presión',E[k].p],['Te ayuda',E[k].a]])dl.append(el('dt',x),el('dd',y));
+    a.append(h,el('p',E[k].t,'tag'),el('p',E[k].d),dl);return a}));
+}
+const ir=i=>{s.i=i;bloque();$('test').scrollIntoView({block:'start'})};
+$('c1').addEventListener('click',()=>{s.ctx='t';ctx();guarda()});$('c2').addEventListener('click',()=>{s.ctx='v';ctx();guarda()});
+$('atr').addEventListener('click',()=>{if(s.i>0)ir(s.i-1)});
+$('sig').addEventListener('click',()=>{
+  const r=s.r[s.i];
+  if(r.m<0||r.l<0){$('av1').textContent=r.m<0&&r.l<0?'Marca una palabra en «Más como yo» y otra en «Menos como yo».':r.m<0?'Falta marcar la palabra que más se parece a ti.':'Falta marcar la palabra que menos se parece a ti.';return}
+  if(s.i<N-1)return ir(s.i+1);
+  const f=s.r.findIndex(x=>x.m<0||x.l<0);if(f>=0){$('av1').textContent='Te falta el grupo '+(f+1)+'.';return ir(f)}
+  if(!s.ctx){$('av1').textContent='Arriba del todo, elige si has pensado en tu trabajo o en tu vida en general.';return}
+  perfil();$('perfil').scrollIntoView();
+});
+for(const c of CAMPOS){$(c).value=s[c];$(c).addEventListener('input',e=>{s[c]=e.target.value;$('aviso').textContent='';guarda()})}
+const falta=()=>{
+  const no=(m,e)=>{$('aviso').textContent=m;if(e)$(e).focus();return true};
+  if(hechos()<N)return no('Te faltan grupos por responder.');
+  if(!s.ctx)return no('Arriba del todo, elige si has pensado en tu trabajo o en tu vida en general.');
+  if(!s.reconoce.trim())return no('Escribe en qué te reconoces.','reconoce');
+  if(!s.sorpresa.trim())return no('Escribe qué te ha sorprendido.','sorpresa');
+  if(!s.equilibra.trim())return no('Escribe qué te gustaría equilibrar o usar más.','equilibra');
+  if(!s.quien.trim())return no('Escribe tu nombre.','quien');
+  return false};
+$('borrar').addEventListener('click',()=>{if(Date.now()-seguro>5000){seguro=Date.now();$('aviso').textContent='Se borrarán todas tus respuestas. Pulsa otra vez para confirmar.';return}seguro=0;s=nuevo();for(const c of CAMPOS)$(c).value='';ctx();bloque();perfil();scrollTo(0,0)});
+ctx();bloque();perfil();
+informe('Mi perfil DISC',datos,falta);
 return ()=>s;
 }
 };

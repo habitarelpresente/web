@@ -19,6 +19,7 @@ function hacerPDF(d,logo){
   if(d.rueda)rueda(d.rueda);
   if(d.ikigai)ikigai(d.ikigai);
   if(d.fuerzas)fuerzas(d.fuerzas);
+  if(d.disc)disc(d.disc);
   if(d.cajas)cajas(d.cajas,d.col||2);
   if(d.pares)for(let i=0;i<d.pares.length;i+=2){
     const w=84,f=d.pares.slice(i,i+2).map(([q,r])=>[parte(q,'PoppinsSB',10,w),parte(r,'Poppins',10.5,w)]),h=Math.max(...f.map(([q,r])=>q.length*4.8+r.length*5+5.5));
@@ -43,6 +44,16 @@ function hacerPDF(d,logo){
       doc.text(lim(x),M,y);doc.text(String(h),M+80,y,{align:'center'});doc.text(String(m),M+115,y,{align:'center'});
       doc.text(m===h?'Ya está ahí':(m>h?'+':'-')+Math.abs(m-h),M+A,y,{align:"right"});y+=2.1});
     y+=6;
+  }
+  function disc(v){
+    y+=2;const L=58,W=A-L-14;
+    [...v].sort((a,b)=>b.v-a.v).forEach(x=>{
+      cabe(12);tx('PoppinsSB',11,TIN);doc.text(lim(x.l+' · '+x.n),M,y+4.6);
+      doc.setFillColor('#E4E3D7');doc.roundedRect(M+L,y,W,6.5,3.2,3.2,'F');
+      doc.setFillColor(x.c);doc.roundedRect(M+L,y,Math.max(W*x.v/100,6.5),6.5,3.2,3.2,'F');
+      tx('Poppins',10.5,TIN);doc.text(x.v+' %',M+A,y+4.8,{align:'right'});y+=11});
+    tx('Poppins',9,GRIS);parrafo('El DISC describe cómo sueles comportarte en un contexto, no quién eres. Todos tenemos los cuatro estilos.','Poppins',9,GRIS,4.4);
+    y+=5;
   }
   function fuerzas({e,c}){
     const L=80,C=105,suma=k=>k.reduce((n,x)=>n+x.n,0);
