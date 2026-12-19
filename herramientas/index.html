@@ -1468,7 +1468,12 @@ let PER={};try{PER=JSON.parse(localStorage.getItem(KP))||{}}catch{}
 const guardaPer=()=>{try{localStorage.setItem(KP,JSON.stringify(PER))}catch{}};
 const WA_REPETIR='https://wa.me/34677038110?text='+encodeURIComponent('Hola, Nia. Quiero repetir una herramienta.');
 const de=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0));
+let CAJAS=null;
 async function descifra(c){
+  if(!CAJAS){CAJAS=[CAJA];try{const r=await api({accion:'caja'});if(r.ok&&r.caja)CAJAS.unshift(r.caja)}catch{}}
+  let e;for(const x of CAJAS){try{return await abreCaja(c,x)}catch(f){e=f}}throw e;
+}
+async function abreCaja(c,CAJA){
   const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(c),'PBKDF2',false,['deriveKey']);
   const a=await crypto.subtle.deriveKey({name:'PBKDF2',salt:de(CAJA.s),iterations:600000,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['decrypt']);
   return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:de(CAJA.i)},a,de(CAJA.d))));
