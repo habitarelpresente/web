@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suscríbete al blog · Habitar el presente · Nia Roncero</title>
+<meta name="description" content="Recibe cada artículo nuevo del blog de Habitar el presente en tu correo: duelo, familia y cambios vitales, con herramientas de coaching.">
+<link rel="icon" type="image/png" href="../../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="../blog.css">
+<link rel="canonical" href="https://habitarelpresente.com/blog/suscribete/">
+<meta property="og:title" content="Suscríbete al blog · Habitar el presente">
+<meta property="og:description" content="Recibe cada artículo nuevo del blog de Habitar el presente en tu correo: duelo, familia y cambios vitales, con herramientas de coaching.">
+<meta property="og:url" content="https://habitarelpresente.com/blog/suscribete/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://habitarelpresente.com/assets/cabecera.png">
+<meta property="og:locale" content="es_ES">
+</head>
+<body>
+<header class="site-header">
+<a href="../../" aria-label="Habitar el presente, inicio"><img src="../../assets/logo.png" alt="Habitar el presente"></a>
+<nav aria-label="Principal">
+<a href="../../espacios/">Espacios</a>
+<a href="../../#recursos">Recursos</a>
+<a href="../../blog/" aria-current="page">Blog</a>
+<a href="../../sobre-mi/">Sobre mí</a>
+<a href="../../preguntas/">Preguntas</a>
+<a href="../../herramientas/" target="_blank" rel="noopener" style="text-decoration: none; padding: 9px 20px; border-radius: 999px; border: 1px solid #0F433F">Área privada</a>
+<a class="pill" href="../../#contacto">Entrevista gratuita</a>
+</nav>
+</header>
+
+<style>
+.sus{max-width:720px;margin:0 auto;padding:48px 0 24px}
+.sus h1{font-size:clamp(40px,6vw,68px)}
+.sus .lead{font-size:20px;margin:0 0 32px}
+.sus ul{margin:0 0 36px;padding:0;list-style:none}
+.sus li{padding:12px 0 12px 40px;position:relative;border-bottom:1.5px solid #E9EDDF}
+.sus li::before{content:"";position:absolute;left:4px;top:16px;width:18px;height:18px;border-radius:50%;background:#A9AF79;box-shadow:6px 4px 0 -2px #0F433F}
+.caja{background:#0F433F;color:#FAF7EE;border-radius:32px;padding:clamp(28px,5vw,48px)}
+.caja h2{color:#FAF7EE;margin:0 0 20px;font-size:clamp(28px,4vw,38px)}
+.caja label.c{display:block;font-weight:600;margin:0 0 8px}
+.caja input[type=email],.caja input[type=text]{width:100%;min-height:64px;border-radius:20px;border:0;padding:0 22px;font:500 19px Poppins,Arial,sans-serif;color:#082E2C;background:#FAF7EE;margin:0 0 18px;box-sizing:border-box}
+.ok{display:flex;gap:12px;align-items:flex-start;font-size:15px;margin:4px 0 24px}
+.ok input{width:24px;height:24px;flex:none;margin:2px 0 0;accent-color:#A9AF79}
+.ok a{color:#FAF7EE}
+.grande{width:100%;min-height:76px;border:0;border-radius:999px;background:#DBB985;color:#082E2C;font:600 22px Poppins,Arial,sans-serif;cursor:pointer;transition:transform .2s ease,box-shadow .2s ease}
+.grande:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(0,0,0,.25)}
+.grande:disabled{opacity:.6;cursor:wait;transform:none}
+.msg{margin:18px 0 0;font-size:17px;min-height:1px}
+.hecho{text-align:center}.hecho h2{margin-bottom:12px}
+.nota{font-size:14px;opacity:.8;margin:22px 0 0}
+</style>
+<main class="wrap">
+<section class="sus">
+<p class="eyebrow">Blog · Suscripción gratuita</p>
+<h1>Recibe cada artículo <em>en tu correo</em></h1>
+<p class="lead">Cada semana publico artículos sobre duelo, familia y cambios vitales, con herramientas de coaching que puedes probar ese mismo día. Déjame tu email y te los envío cuando salgan.</p>
+<ul>
+<li>Un correo cuando sale un artículo nuevo, sin llenarte la bandeja</li>
+<li>Un ejercicio corto de coaching en cada artículo</li>
+<li>Te das de baja con un clic cuando quieras</li>
+</ul>
+<div class="caja" id="caja">
+<form id="f" novalidate>
+<h2>Quiero recibir los artículos</h2>
+<label class="c" for="nom">Tu nombre</label>
+<input id="nom" name="fields[name]" type="text" autocomplete="given-name" placeholder="Cómo te llamas">
+<label class="c" for="em">Tu email</label>
+<input id="em" name="fields[email]" type="email" autocomplete="email" required placeholder="tucorreo@ejemplo.com">
+<label class="ok"><input type="checkbox" id="acepto" required><span>Acepto recibir los artículos del blog por correo y he leído la <a href="../../privacidad.html" target="_blank" rel="noopener">política de privacidad</a>.</span></label>
+<button class="grande" id="btn" type="submit">Suscribirme al blog</button>
+<p class="msg" id="msg" role="status" aria-live="polite"></p>
+</form>
+</div>
+<p class="nota">Después de suscribirte te llegará un correo para confirmar tu email. Si no lo ves, mira en promociones o en spam.</p>
+</section>
+</main>
+<script>
+(function(){
+ var f=document.getElementById('f'),b=document.getElementById('btn'),m=document.getElementById('msg');
+ var URL_ML='https://assets.mailerlite.com/jsonp/2825048/forms/207501138157634730/subscribe';
+ f.addEventListener('submit',function(e){
+  e.preventDefault();var em=document.getElementById('em').value.trim();
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){m.textContent='Revisa tu email: parece que falta algo.';document.getElementById('em').focus();return}
+  if(!document.getElementById('acepto').checked){m.textContent='Para suscribirte, marca la casilla de aceptación.';return}
+  b.disabled=true;b.textContent='Enviando…';m.textContent='';
+  var d=new FormData();d.append('fields[email]',em);d.append('fields[name]',document.getElementById('nom').value.trim());d.append('ml-submit','1');d.append('anticsrf','true');
+  fetch(URL_ML,{method:'POST',body:d}).then(function(r){return r.json()}).then(function(j){
+   if(j&&j.success){document.getElementById('caja').innerHTML='<div class="hecho"><h2>¡Gracias! Ya casi está 🌿</h2><p>Te acabo de enviar un correo. Ábrelo y pulsa el botón para confirmar tu suscripción.</p></div>';}
+   else{throw 0}
+  }).catch(function(){b.disabled=false;b.textContent='Suscribirme al blog';m.textContent='No se ha podido enviar. Prueba otra vez en un momento.'});
+ });
+})();
+</script>
+
+
+<footer style="max-width: 1240px; margin: 80px auto 0; padding: 48px 24px 96px; display: flex; flex-wrap: wrap; gap: 24px 48px; justify-content: space-between; align-items: flex-start; font-size: 15px; border-top: 1.5px solid #E9EDDF">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<img src="../../assets/cabecera.png" alt="Habitar el presente · Nia Roncero" loading="lazy" style="height: auto; width: clamp(160px, 24vw, 240px); display: block">
+<span>Nia Roncero · Coach de familia, duelo y cambios vitales</span>
+</div>
+<nav aria-label="Pie de página" style="display: flex; flex-direction: column; gap: 6px"><a href="../../espacios/">Espacios</a><a href="../../blog/">Blog</a><a href="../../sobre-mi/">Sobre mí</a><a href="../../preguntas/">Preguntas</a><a href="../../herramientas/" target="_blank" rel="noopener">Área privada</a></nav>
+<div style="display: flex; flex-direction: column; gap: 6px"><a href="https://www.instagram.com/nia.roncero/" target="_blank" rel="noopener">Instagram @nia.roncero</a><a href="mailto:nia@habitarelpresente.com">nia@habitarelpresente.com</a><a href="../../privacidad.html">Privacidad y protección de datos</a></div>
+</footer>
+
+<script src="../../assets/web.js"></script>
+</body>
+</html>
