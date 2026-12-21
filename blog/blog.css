@@ -47,3 +47,7 @@ h1{font-size:clamp(40px,6vw,76px);margin:0 0 24px}
 .next{font-style:italic;margin:32px 0}
 .site-footer{max-width:1240px;margin:80px auto 0;padding:40px 24px;font-size:15px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;border-top:1.5px solid #E9EDDF}
 .site-footer img{height:40px;width:auto}
+
+/* Foto de portada del artículo: antes del título, más baja en ordenador */
+.portada{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:center 80%;border-radius:28px;margin:32px 0 28px}
+@media (min-width:700px){.portada{aspect-ratio:12/5}}
