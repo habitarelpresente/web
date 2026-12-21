@@ -49,5 +49,5 @@ h1{font-size:clamp(40px,6vw,76px);margin:0 0 24px}
 .site-footer img{height:40px;width:auto}
 
 /* Foto de portada del artículo: antes del título, más baja en ordenador */
-.portada{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:center 80%;border-radius:28px;margin:32px 0 28px}
+.portada{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:center 92%;border-radius:0;margin:32px 0 28px}
 @media (min-width:700px){.portada{aspect-ratio:12/5}}
