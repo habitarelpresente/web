@@ -15,7 +15,9 @@
   var art = document.querySelector('[data-fecha]');
   if (art) {
     var f = new Date(art.getAttribute('data-fecha'));
-    if (f > ahora && !/[?&]vista=previa/.test(location.search)) {
+    var previa = /[?&]vista=previa/.test(location.search);
+    // data-borrador: artículo subido para revisarlo, todavía sin validar. Solo se ve con ?vista=previa
+    if ((f > ahora || art.hasAttribute('data-borrador')) && !previa) {
       art.innerHTML = '<div class="empty"><p class="eyebrow">Próximamente</p><h2>Este artículo se publicará el ' + fechaBonita(f) + '</h2><p><a class="btn" href="' + base + '">Ver el blog</a></p></div>';
     }
   }
@@ -34,7 +36,10 @@
   function tarjeta(a, i, publicado) {
     var d = new Date(a.fecha);
     var meta = (publicado ? '' : 'Próximamente · ') + esc(a.tipo) + ' · ' + fechaCorta(d);
-    var cuerpo = cabeceras[i % 3] +
+    var cabecera = a.img
+      ? '<img src="' + new URL(a.img, base) + '" alt="" loading="lazy" style="display:block;width:100%;aspect-ratio:16/9;object-fit:cover">'
+      : cabeceras[i % 3];
+    var cuerpo = cabecera +
       '<div style="padding:24px;display:flex;flex-direction:column;gap:10px;flex:1">' +
       '<span style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:600">' + meta + '</span>' +
       '<h3 style="margin:0;font-family:Georgia,serif;font-weight:400;font-size:23px;line-height:1.2;color:#082E2C">' + esc(a.titulo) + '</h3>' +
