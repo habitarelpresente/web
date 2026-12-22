@@ -869,6 +869,8 @@ input,textarea{width:100%;min-height:44px;border:1px solid var(--line);border-ra
 </template>
 <style>footer a{color:inherit}footer .band{padding-block:20px 28px;font-size:14px;color:var(--mute)}</style>
 <footer><div class="band">Nia Roncero · Habitar el presente · <a href="https://habitarelpresente.com/">habitarelpresente.com</a> · @nia.roncero · <a href="../privacidad.html">Privacidad</a></div></footer>
+<script src="fichas.js?v=1"></script>
+<script src="fichas-1.js?v=1"></script>
 <script>
 {
 /* Una entrada por herramienta: h es la huella SHA-256 del código */
@@ -1454,6 +1456,7 @@ informe('Mi perfil DISC',datos,falta);
 return ()=>s;
 }
 };
+for(const f of (window.FICHAS||[])){if(!f.h||HERR.some(t=>t.id===f.id))continue;HERR.push({id:f.id,c:f.c,n:f.n,d:f.d,h:f.h});INI[f.id]=()=>ficha(f);plantillaFicha(f.id)}
 const $=i=>document.getElementById(i),KEY='espacio-1';
 let ab=[],vista='',estado=null;
 const guarda=()=>{try{localStorage.setItem(KEY,JSON.stringify(ab))}catch{}};
