@@ -90,6 +90,7 @@ window.ficha = function (f) {
       });
       w.append(ul);
     }
+    if (c.calc) { const t = c.calc(s); if (t) w.append(el('p', t, 'flee')) }
     return w;
   }
   function mete(c, x) {
@@ -118,7 +119,7 @@ window.ficha = function (f) {
     if (c.t === 'lista') return v.map(x => '• ' + x.t + (x.n != null ? ' (' + (c.nota.l.toLowerCase()) + ': ' + x.n + ')' : '')).join('\n');
     if (c.t === 'elige') return v.join(', ');
     if (c.t === 'escala') return v == null ? '' : v + (c.max === 10 || c.max == null ? ' de 10' : ' de ' + c.max) + (c.lee ? ' · ' + c.lee(v) : '');
-    if (c.t === 'escalas') return Object.keys(v).filter(r => v[r] != null).map(r => '• ' + r + ': ' + v[r]).join('\n');
+    if (c.t === 'escalas') return Object.keys(v).filter(r => v[r] != null).map(r => '• ' + r + ': ' + v[r]).join('\n') + (c.calc && c.calc(s) ? '\n' + c.calc(s) : '');
     return String(v || '').trim();
   }
   function resumen() {
