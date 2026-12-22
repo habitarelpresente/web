@@ -57,7 +57,7 @@ window.ficha = function (f) {
         const b = el('button', o); b.type = 'button'; const on = s[c.k].includes(o); b.setAttribute('aria-pressed', on);
         b.addEventListener('click', () => {
           const i = s[c.k].indexOf(o);
-          if (i >= 0) s[c.k].splice(i, 1); else { if (c.maxsel && s[c.k].length >= c.maxsel) { $('fav').textContent = 'Puedes elegir hasta ' + c.maxsel + '. Quita una si quieres cambiarla.'; return } s[c.k].push(o) }
+          if (i >= 0) s[c.k].splice(i, 1); else { if (c.maxsel === 1) s[c.k].length = 0; if (c.maxsel && s[c.k].length >= c.maxsel) { $('fav').textContent = 'Puedes elegir hasta ' + c.maxsel + '. Quita una si quieres cambiarla.'; return } s[c.k].push(o) }
           guarda(); pinta();
         }); g.append(b);
       }
