@@ -113,6 +113,7 @@ window.ficha = function (f) {
     $('fcampos').replaceChildren(...p.campos.map(c => control(c)));
     $('fsig').textContent = s.p < f.pasos.length - 1 ? 'Siguiente: ' + f.pasos[s.p + 1].corto.toLowerCase() : 'Ir al final';
     $('fresumen').replaceChildren(...resumen());
+    if (window.pintaGraf && window.GRAF && GRAF[f.id]) { try { pintaGraf(GRAF[f.id](s), $('fgraf')); $('fasi').hidden = false } catch (e) {} }
     guarda();
   }
   function texto(c, v = s[c.k]) {
@@ -254,6 +255,7 @@ input,textarea{width:100%;min-height:44px;border:1px solid var(--line);border-ra
   <aside class="fres" id="fres" hidden><h2>Lo que llevas</h2><div id="fresumen"></div></aside>
 </section>
 <section class="fin" id="fin"><div class="band">
+  <div id="fasi" hidden><h2>Así queda tu práctica</h2><div class="fgraf" id="fgraf"></div></div>
   <h2 id="ffinh"></h2>
   <div id="ffin"></div>
   <label for="quien">Tu nombre</label>
