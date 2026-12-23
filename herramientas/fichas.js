@@ -147,11 +147,12 @@ window.ficha = function (f) {
   $('quien').value = s.quien; $('quien').addEventListener('input', e => { s.quien = e.target.value; $('aviso').textContent = ''; guarda() });
 
   const datos = () => {
-    const notas = [];
-    for (const p of f.pasos) for (const c of p.campos) { const t = texto(c); if (t) notas.push([c.pdf || c.l, t]) }
-    for (const c of f.fin) { const t = texto(c); if (t) notas.push([c.pdf || c.l, t]) }
+    let g = null; try { g = window.GRAF && GRAF[f.id] ? GRAF[f.id](s) : null } catch (e) { g = null }
+    const notas = [], oc = new Set(g && g.length ? (window.GRAF_OCULTA || {})[f.id] || [] : []);
+    for (const p of f.pasos) for (const c of p.campos) { const t = texto(c); if (t && !oc.has(c.k)) notas.push([c.pdf || c.l, t]) }
+    for (const c of f.fin) { const t = texto(c); if (t && !oc.has(c.k)) notas.push([c.pdf || c.l, t]) }
     const sub = f.sub ? [[f.sub[0], texto(campos.find(c => c.k === f.sub[1]))]] : [];
-    return { nombre: s.quien.trim(), cierre: f.cierre, sub: sub.filter(x => x[1]), notas: sub.length ? notas.filter(n => n[0] !== (campos.find(c => c.k === f.sub[1]) || {}).l) : notas };
+    return { g, nombre: s.quien.trim(), cierre: f.cierre, sub: sub.filter(x => x[1]), notas: sub.length ? notas.filter(n => n[0] !== (campos.find(c => c.k === f.sub[1]) || {}).l) : notas };
   };
   const falta = () => {
     const no = (m, i) => { $('aviso').textContent = m; if (i != null && i !== s.p) { s.p = i; pinta() } return true };
