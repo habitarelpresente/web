@@ -82,7 +82,7 @@ label{display:block;font-weight:600;margin:14px 0 6px}
   <div class="ej" id="ej" hidden><span>Familia inventada, de ejemplo</span><button class="b" type="button" id="fuera">Empezar la mía</button></div>
   <div class="ficha" id="crea" hidden>
    <h3>Primero, represéntala</h3>
-   <label for="fn">Nombre</label><input id="fn" maxlength="24" autocomplete="off">
+   <label for="fn">¿Quién o qué es para ti?</label><input id="fn" maxlength="24" autocomplete="off">
    <p class="et">Forma</p><div class="fl" id="ft" role="group" aria-label="Forma"></div>
    <label for="fk">Tamaño</label><input type="range" id="fk" min="0.65" max="1.4" step="0.05"><div class="ex"><span>Más pequeña</span><span>Más grande</span></div>
    <p class="et">Color</p><div class="col" id="col" role="group" aria-label="Color"></div>
@@ -100,9 +100,8 @@ label{display:block;font-weight:600;margin:14px 0 6px}
    <div class="fl" style="margin-top:14px"><button class="b" type="button" id="asp">Cambiar su aspecto</button><button class="b" type="button" id="quita">Quitar del círculo</button></div>
   </div>
   <div id="lib">
-  <h3>Añadir al círculo</h3>
-  <div class="fl" id="mas"></div>
-  <p class="ay">Elige a quién añades, dale forma y después la colocas. Al tocar una figura sale una bolita dorada: muévela para cambiar hacia dónde mira. Arrastra la mesa de lado a lado para rodear el círculo.</p>
+  <button class="b pri" type="button" id="mas" style="width:100%;min-height:52px">Añadir una figura</button>
+  <p class="ay">Puede ser una persona, un animal, un lugar o algo que sientes. Primero le das forma y nombre, y después la colocas. Al tocar una figura sale una bolita dorada: muévela para cambiar hacia dónde mira. Arrastra la mesa de lado a lado para rodear el círculo.</p>
   <h3 style="margin-top:20px" id="hd">En el círculo</h3>
   <div class="fl" id="dentro"></div>
   <button class="b" type="button" id="verej" style="margin-top:16px">Ver un ejemplo</button>
@@ -162,7 +161,8 @@ footer{background:var(--beige)}footer .band{padding-block:18px 24px;font-size:14
 <li>Acordad que se puede parar en cualquier momento</li></ul>
 <h3>Paso a paso</h3><ol>
 <li>Escribid qué quiere mirar hoy</li>
-<li>Pídele que añada a las personas que siente que forman parte, vivas o muertas. También un símbolo: un miedo, un secreto, una casa, un trabajo</li>
+<li>Pregunta quién o qué necesita estar en el círculo, sin sugerir a nadie. Puede ser una persona viva o muerta, o un símbolo: un miedo, un secreto, una casa</li>
+<li>Que le ponga el nombre con sus propias palabras. Escríbelo tal como lo diga</li>
 <li>Primero representad cada figura: forma, tamaño, color y pelo. Lo que elige ya dice cosas</li>
 <li>Después, que la coloque sin pensarlo mucho: cerca, lejos, de frente, de espaldas</li>
 <li>Guardad el primer momento y preguntad qué siente</li>
@@ -186,7 +186,6 @@ const TIPO={m:'Mujer',h:'Hombre',p:'Persona',n:'Niña o niño',b:'Bebé',s:'Sím
 const ALTO={m:2.1,h:2.16,p:2.12,n:1.52,b:.86,s:.62},alto=f=>ALTO[f.t]*f.k;
 const COL=[['#C99A4B','Mostaza'],['#B0573C','Teja'],['#E6DAC0','Marfil'],['#8A9159','Oliva'],['#4F8088','Azul'],['#6F4C6C','Ciruela'],['#7E1F2B','Granate'],['#5D6870','Gris'],['#2B2E30','Negro']];
 const PELO={c:'Corto',l:'Largo',r:'Recogido',x:'Sin pelo'},PH=[['#4A2C1A','Castaño'],['#1D1714','Negro'],['#C0914E','Rubio'],['#8C4424','Pelirrojo'],['#CFCAC0','Canoso']];
-const MAS=[['Yo','p',0,'c'],['Madre','m',1,'r'],['Padre','h',4,'c'],['Pareja','p',5,'c'],['Hermana','m',3,'l'],['Hermano','h',3,'c'],['Hija','n',1,'l'],['Hijo','n',4,'c'],['Bebé','b',2,'x'],['Abuela','m',5,'r',4],['Abuelo','h',7,'c',4],['Otra persona','p',2,'c'],['Símbolo','s',7,'x']];
 const RAD=5.9,quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let nid=1;const id=()=>Date.now().toString(36)+(nid++);
 const fig=(n,t,c,x,z,r=0,f=false,s='',p='c',h=0,k=1)=>({id:id(),n,t,c,x,z,r,f,s,p,h,k});
@@ -331,7 +330,7 @@ function retrato(m){
 }
 
 /* ---------- lo que se ve ---------- */
-const nom=f=>f.n||(f.t==='b'?'Bebé sin nombre':TIPO[f.t]+' sin nombre');
+const nom=f=>f.n||(f.t==='b'?'Bebé sin nombre':f.t==='s'?'Símbolo sin nombre':'Figura sin nombre');
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
 const desvio=(a,b)=>{const d=Math.atan2(b.x-a.x,b.z-a.z)-a.r;return Math.abs(Math.atan2(Math.sin(d),Math.cos(d)))};
 const enfr=(a,fs,g)=>fs.filter(b=>b!==a&&desvio(a,b)<g).sort((p,q)=>dist(a,p)-dist(a,q));
@@ -377,7 +376,7 @@ function pinta(){
   guarda();dibuja();
 }
 function pintaN(){
-  const f=nueva;if(document.activeElement!==$('fn'))$('fn').value=f.n;$('fn').placeholder=f.t==='b'?'Puede quedarse sin nombre':f.t==='s'?'Un miedo, un secreto, una casa…':'';
+  const f=nueva;if(document.activeElement!==$('fn'))$('fn').value=f.n;$('fn').placeholder=f.t==='b'?'Puede quedarse sin nombre':'Ponle el nombre que quieras';
   [...$('ft').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===f.t));[...$('fp').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===f.p));
   [...$('col').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===f.c));[...$('ph').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===f.h));
   $('ph').hidden=f.p==='x';$('zp').hidden=/[bs]/.test(f.t);$('fk').value=f.k;$('ff').checked=f.f;$('pon').textContent=edita?'Guardar su aspecto':'Colocar en el círculo';
@@ -395,7 +394,7 @@ function pintaM(){
 }
 const avisa=(t,e='av')=>{$(e).textContent=t;clearTimeout(t0);t0=setTimeout(()=>$(e).textContent='',6000)};
 function hueco(){for(let k=0;k<90;k++){const r=1.5+k*.05,a=k*2.4+.6,x=r*Math.sin(a),z=r*Math.cos(a);if(s.figs.every(f=>Math.hypot(f.x-x,f.z-z)>1.35))return[x,z]}return[0,4]}
-MAS.forEach(([n,t,c,p,h=0])=>$('mas').append(bot(n,()=>{if(s.figs.length>=30)return avisa('El círculo está lleno: caben 30 figuras.');crear(fig(/^(Otra persona|Símbolo)$/.test(n)?'':n,t,c,0,0,0,false,'',p,h),false)})));
+$('mas').addEventListener('click',()=>{if(s.figs.length>=30)return avisa('El círculo está lleno: caben 30 figuras.');crear(fig('','p',2,0,0),false)});
 const puntos=(z,L,fn)=>L.forEach(([c,n],i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',n);b.innerHTML='<i style="background:'+c+'"></i>';b.addEventListener('click',()=>{fn(i);pinta()});$(z).append(b)});
 puntos('col',COL,i=>nueva.c=i);puntos('ph',PH,i=>nueva.h=i);
 const opc=(z,O,fn)=>{for(const k in O){const b=bot(O[k],()=>{fn(k);pinta()});b.dataset.k=k;$(z).append(b)}};
@@ -440,7 +439,7 @@ const todo=()=>{CAMP.forEach(k=>$(k).value=s[k]);if(ok)sinc(s.figs,true);pinta()
 $('borra').addEventListener('click',()=>{if(seguro('b','Se borrará todo lo de esta constelación. Pulsa otra vez para confirmar.','av2')){vacia();scrollTo(0,0)}});
 $('fuera').addEventListener('click',vacia);
 $('verej').addEventListener('click',()=>{
-  const q=[fig('Yo','p',0,.3,1.8,3.4),fig('Madre','m',1,-2.7,-.6,-.9),fig('Padre','h',4,3.3,-1.7,2.1),fig('Hermano','h',3,-3.9,1.3,2.3),fig('Abuela','m',5,-4,-2.6,.9,true),fig('El silencio','s',7,.4,-1.3)];
+  const q=[fig('Yo','p',0,.3,1.8,3.4),fig('Mamá','m',1,-2.7,-.6,-.9),fig('Papá','h',4,3.3,-1.7,2.1),fig('Mi hermano','h',3,-3.9,1.3,2.3),fig('La yaya','m',5,-4,-2.6,.9,true),fig('El silencio','s',7,.4,-1.3)];
   Object.assign(q[0],{p:'l',h:0});Object.assign(q[1],{p:'r',h:3});Object.assign(q[2],{h:1});Object.assign(q[3],{k:1.05,h:0});Object.assign(q[4],{p:'r',h:4,k:.92});Object.assign(q[5],{k:1.3});
   s.figs=q;s.ej=true;s.tema=s.tema||'Mi lugar en la familia';const b=copia(q);b[1].r=1.05;b[1].x=-1.7;b[1].z=-.3;b[2].r=-.75;b[2].x=2.4;b[5].x=1.6;b[5].z=-3.9;
   s.moms=[{id:id(),t:'Como está hoy',s:'Me siento en medio, con algo delante que no me deja ver.',c:'Un nudo en la garganta',figs:copia(q),giro:.35},{id:id(),t:'Aparto el silencio',s:'Respiro mejor. Ahora mi madre me ve.',c:'El pecho más suelto',figs:b,giro:.35}];
