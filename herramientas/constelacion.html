@@ -57,6 +57,7 @@ label{display:block;font-weight:600;margin:14px 0 6px}
 .ficha h3{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .dos{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .dos .b{padding-inline:8px}
+.formas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.formas button{padding:0;border:3px solid transparent;border-radius:16px;background:#fffdf7;overflow:hidden;cursor:pointer;min-height:44px}.formas img{display:block;width:100%;aspect-ratio:1;object-fit:contain}.formas [aria-pressed=true]{border-color:var(--pet)}
 .et{font-weight:600;margin:14px 0 6px}.ex{display:flex;justify-content:space-between;font-size:14px;color:var(--mute)}input[type=range]{padding:0;border:0;background:none;accent-color:var(--pet)}
 .col{display:flex;flex-wrap:wrap;gap:4px}
 .col button{width:44px;height:44px;border:0;background:none;padding:6px;cursor:pointer}
@@ -83,7 +84,7 @@ label{display:block;font-weight:600;margin:14px 0 6px}
   <div class="ficha" id="crea" hidden>
    <h3>Primero, represéntala</h3>
    <label for="fn">¿Quién o qué es para ti?</label><input id="fn" maxlength="24" autocomplete="off">
-   <p class="et">Forma</p><div class="fl" id="ft" role="group" aria-label="Forma"></div>
+   <p class="et">Forma</p><div class="formas" id="ft" role="group" aria-label="Forma"></div>
    <label for="fk">Tamaño</label><input type="range" id="fk" min="0.65" max="1.4" step="0.05"><div class="ex"><span>Más pequeña</span><span>Más grande</span></div>
    <p class="et">Color</p><div class="col" id="col" role="group" aria-label="Color"></div>
    <div id="zp"><p class="et">Pelo</p><div class="fl" id="fp" role="group" aria-label="Pelo"></div><div class="col" id="ph" role="group" aria-label="Color del pelo"></div></div>
@@ -398,7 +399,16 @@ $('mas').addEventListener('click',()=>{if(s.figs.length>=30)return avisa('El cí
 const puntos=(z,L,fn)=>L.forEach(([c,n],i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',n);b.innerHTML='<i style="background:'+c+'"></i>';b.addEventListener('click',()=>{fn(i);pinta()});$(z).append(b)});
 puntos('col',COL,i=>nueva.c=i);puntos('ph',PH,i=>nueva.h=i);
 const opc=(z,O,fn)=>{for(const k in O){const b=bot(O[k],()=>{fn(k);pinta()});b.dataset.k=k;$(z).append(b)}};
-opc('ft',TIPO,k=>nueva.t=k);opc('fp',PELO,k=>nueva.p=k);
+/* Las formas se eligen con la vista: son las propias figuras en pequeño, sin palabras (el nombre queda solo para lectores de pantalla) */
+function minis(){
+  const vis=esc.children.filter(o=>!o.isLight&&o.visible),bg=esc.background,fo=esc.fog,c=new THREE.PerspectiveCamera(24,1,.1,60),L={};
+  vis.forEach(o=>o.visible=false);esc.background=new THREE.Color('#fffdf7');esc.fog=null;R3.setPixelRatio(1);R3.setSize(220,220,false);
+  c.position.set(2.1,2.1,5.9);c.lookAt(0,1.04,0);c.updateMatrixWorld();
+  for(const t in TIPO){const g=modelo({t,c:2,f:false,k:t==='s'?1.25:1,p:'x',h:0});g.children.forEach(o=>{if(o.userData.fl)o.visible=false});esc.add(g);R3.render(esc,c);L[t]=R3.domElement.toDataURL('image/png');tira3(g)}
+  vis.forEach(o=>o.visible=true);esc.background=bg;esc.fog=fo;mide();return L;
+}
+{const L=ok?minis():{};for(const k in TIPO){const b=bot(L[k]?'':TIPO[k],()=>{nueva.t=k;pinta()},'');b.dataset.k=k;b.setAttribute('aria-label',TIPO[k]);if(L[k]){const i=new Image();i.src=L[k];i.alt='';b.append(i)}$('ft').append(b)}}
+opc('fp',PELO,k=>nueva.p=k);
 $('fn').addEventListener('input',e=>{nueva.n=e.target.value.trim()});
 $('fk').addEventListener('input',e=>{nueva.k=+e.target.value;pinta()});
 $('ff').addEventListener('change',e=>{nueva.f=e.target.checked;pinta()});
