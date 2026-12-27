@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Constelación familiar · Habitar el presente</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#FAF7EE">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<script>try{const a=JSON.parse(localStorage.getItem('espacio-1')||'[]');if(!localStorage.getItem('espacio-nia')&&!a.includes('constelacion'))location.replace('./')}catch{location.replace('./')}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FAF7EE;--ink:#082E2C;--pet:#0F433F;--oli:#A9AF79;--gold:#DBB985;--beige:#F0EADC;--line:#C8CBBD;--mute:#4f625f;--card:#fffdf7;--err:#963F32;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Poppins,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Georgia,serif;font-weight:400;margin:0;text-wrap:balance;line-height:1.12}
+h2{font-size:28px}h3{font-size:21px}p{margin:0}
+.band{max-width:1240px;margin:0 auto;padding-inline:max(3vw,16px)}
+button,input,textarea,select{font:inherit;color:inherit}
+input,textarea,select{width:100%;min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);padding:9px 12px;font-size:16px}
+label{display:block;font-weight:600;margin:14px 0 6px}
+.b{min-height:44px;padding:6px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+.b[aria-pressed=true]{background:var(--pet);border-color:var(--pet);color:var(--bg)}
+.b:disabled{opacity:.45;cursor:default}
+.pri{background:var(--gold);border-color:var(--gold);font-weight:600;color:var(--ink)}
+.fl{display:flex;flex-wrap:wrap;gap:8px}
+:focus-visible{outline:3px solid #B5792B;outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;padding-top:14px}
+.top img{display:block;height:52px;width:auto;max-width:100%}
+.tit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:8px 32px;align-items:end;padding-block:14px 12px}
+.tit h1{font-size:clamp(32px,4.4vw,46px)}
+.tit label{margin-top:0}
+@media(max-width:760px){.tit{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band top"><img src="cabecera.png" alt="Habitar el presente · Nia Roncero"><div class="fl"><button class="b" id="abreguia" type="button" hidden>Guía para la sesión</button><a class="b" href="./" style="text-decoration:none;color:inherit;display:inline-flex;align-items:center">Volver a mis herramientas</a></div></header>
+<section class="band tit"><h1>Tu constelación</h1>
+<div><label for="tema">¿Qué quieres mirar hoy?</label><input id="tema" maxlength="140" placeholder="Por ejemplo: mi lugar en la familia"></div></section>
+<style>
+.mesa{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:12px 24px;align-items:start;padding-bottom:28px}
+.esc{position:sticky;top:0;z-index:2;background:var(--bg);padding-block:6px}
+#st{position:relative;height:clamp(380px,66vh,640px);border-radius:24px;overflow:hidden;background:linear-gradient(#f4ecd9,#e2dcc4);touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+#st canvas{display:block;width:100%;height:100%}
+#rot span{position:absolute;left:0;top:0;pointer-events:none;background:var(--card);border-radius:999px;padding:1px 10px;font-size:14px;font-weight:600;white-space:nowrap;box-shadow:0 1px 3px #082e2c40}
+#rot .on{background:var(--gold)}
+#ojos{position:absolute;left:12px;right:12px;bottom:12px;background:var(--pet);color:var(--bg);border-radius:16px;padding:10px 16px;pointer-events:none}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.bar .pri{margin-left:auto}
+.pan h3{margin-bottom:10px}
+.ficha{background:var(--beige);border-radius:20px;padding:18px;margin-bottom:18px}
+.ficha h3{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dos .b{padding-inline:8px}
+.col{display:flex;gap:4px}
+.col button{width:44px;height:44px;border:0;background:none;padding:6px;cursor:pointer}
+.col i{display:block;width:100%;height:100%;border-radius:50%}
+.col [aria-pressed=true] i{box-shadow:0 0 0 2px var(--beige),0 0 0 5px var(--ink)}
+.chk{display:flex;gap:10px;align-items:center;font-weight:400;min-height:44px}
+.chk input{width:22px;height:22px;min-height:0;flex:none;accent-color:var(--pet)}
+.ay{color:var(--mute);font-size:14px;margin-top:8px}
+.ej{background:var(--gold);border-radius:14px;padding:8px 14px;margin-bottom:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+@media(max-width:800px){.mesa{grid-template-columns:minmax(0,1fr)}#st{height:min(40vh,440px);min-height:240px}.bar .b{padding-inline:12px;font-size:14px}.bar .pri{margin-left:0;flex:1 1 auto}}
+@media(max-height:560px){.esc{position:static}}
+</style>
+<main class="band mesa" id="mesa">
+ <div class="esc">
+  <div id="st" tabindex="0" role="application" aria-label="Círculo con las figuras. Con una figura elegida, muévela con las flechas y gírala con las teclas A y D."><div id="rot"></div><p id="ojos" hidden></p></div>
+  <div class="bar">
+   <button class="b" type="button" id="v1">De frente</button><button class="b" type="button" id="v2">Desde arriba</button><button class="b" type="button" id="v3">Con sus ojos</button><button class="b" type="button" id="des">Deshacer</button>
+   <button class="b pri" type="button" id="foto">Guardar este momento</button>
+  </div>
+  <p id="av" role="status" class="ay" style="min-height:22px"></p>
+ </div>
+ <div class="pan">
+  <div class="ej" id="ej" hidden><span>Familia inventada, de ejemplo</span><button class="b" type="button" id="fuera">Empezar la mía</button></div>
+  <div class="ficha" id="ficha" hidden>
+   <h3><span id="ftit"></span><button class="b" type="button" id="cierra">Listo</button></h3>
+   <label for="fn">Nombre</label><input id="fn" maxlength="24" autocomplete="off">
+   <label for="fm">Hacia dónde mira</label>
+   <div class="dos"><button class="b" type="button" id="gi">↺ Girar</button><button class="b" type="button" id="gd">Girar ↻</button></div>
+   <select id="fm" style="margin-top:8px"></select>
+   <label for="fs">¿Qué siente desde este lugar?</label><textarea id="fs" rows="2" maxlength="300"></textarea>
+   <label for="ft">Figura</label><select id="ft"></select>
+   <div class="col" id="col" role="group" aria-label="Color" style="margin-top:8px"></div>
+   <label class="chk"><input type="checkbox" id="ff">Ha muerto</label>
+   <button class="b" type="button" id="quita">Quitar del círculo</button>
+  </div>
+  <h3>Añadir al círculo</h3>
+  <div class="fl" id="mas"></div>
+  <p class="ay">Arrastra cada figura a su sitio. Al tocarla sale un punto dorado: muévelo para cambiar hacia dónde mira. Arrastra el fondo de lado a lado para rodear el círculo.</p>
+  <h3 style="margin-top:20px">En el círculo</h3>
+  <div class="fl" id="dentro"></div>
+  <button class="b" type="button" id="verej" style="margin-top:16px">Ver un ejemplo</button>
+ </div>
+</main>
+<style>
+.mom{background:var(--pet);color:var(--bg)}
+.mom .band{padding-block:32px 36px}
+.tira{display:flex;gap:12px;overflow-x:auto;padding:14px 4px 8px;scroll-snap-type:x proximity}
+.tira button{flex:none;width:190px;scroll-snap-align:start;border:3px solid transparent;border-radius:18px;background:#1c5650;color:var(--bg);padding:0;overflow:hidden;cursor:pointer;text-align:left}
+.tira img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
+.tira span{display:block;padding:6px 12px 8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tira [aria-pressed=true]{border-color:var(--gold)}
+.det{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 36px;margin-top:12px}
+.det ul{margin:10px 0 0;padding-left:20px}.det li{margin:5px 0}
+.mom .b{background:none;color:var(--bg);border-color:var(--oli)}
+.mom .suave{font-size:14px;margin-top:10px;color:#dfe3c6}
+@media(max-width:760px){.det{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="mom" id="mom"><div class="band"><h2>Los momentos</h2>
+ <p id="sinm">Cuando la imagen se parezca a lo que sientes, pulsa «Guardar este momento». Después mueve algo y guarda otro: aquí podrás compararlos.</p>
+ <div class="tira" id="tira"></div>
+ <div class="det" id="det" hidden>
+  <div><label for="mt">Nombre del momento</label><input id="mt" maxlength="60">
+   <label for="ms">¿Qué sientes al mirarlo?</label><textarea id="ms" rows="3" maxlength="600"></textarea>
+   <label for="mc">¿Dónde lo notas en el cuerpo?</label><input id="mc" maxlength="160">
+   <div class="fl" style="margin-top:16px"><button class="b" type="button" id="mv">Volver a esta colocación</button><button class="b" type="button" id="mr">Ver todo el recorrido</button><button class="b" type="button" id="mb">Borrar momento</button></div></div>
+  <div><h3 style="margin-top:14px">Lo que se ve en la colocación</h3><ul id="obs"></ul><p class="suave">Es solo una descripción de la imagen. Lo que significa lo dices tú.</p></div>
+ </div></div></section>
+<style>
+.cie .band{padding-block:32px 40px}
+.cie .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 36px}
+.cie .fin{margin-top:20px;align-items:center}
+@media(max-width:760px){.cie .g{grid-template-columns:minmax(0,1fr)}}
+dialog{border:0;border-radius:24px;background:var(--bg);color:var(--ink);padding:24px;width:min(680px,calc(100% - 24px));max-height:88vh;overflow:auto}
+dialog::backdrop{background:#082e2cb0}
+dialog h3{margin-top:22px}dialog ul,dialog ol{margin:8px 0 0;padding-left:22px}dialog li{margin:6px 0}
+dialog .x{position:sticky;top:0;float:right}
+footer{background:var(--beige)}footer .band{padding-block:18px 24px;font-size:14px;color:var(--mute)}
+</style>
+<section class="cie"><div class="band"><h2>Lo que te llevas</h2>
+ <div class="g">
+ <div><label for="c1">¿Qué ves ahora que antes no veías?</label><textarea id="c1" rows="3" maxlength="800"></textarea></div>
+ <div><label for="c2">¿Qué movimiento te ha cambiado algo?</label><textarea id="c2" rows="3" maxlength="800"></textarea></div>
+ <div><label for="c3">¿Qué pequeño paso quieres dar?</label><textarea id="c3" rows="3" maxlength="800"></textarea></div>
+ <div><label for="quien">Tu nombre</label><input id="quien" maxlength="40" autocomplete="off"></div></div>
+ <div class="fl fin"><button class="b pri" type="button" id="pdf">Descargar en PDF</button><button class="b" type="button" id="borra">Empezar de nuevo</button></div>
+ <p id="av2" role="status" class="ay" style="min-height:22px"></p>
+ <p class="ay">Todo se guarda solo en este dispositivo. Nadie más lo ve si no compartes el PDF.</p>
+</div></section>
+<dialog id="guia" aria-labelledby="gt"><button class="b x" type="button" id="cg">Cerrar</button><h2 id="gt">Guía para la sesión</h2>
+<h3>Antes de empezar</h3><ul>
+<li>Es una práctica para hacer juntos y en directo, durante la sesión</li>
+<li>Comparte tu pantalla y mueve cada figura donde te vaya diciendo tu cliente. Si tu programa de videollamada lo permite, cédele el control para que las mueva con su mano</li>
+<li>Tú apuntas lo que va sintiendo, con sus palabras</li>
+<li>Acordad que se puede parar en cualquier momento</li></ul>
+<h3>Paso a paso</h3><ol>
+<li>Escribid qué quiere mirar hoy</li>
+<li>Pídele que añada a las personas que siente que forman parte, vivas o muertas. También un símbolo: un miedo, un secreto, una casa, un trabajo</li>
+<li>Que las coloque sin pensarlo mucho: cerca, lejos, de frente, de espaldas</li>
+<li>Guardad el primer momento y preguntad qué siente</li>
+<li>Entrad en «Con sus ojos» con una o dos figuras</li>
+<li>Haced un solo cambio cada vez, guardad y comparad</li>
+<li>Cerrad con «Lo que te llevas» y descargad el PDF</li></ol>
+<h3>Preguntas que abren</h3><ul>
+<li>¿Qué es lo primero que ves?</li><li>¿A quién mira cada figura? ¿A quién no ve nadie?</li><li>¿Falta alguien?</li><li>¿Qué distancia te gustaría que hubiera aquí?</li><li>Si esta figura pudiera decir una frase, ¿cuál sería?</li><li>¿Qué pasa en tu cuerpo al mover esto?</li></ul>
+<h3>Para cuidar</h3><ul>
+<li>La imagen muestra cómo lo vive hoy esa persona. No demuestra hechos del pasado ni lo que sienten los demás</li>
+<li>Las conclusiones las pone quien consulta</li>
+<li>Si aparece mucho malestar, miedo o violencia, parad la práctica. Volved a la respiración y a la sala, y valorad si necesita apoyo psicológico</li>
+<li>No es una terapia ni la sustituye</li></ul></dialog>
+<footer><div class="band">Nia Roncero · Habitar el presente · habitarelpresente.com · @nia.roncero · <a href="../privacidad.html" style="color:inherit">Privacidad</a></div></footer>
+<script src="three.min.js?v=1"></script>
+<script src="jspdf.umd.min.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),KEY='constelacion-1';
+const TIPO={m:'Mujer',h:'Hombre',p:'Persona',n:'Niña o niño',b:'Bebé',s:'Símbolo'};
+const ALTO={m:2,h:2.12,p:2.05,n:1.4,b:.85,s:.95};
+const COL=[['#DBB985','Dorado'],['#C4745A','Teja'],['#F3EBD8','Marfil'],['#A9AF79','Oliva'],['#7FA7A3','Agua'],['#8A6A86','Ciruela']];
+const MAS=[['Yo','p',0],['Madre','m',1],['Padre','h',4],['Pareja','p',5],['Hermana','m',3],['Hermano','h',3],['Hija','n',1],['Hijo','n',4],['Bebé','b',2],['Abuela','m',5],['Abuelo','h',2],['Otra persona','p',2],['Símbolo','s',5]];
+const RAD=5.9,quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let nid=1;const id=()=>Date.now().toString(36)+(nid++);
+const fig=(n,t,c,x,z,r=0,f=false,s='')=>({id:id(),n,t,c,x,z,r,f,s});
+const nuevo=()=>({tema:'',quien:'',c1:'',c2:'',c3:'',ej:false,figs:[fig('Yo','p',0,0,0)],moms:[]});
+const copia=o=>JSON.parse(JSON.stringify(o));
+let s=nuevo(),sel=null,mira=null,vista='frente',atras=[],giro=.35,look=0,fotos={},t0=0;
+
+/* ---------- escena ---------- */
+let R3,esc,cam,ok=true;const piezas=new Map();let halo,punto;
+const mat=(c,o=1)=>new THREE.MeshPhongMaterial({color:c,shininess:18,specular:0x332a18,transparent:o<1,opacity:o});
+try{
+  R3=new THREE.WebGLRenderer({antialias:true,alpha:true});
+  R3.shadowMap.enabled=true;R3.shadowMap.type=THREE.PCFSoftShadowMap;$('st').prepend(R3.domElement);
+  esc=new THREE.Scene();cam=new THREE.PerspectiveCamera(34,1,.05,80);
+  esc.add(new THREE.HemisphereLight(0xfff6e4,0x8d8a6a,.66));
+  const sol=new THREE.DirectionalLight(0xfff0d2,.62);sol.position.set(-6,11,5);sol.castShadow=true;
+  sol.shadow.mapSize.set(1024,1024);Object.assign(sol.shadow.camera,{left:-8,right:8,top:8,bottom:-8,near:1,far:28});sol.shadow.radius=4;sol.shadow.bias=-.002;esc.add(sol);
+  const disco=(r,h,c,x,y,z)=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r+.05,h,96),mat(c));m.position.set(x,y,z);m.receiveShadow=true;esc.add(m)};
+  disco(6.75,.12,'#A9AF79',.45,-.2,-.35);disco(6.45,.14,'#0F433F',0,-.07,0);
+  for(const r of [2.1,4.2]){const a=new THREE.Mesh(new THREE.RingGeometry(r-.012,r+.012,96),new THREE.MeshBasicMaterial({color:'#5E8580'}));a.rotation.x=-Math.PI/2;a.position.y=.006;esc.add(a)}
+  halo=new THREE.Mesh(new THREE.RingGeometry(.62,.72,48),new THREE.MeshBasicMaterial({color:'#DBB985'}));halo.rotation.x=-Math.PI/2;halo.position.y=.012;esc.add(halo);
+  punto=new THREE.Mesh(new THREE.SphereGeometry(.17,20,14),new THREE.MeshBasicMaterial({color:'#F2C97F'}));esc.add(punto);
+}catch(e){ok=false;$('st').textContent='Este navegador no puede mostrar las figuras en 3D. Prueba con Chrome o Safari actualizados.';$('st').style.padding='24px'}
+
+const torno=p=>new THREE.LatheGeometry(p.map(([x,y])=>new THREE.Vector2(x,y)),36);
+const PERF={m:[[0,0],[.5,0],[.52,.05],[.44,.4],[.27,.95],[.25,1.15],[.27,1.28],[.16,1.42],[0,1.44]],h:[[0,0],[.36,0],[.38,.05],[.37,.5],[.4,1.1],[.38,1.3],[.22,1.46],[0,1.48]],p:[[0,0],[.42,0],[.44,.05],[.38,.5],[.32,1],[.31,1.24],[.18,1.42],[0,1.44]]};
+function modelo(f){
+  const g=new THREE.Group(),o=f.f?.5:1,c=mat(COL[f.c][0],o),piel=mat('#E9CFA6',o),osc=mat('#082E2C',o);
+  const pon=(geo,m,x,y,z)=>{const e=new THREE.Mesh(geo,m);e.position.set(x,y,z);e.castShadow=!f.f;g.add(e);return e};
+  if(f.t==='s'){const e=pon(new THREE.DodecahedronGeometry(.48,0),c,0,.46,0);e.rotation.set(.4,.3,.2)}
+  else{
+    const k=f.t==='n'?.67:1,b=f.t==='b';let y,r;
+    if(b){const e=pon(new THREE.SphereGeometry(.33,28,20),c,0,.3,0);e.scale.set(1,.95,.9);y=.66;r=.2}
+    else{const e=pon(torno(PERF[f.t]||PERF.p),c,0,0,0);e.scale.setScalar(k);y=(f.t==='h'?1.78:1.72)*k;r=f.t==='n'?.27:.33}
+    pon(new THREE.SphereGeometry(r,32,24),piel,0,y,0);
+    for(const x of [-1,1])pon(new THREE.SphereGeometry(r*.18,12,10),osc,x*r*.36,y+r*.12,r*.92);
+    pon(new THREE.SphereGeometry(r*.15,10,8),mat('#D3A877',o),0,y-r*.08,r*.99);
+  }
+  const fl=new THREE.Mesh(new THREE.CircleGeometry(.27,3),new THREE.MeshBasicMaterial({color:'#FAF7EE'}));
+  fl.rotation.set(-Math.PI/2,0,-Math.PI/2);fl.position.set(0,.015,.72);if(f.t!=='s')g.add(fl);
+  if(f.f){const a=new THREE.Mesh(new THREE.RingGeometry(.5,.56,40),new THREE.MeshBasicMaterial({color:'#FAF7EE'}));a.rotation.x=-Math.PI/2;a.position.y=.01;g.add(a)}
+  return g;
+}
+const tira3=g=>{esc.remove(g);g.traverse(e=>{e.geometry&&e.geometry.dispose();e.material&&e.material.dispose()})};
+function sinc(figs,salto){
+  for(const [i,p] of piezas)if(!figs.some(f=>f.id===i)){tira3(p.g);p.l.remove();piezas.delete(i)}
+  for(const f of figs){
+    const k=[f.t,f.c,f.f].join();let p=piezas.get(f.id);
+    if(!p){const l=document.createElement('span');$('rot').append(l);p={l,x:f.x,z:f.z,r:f.r};piezas.set(f.id,p)}
+    if(p.k!==k){if(p.g)tira3(p.g);p.g=modelo(f);p.k=k;esc.add(p.g)}
+    p.f=f;p.l.textContent=f.n;p.l.hidden=!f.n;p.l.className=f.id===sel?'on':'';
+    if(salto){p.x=f.x;p.z=f.z;p.r=f.r}
+  }
+}
+const camara=(c,asp,v,th)=>{
+  c.aspect=asp;c.up.set(0,1,0);
+  const vh=Math.tan(17*Math.PI/180),el=v==='arriba'?1.5:.62,d=Math.max(7.7/(vh*asp),(v==='arriba'?7.1:5.5)/vh)+(v==='arriba'?0:1.5);
+  c.fov=34;const a=v==='arriba'?0:th;
+  c.position.set(Math.sin(a)*Math.cos(el)*d,Math.sin(el)*d,Math.cos(a)*Math.cos(el)*d);c.lookAt(0,v==='arriba'?0:.7,0);c.updateProjectionMatrix();c.updateMatrixWorld();
+};
+const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+let pide=0;const dibuja=()=>{if(ok&&!pide)pide=requestAnimationFrame(cuadro)};
+function cuadro(){
+  pide=0;const W=$('st').clientWidth,H=$('st').clientHeight;if(!W||!H)return;
+  let mov=false;
+  for(const p of piezas.values()){
+    const q=quieto?1:.13,f=p.f;let dr=Math.atan2(Math.sin(f.r-p.r),Math.cos(f.r-p.r));
+    if(Math.abs(f.x-p.x)+Math.abs(f.z-p.z)+Math.abs(dr)>.004){p.x+=(f.x-p.x)*q;p.z+=(f.z-p.z)*q;p.r+=dr*q;mov=true}else{p.x=f.x;p.z=f.z;p.r=f.r}
+    p.g.position.set(p.x,0,p.z);p.g.rotation.y=p.r;p.g.visible=true;
+  }
+  const ps=piezas.get(sel),ojos=vista==='ojos'&&ps;
+  if(ojos){const h=ALTO[ps.f.t]*.86,a=ps.r+look;cam.fov=W<H*1.2?72:58;cam.aspect=W/H;cam.up.set(0,1,0);cam.position.set(ps.x,h,ps.z);cam.lookAt(ps.x+Math.sin(a),h-.1,ps.z+Math.cos(a));cam.updateProjectionMatrix();cam.updateMatrixWorld();ps.g.visible=false}
+  else camara(cam,W/H,vista,giro);
+  halo.visible=punto.visible=!!ps&&!ojos;
+  if(ps){halo.position.x=ps.x;halo.position.z=ps.z;punto.position.set(ps.x+Math.sin(ps.r)*1.5,.17,ps.z+Math.cos(ps.r)*1.5)}
+  R3.render(esc,cam);
+  for(const p of piezas.values()){
+    const v=V(p.x,ALTO[p.f.t]+.12,p.z).project(cam),o=v.z>1||Math.abs(v.x)>1||(ojos&&p===ps)||!p.f.n;p.l.hidden=o;
+    if(!o)p.l.style.transform=`translate(${(v.x+1)*W/2}px,${Math.max(26,(1-v.y)*H/2)}px) translate(-50%,-100%)`;
+  }
+  if(mov)dibuja();
+}
+const mide=()=>{if(!ok)return;const W=$('st').clientWidth,H=$('st').clientHeight;if(!W||!H)return;R3.setPixelRatio(Math.min(devicePixelRatio,2));R3.setSize(W,H,false);pide&&cancelAnimationFrame(pide);pide=0;cuadro()};
+const ro=new ResizeObserver(mide);ro.observe($('st'));
+
+/* imagen fija de un momento, con nombres */
+function retrato(m){
+  if(!ok)return '';if(fotos[m.id])return fotos[m.id];
+  const W=900,H=600,vis=[...piezas.values()].map(p=>p.g);vis.forEach(g=>g.visible=false);halo.visible=punto.visible=false;
+  const gs=m.figs.map(f=>{const g=modelo(f);g.position.set(f.x,0,f.z);g.rotation.y=f.r;esc.add(g);return g});
+  const c=new THREE.PerspectiveCamera(34,1.5,.1,80);camara(c,1.5,'frente',m.giro);
+  R3.setPixelRatio(1);R3.setSize(W,H,false);R3.render(esc,c);
+  const l=document.createElement('canvas');l.width=W;l.height=H;const x=l.getContext('2d');
+  x.fillStyle='#EFE8D4';x.fillRect(0,0,W,H);x.drawImage(R3.domElement,0,0,W,H);
+  x.font='600 21px Poppins,Arial';x.textAlign='center';x.textBaseline='middle';
+  for(const f of m.figs)if(f.n){const v=V(f.x,ALTO[f.t]+.12,f.z).project(c),w=x.measureText(f.n).width+22,X=Math.min(W-w/2,Math.max(w/2,(v.x+1)*W/2)),Y=(1-v.y)*H/2-17;x.fillStyle='#fffdf7';x.beginPath();x.arc(X-w/2+15,Y,15,Math.PI/2,Math.PI*1.5);x.arc(X+w/2-15,Y,15,-Math.PI/2,Math.PI/2);x.fill();x.fillStyle='#082E2C';x.fillText(f.n,X,Y+1)}
+  gs.forEach(tira3);mide();
+  return fotos[m.id]=l.toDataURL('image/jpeg',.86);
+}
+
+/* ---------- lo que se ve ---------- */
+const nom=f=>f.n||(f.t==='b'?'Bebé sin nombre':TIPO[f.t]+' sin nombre');
+const dist=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
+const desvio=(a,b)=>{const d=Math.atan2(b.x-a.x,b.z-a.z)-a.r;return Math.abs(Math.atan2(Math.sin(d),Math.cos(d)))};
+const enfr=(a,fs,g)=>fs.filter(b=>b!==a&&desvio(a,b)<g).sort((p,q)=>dist(a,p)-dist(a,q));
+function observa(fs,ant){
+  const o=[],per=fs.filter(f=>f.t!=='s');
+  for(const f of per){
+    const d=enfr(f,fs,.38);
+    if(d.length)o.push(nom(f)+' mira hacia '+nom(d[0]));
+    else if(fs.length>1&&!enfr(f,fs,1.05).length)o.push(nom(f)+' no tiene a nadie delante');
+  }
+  for(const f of per)if(per.length>2&&!per.some(p=>p!==f&&enfr(p,fs,1.05).includes(f)))o.push(nom(f)+' queda fuera de la mirada de los demás');
+  const par=[];fs.forEach((a,i)=>fs.slice(i+1).forEach(b=>par.push([dist(a,b),a,b])));par.sort((a,b)=>a[0]-b[0]);
+  if(par.length>2){const p=par[0],u=par[par.length-1];o.push('Más cerca: '+nom(p[1])+' y '+nom(p[2]),'Más lejos: '+nom(u[1])+' y '+nom(u[2]))}
+  if(ant){
+    const y=fs[0],ya=y&&ant.find(f=>f.id===y.id);
+    if(ya)for(const f of fs.slice(1)){const a=ant.find(k=>k.id===f.id);if(a){const d=dist(y,f)-dist(ya,a);if(Math.abs(d)>.7)o.push('Respecto al momento anterior, '+nom(y)+' y '+nom(f)+' están más '+(d<0?'cerca':'lejos'))}}
+    fs.filter(f=>!ant.some(a=>a.id===f.id)).forEach(f=>o.push('Se ha añadido: '+nom(f)));
+    ant.filter(f=>!fs.some(a=>a.id===f.id)).forEach(f=>o.push('Ya no está: '+nom(f)));
+  }
+  return o.length?o:['Todavía hay una sola figura'];
+}
+
+/* ---------- interfaz ---------- */
+const guarda=()=>{try{localStorage.setItem(KEY,JSON.stringify(s))}catch{}};
+const elegida=()=>s.figs.find(f=>f.id===sel);
+const marca=()=>{atras.push(JSON.stringify(s.figs));if(atras.length>50)atras.shift()};
+const cambia=fn=>{marca();fn();pinta()};
+const bot=(t,fn,cl='b')=>{const b=document.createElement('button');b.type='button';b.className=cl;b.textContent=t;b.addEventListener('click',fn);return b};
+function pinta(){
+  const f=elegida();if(!f){sel=null;if(vista==='ojos')vista='frente'}
+  if(ok)sinc(s.figs);
+  $('v1').setAttribute('aria-pressed',vista==='frente');$('v2').setAttribute('aria-pressed',vista==='arriba');$('v3').setAttribute('aria-pressed',vista==='ojos');
+  $('des').disabled=!atras.length;$('ej').hidden=!s.ej;$('verej').hidden=s.ej||s.figs.length>1||s.moms.length>0;
+  $('ficha').hidden=!f;
+  if(f){
+    $('ftit').textContent=nom(f);if(document.activeElement!==$('fn'))$('fn').value=f.n;if(document.activeElement!==$('fs'))$('fs').value=f.s;
+    $('fn').placeholder=f.t==='b'?'Puede quedarse sin nombre':'';$('ft').value=f.t;$('ff').checked=f.f;
+    [...$('col').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===f.c));
+    $('fm').replaceChildren(new Option('Mirar a alguien…',''),...s.figs.filter(g=>g!==f).map(g=>new Option('Mirar a '+nom(g),g.id)),new Option('Mirar al centro','0'),new Option('Mirar hacia fuera','1'));
+  }
+  $('ojos').hidden=vista!=='ojos';
+  if(vista==='ojos'&&f){const v=enfr(f,s.figs,.75).map(nom);$('ojos').textContent='Estás en el lugar de '+nom(f)+'. '+(v.length?'Delante: '+v.join(', ')+'.':'No hay nadie delante.')}
+  $('dentro').replaceChildren(...s.figs.map(g=>{const b=bot(nom(g),()=>{elige(sel===g.id?null:g.id)});b.setAttribute('aria-pressed',g.id===sel);return b}));
+  guarda();dibuja();
+}
+function elige(i){sel=i;look=0;if(i&&document.activeElement instanceof HTMLElement&&/fn|fs/.test(document.activeElement.id))document.activeElement.blur();pinta()}
+function pintaM(){
+  if(!s.moms.some(m=>m.id===mira))mira=s.moms.length?s.moms[s.moms.length-1].id:null;
+  $('sinm').hidden=s.moms.length>0;$('det').hidden=!mira;
+  $('tira').replaceChildren(...s.moms.map(m=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed',m.id===mira);const i=new Image();i.src=retrato(m);i.alt='';const t=document.createElement('span');t.textContent=m.t;b.append(i,t);b.addEventListener('click',()=>{mira=m.id;pintaM()});return b}));
+  const k=s.moms.findIndex(m=>m.id===mira),m=s.moms[k];
+  if(m){$('mt').value=m.t;$('ms').value=m.s;$('mc').value=m.c;$('mr').hidden=s.moms.length<2;
+    $('obs').replaceChildren(...observa(m.figs,k?s.moms[k-1].figs:null).map(t=>{const l=document.createElement('li');l.textContent=t;return l}))}
+  guarda();
+}
+const avisa=(t,e='av')=>{$(e).textContent=t;clearTimeout(t0);t0=setTimeout(()=>$(e).textContent='',6000)};
+function hueco(){for(let k=0;k<90;k++){const r=1.5+k*.05,a=k*2.4+.6,x=r*Math.sin(a),z=r*Math.cos(a);if(s.figs.every(f=>Math.hypot(f.x-x,f.z-z)>1.35))return[x,z]}return[0,4]}
+MAS.forEach(([n,t,c])=>$('mas').append(bot(n,()=>{if(s.figs.length>=30)return avisa('El círculo está lleno: caben 30 figuras.');const [x,z]=hueco(),q=/^(Otra persona|Símbolo|Bebé)$/.test(n)?(n==='Bebé'?'Bebé':''):n;cambia(()=>{const f=fig(q,t,c,x,z);s.figs.push(f);sel=f.id;look=0;if(vista==='ojos')vista='frente'})})));
+COL.forEach(([c,n],i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',n);b.innerHTML='<i style="background:'+c+'"></i>';b.addEventListener('click',()=>cambia(()=>elegida().c=i));$('col').append(b)});
+for(const k in TIPO)$('ft').add(new Option(TIPO[k],k));
+$('fn').addEventListener('input',e=>{elegida().n=e.target.value.trim();pinta()});
+$('fs').addEventListener('input',e=>{elegida().s=e.target.value;guarda()});
+$('ft').addEventListener('change',e=>cambia(()=>elegida().t=e.target.value));
+$('ff').addEventListener('change',e=>cambia(()=>elegida().f=e.target.checked));
+$('fm').addEventListener('change',e=>{const f=elegida(),v=e.target.value;if(!v)return;const g=s.figs.find(q=>q.id===v)||{x:0,z:0};cambia(()=>{let dx=g.x-f.x,dz=g.z-f.z;if(Math.hypot(dx,dz)<.01)dz=1;f.r=Math.atan2(dx,dz)+(v==='1'?Math.PI:0)})});
+const gira=d=>cambia(()=>elegida().r+=d);
+$('gi').addEventListener('click',()=>gira(-Math.PI/6));$('gd').addEventListener('click',()=>gira(Math.PI/6));
+$('cierra').addEventListener('click',()=>elige(null));
+$('quita').addEventListener('click',()=>{cambia(()=>s.figs=s.figs.filter(f=>f.id!==sel));avisa('Figura quitada. Puedes recuperarla con «Deshacer».')});
+$('v1').addEventListener('click',()=>{vista='frente';giro=.35;pinta()});$('v2').addEventListener('click',()=>{vista='arriba';pinta()});
+$('v3').addEventListener('click',()=>{if(!elegida())return avisa('Primero toca la figura desde la que quieres mirar.');vista='ojos';look=0;pinta()});
+$('des').addEventListener('click',()=>{if(!atras.length)return;s.figs=JSON.parse(atras.pop());pinta()});
+$('foto').addEventListener('click',()=>{
+  if(s.moms.length>=12)return avisa('Ya hay 12 momentos. Borra alguno para guardar otro.');
+  const m={id:id(),t:s.moms.length?'Momento '+(s.moms.length+1):'Como está hoy',s:'',c:'',figs:copia(s.figs),giro:vista==='arriba'?0:giro};
+  while(s.moms.some(k=>k.t===m.t))m.t+=' bis';
+  s.moms.push(m);mira=m.id;pintaM();pinta();$('mom').scrollIntoView({behavior:quieto?'auto':'smooth'});
+});
+const mom=()=>s.moms.find(m=>m.id===mira);
+$('mt').addEventListener('input',e=>{const m=mom();m.t=e.target.value||'Momento';$('tira').children[s.moms.indexOf(m)].lastChild.textContent=m.t;guarda()});
+$('ms').addEventListener('input',e=>{mom().s=e.target.value;guarda()});$('mc').addEventListener('input',e=>{mom().c=e.target.value;guarda()});
+const alaMesa=()=>$('mesa').scrollIntoView({behavior:quieto?'auto':'smooth'});
+$('mv').addEventListener('click',()=>{const m=mom();vista='frente';giro=m.giro;cambia(()=>{s.figs=copia(m.figs);sel=null});alaMesa();avisa('Has vuelto a «'+m.t+'». Con «Deshacer» recuperas lo que tenías.')});
+let rec=0;
+$('mr').addEventListener('click',()=>{clearTimeout(rec);marca();vista='frente';sel=null;alaMesa();let k=0;const pasa=()=>{const m=s.moms[k++];if(!m)return;s.figs=copia(m.figs);giro=m.giro;pinta();avisa(m.t);rec=setTimeout(pasa,2600)};rec=setTimeout(pasa,500)});
+const doble={};const seguro=(k,t,e)=>{if(Date.now()-(doble[k]||0)<5000){doble[k]=0;return true}doble[k]=Date.now();avisa(t,e);return false};
+$('mb').addEventListener('click',()=>{const b=$('mb');if(b.dataset.s!==mira){b.dataset.s=mira;b.textContent='Pulsa otra vez para borrar';setTimeout(()=>{b.dataset.s='';b.textContent='Borrar momento'},4000);return}b.dataset.s='';b.textContent='Borrar momento';s.moms=s.moms.filter(m=>m.id!==mira);pintaM();pinta()});
+const CAMP=['tema','quien','c1','c2','c3'];
+CAMP.forEach(k=>$(k).addEventListener('input',e=>{s[k]=e.target.value;guarda()}));
+const vacia=()=>{clearTimeout(rec);s=nuevo();sel=mira=null;atras=[];fotos={};vista='frente';giro=.35;todo()};
+const todo=()=>{CAMP.forEach(k=>$(k).value=s[k]);if(ok)sinc(s.figs,true);pinta();pintaM()};
+$('borra').addEventListener('click',()=>{if(seguro('b','Se borrará todo lo de esta constelación. Pulsa otra vez para confirmar.','av2')){vacia();scrollTo(0,0)}});
+$('fuera').addEventListener('click',vacia);
+$('verej').addEventListener('click',()=>{
+  const q=[fig('Yo','p',0,.3,1.8,3.4),fig('Madre','m',1,-2.7,-.6,-.9),fig('Padre','h',4,3.3,-1.7,2.1),fig('Hermano','h',3,-3.9,1.3,2.3),fig('Abuela','m',5,-4,-2.6,.9,true),fig('El silencio','s',5,.4,-1.3)];
+  s.figs=q;s.ej=true;s.tema=s.tema||'Mi lugar en la familia';const b=copia(q);b[1].r=1.05;b[1].x=-1.7;b[1].z=-.3;b[2].r=-.75;b[2].x=2.4;b[5].x=1.6;b[5].z=-3.9;
+  s.moms=[{id:id(),t:'Como está hoy',s:'Me siento en medio, con algo delante que no me deja ver.',c:'Un nudo en la garganta',figs:copia(q),giro:.35},{id:id(),t:'Aparto el silencio',s:'Respiro mejor. Ahora mi madre me ve.',c:'El pecho más suelto',figs:b,giro:.35}];
+  mira=null;atras=[];todo();
+});
+$('abreguia').addEventListener('click',()=>$('guia').showModal());$('cg').addEventListener('click',()=>$('guia').close());
+
+/* ---------- mover con el dedo o el ratón ---------- */
+if(ok){
+  const st=$('st'),ray=new THREE.Raycaster(),suelo=new THREE.Plane(V(0,1,0),0);let ar=null;
+  const pos=e=>{const b=st.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top,b.width,b.height]};
+  const alSuelo=([x,y,w,h])=>{ray.setFromCamera({x:x/w*2-1,y:1-y/h*2},cam);return ray.ray.intersectPlane(suelo,V(0,0,0))};
+  const pant=(x,y,z,w,h)=>{const v=V(x,y,z).project(cam);return[(v.x+1)*w/2,(1-v.y)*h/2]};
+  const toca=([x,y,w,h])=>{
+    if(vista==='ojos')return null;
+    let m=null,md=1e9;
+    for(const g of s.figs){const A=pant(g.x,0,g.z,w,h),B=pant(g.x,ALTO[g.t],g.z,w,h),dx=B[0]-A[0],dy=B[1]-A[1],k=Math.max(0,Math.min(1,((x-A[0])*dx+(y-A[1])*dy)/(dx*dx+dy*dy||1))),d=Math.hypot(A[0]+dx*k-x,A[1]+dy*k-y);if(d<Math.max(22,w*.03)&&d<md){md=d;m=g}}
+    const f=elegida();if(f){const [a,b]=pant(punto.position.x,.17,punto.position.z,w,h),d=Math.hypot(a-x,b-y);if(d<26&&d<md)return{t:'giro',f}}
+    return m&&{t:'mueve',f:m};
+  };
+  st.addEventListener('touchstart',e=>{const t=e.touches[0];if(e.touches.length===1&&toca(pos(t)))e.preventDefault()},{passive:false});
+  st.addEventListener('pointerdown',e=>{
+    if(e.button||ar)return;clearTimeout(rec);const p=pos(e),h=toca(p);ar={p,id:e.pointerId,x0:p[0],y0:p[1],g0:giro,l0:look,mov:false,...(h||{t:'camara'})};
+    if(h){const q=alSuelo(p);ar.dx=q?h.f.x-q.x:0;ar.dz=q?h.f.z-q.z:0;if(sel!==h.f.id)elige(h.f.id)}
+    try{st.setPointerCapture(e.pointerId)}catch{}st.style.cursor='grabbing';
+  });
+  st.addEventListener('pointermove',e=>{
+    if(!ar||e.pointerId!==ar.id)return;const p=pos(e);if(!ar.mov&&Math.hypot(p[0]-ar.x0,p[1]-ar.y0)<5)return;
+    if(!ar.mov){ar.mov=true;if(ar.f)marca()}
+    if(ar.t==='camara'){const d=(p[0]-ar.x0)/p[2];if(vista==='ojos')look=ar.l0+d*1.8;else if(vista==='frente')giro=ar.g0-d*3.6;return dibuja()}
+    const q=alSuelo(p);if(!q)return;const f=ar.f;
+    if(ar.t==='giro')f.r=Math.atan2(q.x-f.x,q.z-f.z);
+    else{let x=q.x+ar.dx,z=q.z+ar.dz;const r=Math.hypot(x,z);if(r>RAD){x*=RAD/r;z*=RAD/r}f.x=x;f.z=z}
+    const P=piezas.get(f.id);P.x=f.x;P.z=f.z;P.r=f.r;dibuja();
+  });
+  const suelta=e=>{if(!ar||e.pointerId!==ar.id)return;const a=ar;ar=null;st.style.cursor='';if(a.t==='camara'&&!a.mov&&vista!=='ojos'&&e.type==='pointerup')elige(null);else if(a.mov&&a.f)pinta()};
+  st.addEventListener('pointerup',suelta);st.addEventListener('pointercancel',suelta);
+  st.addEventListener('keydown',e=>{const f=elegida();if(!f)return;const k=e.key.toLowerCase(),d={arrowleft:[-1,0],arrowright:[1,0],arrowup:[0,-1],arrowdown:[0,1]}[k];
+    if(d){e.preventDefault();const a=vista==='frente'?giro:0,x=f.x+.35*(d[0]*Math.cos(a)+d[1]*Math.sin(a)),z=f.z+.35*(d[1]*Math.cos(a)-d[0]*Math.sin(a));if(Math.hypot(x,z)<=RAD)cambia(()=>{f.x=x;f.z=z})}
+    else if(k==='a')gira(-Math.PI/12);else if(k==='d')gira(Math.PI/12)});
+}
+
+/* ---------- PDF ---------- */
+function informe(){
+  const d=new jspdf.jsPDF({unit:'mm',format:'a4'}),M=20,A=170;let y=20;
+  const cabe=h=>{if(y+h>278){d.addPage();y=20}};
+  const esc=(t,{z=11,f='helvetica',e='normal',c=[8,46,44],sep=3}={})=>{d.setFontSize(z);d.setFont(f,e);const L=d.splitTextToSize(String(t),A),h=z*.5;for(const l of L){cabe(h);d.setFontSize(z);d.setFont(f,e);d.setTextColor(...c);d.text(l,M,y+h*.75);y+=h}y+=sep};
+  const G=[90,105,100];
+  const lg=document.querySelector('.top img');if(lg.naturalWidth)d.addImage(lg,'PNG',M,y-4,66,66*lg.naturalHeight/lg.naturalWidth);y+=20;
+  esc('Tu constelación',{z:26,f:'times',sep:2});
+  const hoy=new Date().toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'});
+  esc([s.quien.trim(),hoy].filter(Boolean).join(' · '),{c:G});if(s.ej)esc('Ejemplo con una familia inventada',{c:G});
+  if(s.tema.trim())esc('Lo que quería mirar: '+s.tema.trim(),{e:'bold',sep:6});
+  const ms=s.moms.length?s.moms:[{id:'x'+Date.now(),t:'Tu colocación',s:'',c:'',figs:s.figs,giro}];
+  ms.forEach((m,i)=>{
+    const im=retrato(m);cabe(im?122:40);esc(m.t,{z:17,f:'times',sep:2});
+    if(im){d.addImage(im,'JPEG',M,y,150,100);y+=105}
+    if(m.s.trim())esc('Lo que siento: '+m.s.trim());if(m.c.trim())esc('En el cuerpo: '+m.c.trim());
+    m.figs.filter(f=>f.s.trim()).forEach(f=>esc(nom(f)+': '+f.s.trim(),{sep:2}));
+    y+=2;esc('Lo que se ve en la colocación',{e:'bold',z:10,sep:1});observa(m.figs,i?ms[i-1].figs:null).forEach(t=>esc('- '+t,{z:10,c:G,sep:.6}));y+=8;
+  });
+  const cs=[['Lo que veo ahora que antes no veía',s.c1],['El movimiento que me ha cambiado algo',s.c2],['El pequeño paso que quiero dar',s.c3]].filter(c=>c[1].trim());
+  if(cs.length){cabe(40);esc('Lo que me llevo',{z:17,f:'times'});cs.forEach(([a,b])=>{cabe(16);esc(a,{e:'bold',sep:1});esc(b.trim(),{sep:4})})}
+  cabe(34);y+=4;d.setFillColor(15,67,63);d.roundedRect(M,y,A,20,4,4,'F');d.setFont('times','normal');d.setFontSize(13);d.setTextColor(250,247,238);d.text(d.splitTextToSize('Las conclusiones de esta práctica las trabajaremos en la siguiente sesión.',A-16),M+8,y+12);y+=26;
+  esc('Esta imagen refleja cómo vives hoy tus vínculos. No es una terapia ni un diagnóstico.',{z:9,c:G});
+  const n=d.getNumberOfPages();for(let i=1;i<=n;i++){d.setPage(i);d.setFont('helvetica','normal');d.setFontSize(9);d.setTextColor(...G);d.text('Nia Roncero · 677 038 110 · habitarelpresente.com · @nia.roncero',M,289);d.text(i+' / '+n,190,289,{align:'right'})}
+  return d;
+}
+window.__informe=informe;
+/* La guía es para Nia: solo sale si su panel está abierto en este dispositivo */
+try{$('abreguia').hidden=!localStorage.getItem('espacio-nia')}catch{}
+$('pdf').addEventListener('click',async()=>{
+  if(!s.quien.trim()){avisa('Escribe tu nombre para ponerlo en el PDF.','av2');$('quien').focus();return}
+  try{
+    const d=informe(),h=new Date(),p=k=>String(k).padStart(2,'0'),nf='Constelacion '+s.quien.trim().replace(/[^\p{L}\p{N} ]/gu,'')+' '+h.getFullYear()+'-'+p(h.getMonth()+1)+'-'+p(h.getDate())+'.pdf';
+    d.save(nf);
+    avisa('PDF preparado.','av2');
+  }catch{avisa('El PDF no se ha descargado. Vuelve a intentarlo.','av2')}
+});
+const start=d=>{let g=d&&d.figs?d:null;if(!g)try{g=JSON.parse(localStorage.getItem(KEY))}catch{}if(g&&Array.isArray(g.figs)&&Array.isArray(g.moms))s={...nuevo(),...g};todo()};
+start();
+document.fonts?.ready.then(()=>{if(s.moms.length){fotos={};pintaM()}});
+}
+</script>
+</body>
+</html>
