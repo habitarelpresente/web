@@ -75,7 +75,7 @@
 <p class="msg" id="msg" role="status" aria-live="polite"></p>
 </form>
 </div>
-<p class="nota">Después de suscribirte te llegará un correo para confirmar tu email. Si no lo ves, mira en promociones o en spam.</p>
+<p class="nota">En cuanto te suscribas, ya formas parte de la lista: no tienes que confirmar nada. Si algún día no ves mis correos, mira en promociones o en spam.</p>
 </section>
 </main>
 <script>
@@ -89,7 +89,7 @@
   b.disabled=true;b.textContent='Enviando…';m.textContent='';
   var d=new FormData();d.append('fields[email]',em);d.append('fields[name]',document.getElementById('nom').value.trim());d.append('ml-submit','1');d.append('anticsrf','true');
   fetch(URL_ML,{method:'POST',body:d}).then(function(r){return r.json()}).then(function(j){
-   if(j&&j.success){document.getElementById('caja').innerHTML='<div class="hecho"><h2>¡Gracias! Ya casi está 🌿</h2><p>Te acabo de enviar un correo. Ábrelo y pulsa el botón para confirmar tu suscripción.</p></div>';}
+   if(j&&j.success){document.getElementById('caja').innerHTML='<div class="hecho"><h2>¡Gracias! Ya está 🌿</h2><p>Te has suscrito al blog. Recibirás el próximo artículo en tu correo.</p></div>';}
    else{throw 0}
   }).catch(function(){b.disabled=false;b.textContent='Suscribirme al blog';m.textContent='No se ha podido enviar. Prueba otra vez en un momento.'});
  });
